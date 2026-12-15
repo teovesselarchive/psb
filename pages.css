@@ -322,3 +322,101 @@
  #text-menu dd{break-inside:avoid}
  .inside main p{line-height:1.25}
 }
+
+/* Menu and the ordering counter */
+.extras-title{margin:45px 0 14px;text-transform:uppercase;font-size:1.15rem}
+.dish .numbers span:empty{display:none}
+.soda-cutouts{width:210px;display:flex;align-items:end;justify-content:center}
+.soda-cutouts img{width:37%;height:137px;object-fit:contain;filter:drop-shadow(2px 2px 0 #111)}
+.soda-cutouts img:first-child{transform:rotate(-10deg) translateX(10%)}
+.soda-cutouts img:last-child{transform:rotate(11deg) translateX(-12%)}
+.soda-cutouts img:nth-child(2){height:93px;z-index:1}
+#drinks .group-intro{flex-wrap:nowrap}
+.order-art{position:relative;aspect-ratio:1.12}
+.order-art>img{position:absolute;filter:drop-shadow(3px 6px 0 var(--black))}
+.order-art img:first-of-type{left:-4%;top:-2%;width:95%;height:105%;object-fit:contain;transform:rotate(-9deg)}
+.order-art img:last-of-type{right:1%;height:75%;bottom:-3%;width:27%;object-fit:contain;transform:rotate(13deg)}
+.order-cover .headline{font-size:clamp(4rem,8.2vw,8rem)}
+.order-cover .split{grid-template-columns:54% 40%;gap:6%}
+.online,.ordering,.saved,.basket-top>.wrap{max-width:1150px}
+.online>p,.ordering p,.saved p,.basket-top p,.single-shelf p{line-height:1.5;font-size:clamp(1rem,1.4vw,1.24rem);margin:20px 0;max-width:58ch}
+.online-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 7%;margin-top:44px}
+.online-group h3{font-size:clamp(2rem,3.3vw,3.4rem);padding-bottom:16px;border-bottom:2px solid}
+.online-group>a{display:flex;gap:14px;justify-content:space-between;align-items:baseline;padding:15px 0;border-bottom:var(--rule);font:900 clamp(1.04rem,1.45vw,1.25rem)/1.3 var(--heavy);letter-spacing:-.02em}
+.online-group>a:hover span{background:linear-gradient(transparent 52%,var(--green) 52%)}
+.online-group>a b{font-size:1rem;white-space:nowrap}
+.ordering{padding-block:var(--space)}
+.online,.online-group,.order-page #ordering-faq,#request{scroll-margin-top:42px}
+#request{scroll-margin-top:95px}
+.delivery-type{margin-top:22px!important}
+.helper,.delivery-type small{display:block;line-height:1.45;margin-top:13px;font-size:.94rem}
+.mix{margin-top:22px;border-block:var(--rule);max-width:460px;padding:16px 0}
+.mix p{margin:12px 0;font-size:1rem}
+.mix label,#salad-type{display:block}
+.inside select,.save-item input,.adjust input{min-height:45px;padding:7px 10px;font:inherit;color:var(--black);background:white;border:2px solid;border-radius:6px}
+.calculator select{margin:6px 0 12px;display:block;width:100%;max-width:370px}
+.calculator select:disabled{opacity:.55}
+.ticket{transform:none}
+#estimate p{margin-top:5px}
+/* Merch shelves, ordering choices and saved list */
+.racks{padding-top:0}
+.shelves{margin:0 auto 44px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px clamp(4px,1vw,25px);padding-block:26px 19px}
+.shelves a{padding:10px 22px;border:2px solid;border-radius:60px;text-transform:uppercase}
+.shelves a[aria-current]{background:var(--green);box-shadow:2px 3px;transform:rotate(-2deg)}
+.shelves a:hover{background:var(--blue)}
+.products:has(>li:nth-child(2):last-child){grid-template-columns:1fr 1fr;max-width:850px;gap:7%;margin:auto}
+.single-shelf{display:grid;grid-template-columns:43% 49%;gap:8%;align-items:center;max-width:1030px;margin:auto}
+.single-shelf .products{display:block;margin:0!important}
+.single-shelf .product-name{display:none}
+.single-shelf h2{font-size:clamp(2.8rem,5.5vw,5rem)}
+.product-detail .product-copy .inline{display:inline-block}
+.buy-options,.save-item,.adjust{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.buy-options{margin-top:24px}
+.buy-options .btn{font-size:.9rem;padding-inline:18px}
+.save-item{margin-top:20px;padding-top:20px;border-top:var(--rule);align-items:end}
+.save-item label,.adjust label,.save-item button{font-size:.95rem;font-weight:bold}
+.save-item span{display:block;flex-basis:100%;font-size:.94rem}
+.save-item span:empty{display:none}
+.save-item button{background:white;border:2px solid;min-height:45px;padding:8px 14px;border-radius:5px}
+.save-item button:hover{background:var(--green)}
+.save-item input,.save-item select{margin-top:6px;display:block}
+.save-item input,.adjust input{width:73px}
+.basket-top>.wrap{padding-block:var(--space)}
+.basket-top .headline{font-size:clamp(3.5rem,9vw,8rem)}
+#saved-list{padding-bottom:34px;margin-bottom:44px;border-bottom:2px solid}
+.saved .heading-line{margin-bottom:35px}
+.saved-item{display:grid;grid-template-columns:110px 1fr auto;gap:20px;align-items:center;border-top:var(--rule);padding-block:20px}
+.saved-item img{aspect-ratio:1;width:100%;object-fit:contain}
+.saved-item .jump-links{margin-top:12px}
+.saved-item .adjust{justify-content:flex-end}
+.saved-item .adjust button{font-size:.95rem;padding:8px}
+.saved .sum{max-width:none}
+@media(max-width:900px){
+ .saved-item{grid-template-columns:92px 1fr}
+ .saved-item .adjust{grid-column:2;justify-content:flex-start}
+ .shelves a{font-size:.92rem;padding-inline:16px}
+ .online-list{gap:35px 5%}
+ .soda-cutouts{flex-shrink:0;width:168px}
+}
+@media(max-width:700px){
+ .menu-jump .wrap{display:flex;flex-wrap:wrap;justify-content:center;column-gap:0}
+ .menu-jump a{font-size:clamp(.7rem,2.9vw,.87rem);width:25%;min-width:0}
+ .soda-cutouts{width:106px}
+ .soda-cutouts img{height:95px}.soda-cutouts img:nth-child(2){height:64px}
+ .order-cover .headline{font-size:clamp(3.25rem,13vw,4.9rem)}
+ .order-art{width:min(79%,325px);margin:auto}
+ .order-cover .split{padding-bottom:45px}
+ .online-list,.single-shelf{display:flex;flex-direction:column;gap:34px}
+ .single-shelf .products{width:84%;max-width:355px}
+ .shelves{gap:8px;margin-bottom:16px}
+ .shelves a{font-size:clamp(.7rem,2.75vw,.83rem);padding:10px clamp(7px,2.2vw,12px)}
+ .buy-options .btn{height:auto;min-height:46px}
+ .saved-item{grid-template-columns:76px minmax(0,1fr);gap:14px}
+ .saved-item .adjust{grid-column:1/-1}
+ .saved-item .jump-links{gap:9px 14px;font-size:.9rem}
+ .saved-item h3{font-size:1.12rem}
+ .inside .save-item{gap:10px}.save-item button{font-size:.87rem;padding-inline:10px}
+ .order-page .online-group>a b{white-space:normal;text-align:right}
+ .order-page .jump-links{gap:15px}
+}
+@media print{.soda-cutouts,.menu-section .jump-links{display:none}.extras-title{margin:6pt 0}}

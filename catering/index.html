@@ -8,10 +8,10 @@
 <meta name="description" content="Plan a party with 20-inch sourdough pizzas and salads. Estimate quantities for your group and request catering from Pizza Supreme Being.">
 <meta property="og:title" content="Pizza Catering in Sacramento | Pizza Supreme Being">
 <meta property="og:description" content="Plan a party with 20-inch sourdough pizzas and salads. Estimate quantities for your group and request catering from Pizza Supreme Being.">
-<meta property="og:image" content="../assets/social.jpg">
+<meta property="og:image" content="https://teovesselarchive.github.io/psb/assets/social.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23cdee00'/%3E%3Ctext x='49' y='74' font-family='Georgia' font-weight='900' font-size='70' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="../pages.css">
+<link rel="stylesheet" href="../style.css?v=3">
+<link rel="stylesheet" href="../pages.css?v=3">
 </head>
 <body class="inside catering-page" id="top">
 
@@ -19,16 +19,16 @@
 <header><div class="wrap">
 <a aria-label="Pizza Supreme Being home" class="logo" href="../index.html"><img class="mark" src="../assets/psb.webp" alt=""></a>
 <nav class="links" id="links" aria-label="Main">
-<a href="../menu/index.html">Menu</a><a aria-current="page" href="../catering/index.html">Catering</a><a href="../merch/index.html">Merch</a><a href="../visit/index.html">Visit Us</a><a class="mobile-only" href="../careers/index.html">Careers</a><a class="mobile-only" href="https://www.instagram.com/pizzasupremebeing/">Instagram</a>
+<a href="../menu/index.html">Menu</a><a aria-current="page" href="../catering/index.html">Catering</a><a href="../merch/index.html">Merch</a><a href="../visit/index.html">Visit Us</a><a class="nav-careers" href="../careers/index.html">Careers</a><a class="mobile-only" href="https://www.instagram.com/pizzasupremebeing/">Instagram</a>
 </nav>
 <div class="tools"><a href="https://www.instagram.com/pizzasupremebeing/" class="insta" aria-label="Pizza Supreme Being on Instagram"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.45"/><circle cx="17.7" cy="6.4" r=".5"/></svg></a>
-<a class="btn" href="https://curbyourpickup.square.site/"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 7-1 14h18L20 7z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg>Order Online</a>
+<a class="btn" href="../order/index.html"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 7-1 14h18L20 7z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg>Order Online</a>
 <button type="button" class="nav-button" aria-label="Open navigation" aria-controls="links" aria-expanded="false"></button></div>
 </div></header>
 <main id="main" tabindex="-1">
 <section class="cover texture"><div class="wrap split">
  <div><h1 class="headline cooper">Catering</h1><p>Five pies gets the party started. Each 20″ sourdough pizza comes in eight big slices. Figure about four people to a pie.</p>
- <div class="pair"><a class="btn" href="#plan">Plan Your Order</a><a class="btn white" href="https://www.pizzasupremebeing.com/catering">Request Catering</a></div></div>
+ <div class="pair"><a class="btn" href="#plan">Plan Your Order</a><a class="btn white" href="#request">Request Catering</a></div></div>
  <div class="pie-pile" aria-hidden="true"><span class="spark s1" aria-hidden="true"></span><span class="spark s2" aria-hidden="true"></span><span class="spark s3" aria-hidden="true"></span><img src="../assets/cheese.webp" alt=""><img src="../assets/gourmet-veggie.webp" alt=""><img src="../assets/pepperoni.webp" alt=""><span class="sign"><img src="../assets/sign-party.svg" alt="Pizza party?"></span></div>
  </div></section><div class="checks custom" aria-hidden="true"></div>
  <div class="white-page"><section class="wrap planning" id="plan" aria-labelledby="plan-title">
@@ -39,24 +39,32 @@
  <div class="stepper"><button type="button" aria-label="One fewer guest" id="subtract">−</button><input inputmode="numeric" type="number" min="1" step="1" required id="guests" value="24"><button type="button" aria-label="One more guest" id="add">+</button></div>
  <fieldset><legend class="heavy">Slices per person</legend>
  <div class="switches"><label><input type="radio" name="hunger" value="2" checked>2 slices</label><label><input type="radio" name="hunger" value="3">3 slices</label></div></fieldset>
+ <fieldset class="delivery-type"><legend class="heavy">How will you get it?</legend>
+ <div class="switches"><label><input type="radio" name="fulfillment" value="Pickup" checked>Pickup</label><label><input type="radio" name="fulfillment" value="Delivery">Delivery</label></div>
+ <small>Delivery requires a $500 minimum catering order.</small></fieldset>
+ <details class="mix"><summary>Choose your pies</summary>
+ <p>Pick one flavor or split the order between two. If there’s an extra pie, it goes to your first pick.</p>
+ <label class="heavy" for="flavor1">First pick</label><select id="flavor1"><option value="">Decide later</option><option value="Pepperoni">Pepperoni</option><option value="Cheese">Cheese</option><option value="Heatwave">Heatwave</option><option value="Hawaiian">Hawaiian</option><option value="Gourmet Veggie">Gourmet Veggie</option><option value="Sausage alla Vodka">Sausage alla Vodka</option><option value="Forest Floor Mushroom">Forest Floor Mushroom</option><option value="Al Pastor">Al Pastor</option></select><label class="heavy" for="flavor2">Second pick</label><select id="flavor2"><option value="">Just one flavor</option><option value="Pepperoni">Pepperoni</option><option value="Cheese">Cheese</option><option value="Heatwave">Heatwave</option><option value="Hawaiian">Hawaiian</option><option value="Gourmet Veggie">Gourmet Veggie</option><option value="Sausage alla Vodka">Sausage alla Vodka</option><option value="Forest Floor Mushroom">Forest Floor Mushroom</option><option value="Al Pastor">Al Pastor</option></select>
+ </details>
  <label class="salad"><input type="checkbox" id="salad"> Add salad for the group</label>
+ <label id="salad-type" hidden>Salad choice<select id="variety"><option>Caesar</option><option>Wedge</option><option>Seasonal grain</option></select></label>
  </div>
  <p>Caesar, wedge or seasonal grain salad costs $78 per tray. A tray feeds about six people.</p>
  <a class="inline heavy" href="../menu/index.html#pizza">Check out the pies →</a>
  </div>
- <div class="ticket"><img class="kitten" src="../assets/laser-cat.webp" alt=""><h3 class="heavy">Your pizza plan</h3>
+ <div class="ticket" id="request"><img class="kitten" src="../assets/laser-cat.webp" alt=""><h3 class="heavy">Your pizza plan</h3>
  <div id="estimate" aria-live="polite" aria-atomic="true"><p>20 people, 5 pies, 40 slices.</p></div>
  <button type="button" id="copy-plan" hidden>Copy plan</button><span role="status" id="copied"></span>
- <p class="request-note">Send us your guest count and the date through the catering form. Our crew will follow up about pricing and availability. Please use the form for catering questions so the phone stays free for the slice shop.</p>
- <a class="btn" href="https://www.pizzasupremebeing.com/catering">Open Catering Form</a>
+ <p class="request-note">Copy your plan into the Message field on our form. Add your contact info, address, event date and Pacific time. We’ll send a quote within 48 hours.</p>
+ <a class="btn" href="https://www.pizzasupremebeing.com/catering#block-67688c353774c94dc59e">Open Request Form ↗</a><small class="helper">Please send catering questions through the form so the shop phone stays free.</small>
  </div></section></div>
 </main>
 <div class="checks custom" aria-hidden="true"></div>
 <footer><div class="wrap"><a aria-label="Pizza Supreme Being home" class="logo" href="../index.html"><img class="mark" src="../assets/psb.webp" alt=""></a>
-<nav class="footerlinks" aria-label="Footer"><a href="../menu/index.html">Menu</a><a aria-current="page" href="../catering/index.html">Catering</a><a href="../visit/index.html">Visit Us</a><a href="../merch/index.html">Merch</a><a href="../careers/index.html">Careers</a><a href="../accessibility/index.html">Accessibility</a><a href="mailto:info@pizzasupremebeing.com">Email Us</a><a href="https://www.instagram.com/pizzasupremebeing/">Instagram</a></nav>
+<nav class="footerlinks" aria-label="Footer"><a href="../order/index.html">Order Online</a><a href="../menu/index.html">Menu</a><a aria-current="page" href="../catering/index.html">Catering</a><a href="../visit/index.html">Visit Us</a><a href="../merch/index.html">Merch</a><a href="../careers/index.html">Careers</a><a href="../accessibility/index.html">Accessibility</a><a href="../cart/index.html">Merch Cart</a><a href="mailto:info@pizzasupremebeing.com">Email Us</a><a href="https://www.instagram.com/pizzasupremebeing/">Instagram</a></nav>
 <small>© 2026 Pizza Supreme Being</small></div></footer>
 
-<script src="../shop.js"></script>
-<script src="../pages.js"></script>
+<script src="../shop.js?v=3"></script>
+<script src="../pages.js?v=3"></script>
 </body>
 </html>

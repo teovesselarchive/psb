@@ -1,30 +1,32 @@
 # Pizza Supreme Being
 
-Static HTML, CSS and vanilla JavaScript for the Sacramento shop. Open `index.html` or serve the root directory. All 11 pages are checked in. There are no runtime dependencies, package installs or build steps for hosting. Relative links work at the domain root, under a GitHub project path and when opening the files locally.
+Static HTML, CSS and vanilla JavaScript for the Sacramento shop. Open `index.html` or serve the root directory. All 16 pages and the legacy home redirect are checked in. There are no runtime dependencies, package installs or build steps for hosting. Relative links work at the domain root, under a GitHub project path and when opening the files locally.
 
 ## Pages
 
-- The homepage retains the eight-pie gallery, taped labels, quick menu, location information and Instagram photos.
-- `menu/` has all 28 items, category links, a slice and whole pie switch, item details and a print layout. The complete menu remains readable with JavaScript off.
-- `catering/` estimates pizza and salad quantities. The calculation rounds up to eight-slice pies with a five-pie minimum. Optional salads are estimated at six people and $78 a tray. Copying a plan copies text locally. Customers must submit a request on the existing catering site.
-- `merch/` has a catalog and four product detail pages under `merch/p/`. Stock, sizes, the cart and payment are handled by PSB’s existing store.
+- `home/` redirects to the root homepage, which retains the eight-pie gallery, taped labels, quick menu, location information and Instagram photos.
+- `menu/` has all 45 items, category links, a slice and whole pie switch, item details and a print layout. The complete menu remains readable with JavaScript off.
+- `order/` has the ordering FAQ and 31 links to the Sacramento Square item screens. Menu dialogs for counter-only items point to the shop. Square currently lists the Sausage alla Vodka pie at $48, and the counter menu lists $45. Update these together in the homepage data and the ordering page template when the shop changes either price.
+- `catering/` estimates pizza and salad quantities. The calculation rounds up to eight-slice pies with a five-pie minimum. Optional salads are estimated at six people and $78 a tray. The planner can split quantities between two flavors, add salad and specify pickup or delivery. Copying a plan copies text locally. Customers must submit a request on the existing catering site.
+- `merch/` includes `/merch/plushie`, `/merch/jersey`, `/merch/hats` and four product detail pages under `merch/p/`. Stock, sizes, the cart and payment are handled by PSB’s existing store.
+- `cart/` offers a saved list of items, quantities and size preferences on this device and links to the two separate stores. The list does not place an order or populate either provider cart. Pickup uses Square, and shipping uses the original PSB store. The links to each product go directly to its provider page.
 - `visit/` has hours, directions, phone and shop FAQs.
 - `careers/` lists positions and opens an email to the shop’s hiring address. Applicants attach their own résumé and references.
 - `accessibility/` offers phone and email support plus a fully static text menu with print styles.
 
 ## Update content
 
-1. Edit `index.html` for shared navigation, footer, main menu data and menu photographs. The `menu-data` JSON block contains category names, notes, price labels and rows. Each pizza row holds the name, description, slice and pie prices, tape key and two photo IDs. The `image-data` block maps those IDs to local assets.
+1. Edit `index.html` for shared navigation, footer, main menu data and menu photographs. The `menu-data` JSON block contains category names, notes, price labels and rows. Each pizza row holds the name, description, slice and pie prices, tape key and two photo IDs. The eighth field, when present, is the verified Square product URL. The `image-data` block maps those IDs to local assets.
 2. Edit `scripts/build.mjs` for the other page templates, merchandise, photos and external destinations. Change the calculator rules in `pages.js` when changing catering portions or minimums. Check hours, prices and seasonal items wherever they appear.
-3. Run `node scripts/build.mjs` from the repository root with a recent Node.js release. Commit the resulting HTML alongside your source changes. This refreshes all ten interior pages, including the text menu, from the same data.
+3. Run `node scripts/build.mjs` from the repository root with a recent Node.js release. Commit the resulting HTML alongside your source changes. This refreshes the interior pages, including the text menu, from the same data.
 4. Edit the shared appearance and behavior in `style.css` and `shop.js`. Interior pages also use `pages.css` and `pages.js`.
 
 ## Launch checklist
 
 - Check seasonal items, current pricing, opening hours, merch availability and catering rules with the shop.
 - Online food orders go to [Square](https://curbyourpickup.square.site/). The catering form, merch product purchase links and merch cart currently use [PSB’s original website](https://www.pizzasupremebeing.com/). Keep those URLs reachable. Before moving the restaurant domain to this project, point these links at a separate working store and form host, or integrate their replacements, to avoid routing visitors back to the same page.
-- Product images load from PSB’s Squarespace CDN. Keep them available if moving providers. The food, shop and Instagram photos and brand artwork are local.
-- Set absolute social preview image URLs for the final host. Test on the target domain and on a phone, including the handoff to ordering, catering and merchandise. No checkout credentials are used in this repository.
+- All product photographs, food, shop and Instagram photos and branding are hosted in `assets/`. The raw tape artwork is preserved. The SVG filters at the top of the homepage and menu calibrate the eight tape scans in sRGB. The carousel preloads adjacent photos and labels, then commits each pair together.
+- Change the absolute social preview URL from the GitHub Pages address to the final domain when launching. Test on the target domain and on a phone, including the handoff to ordering, catering and merchandise. No checkout credentials are used in this repository.
 
 ## Design and content sources
 

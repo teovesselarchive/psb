@@ -2,9 +2,10 @@
 const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q));
 const menu=JSON.parse($('#menu-data')?.textContent || '[]');
 const assets=JSON.parse($('#image-data')?.textContent || '{}');
-const orderURL='https://curbyourpickup.square.site/';
+const orderURL=$('header .btn').getAttribute('href');
+const visitURL=$('header a[href$="visit/index.html"]').getAttribute('href');
 const tel='tel:+19169175559', feature=$('.feature'), dialog=$('#item'), heroFallback=$('#pie')?.getAttribute('src');
-const price=n=>'$'+(Number.isInteger(n)?n:n.toFixed(2));
+const price=n=>n==null?'—':typeof n==='string'?n:'$'+(Number.isInteger(n)?n:n.toFixed(2));
 const ui=(tag,cl,content)=>{const el=document.createElement(tag);if(cl)el.className=cl;if(content!==undefined)el.textContent=content;return el};
 document.documentElement.classList.add('js');
 const grain=document.createElement('canvas');grain.width=grain.height=150;
@@ -53,7 +54,10 @@ function renderCategory(i){
   });
   list.append(group)
  }
- let cta=$('#buy');cta.href=i===1?tel:orderURL;cta.textContent=i===1?'Call for a Whole Pan':'Order Online'
+ const atShop=i===2||i===4;
+ const cta=$('#buy');
+ cta.href=i===1?tel:atShop?visitURL:orderURL;
+ cta.textContent=i===1?'Call for a Whole Pan':atShop?'Visit the Shop':'Order Online'
 }
 function showPhoto(mode){
  const photo=assets[mode?selectedItem[6]:selectedItem[5]];
@@ -70,10 +74,10 @@ function openDish(i,j,mode=0){
  const [title,description]=selectedItem;
  $('#dish-title').textContent=title;
  $('#dish-info').textContent=description;
- $('.pricegrid').replaceChildren(...labels.map((label,k)=>ui('span','',(label==='Pie'?'Whole pie':label)+' '+price(selectedItem[k+2]))));
- $('#dish-rules').textContent=i===0?'Order whole pies online. Slices are available in person while they last.':i===1?'For a whole pan, call at least 24 hours ahead. Individual squares are sold at the shop.':i===3?note+(title.endsWith('*')?' '+$('#allergy').textContent:''):'Check today’s availability when ordering.';
- $('#dish-cta').href=i===1?tel:orderURL;
- $('#dish-cta').textContent=i===1?'Call the Shop':i===0?'Order a Whole Pie':'Order Online';
+ $('.pricegrid').replaceChildren(...labels.flatMap((label,k)=>selectedItem[k+2]==null?[]:[ui('span','',(label==='Pie'?'Whole pie':label)+' '+price(selectedItem[k+2]))]));
+ $('#dish-rules').textContent=i===0&&selectedItem[2]==null?'Available as a whole pie. Choose your options on Square.':i===0?'Order whole pies online. Slices are available in person while they last.':i===1?'For a whole pan, call at least 24 hours ahead. Individual squares are sold at the shop.':i===3?note+(title.endsWith('*')?' '+$('#allergy').textContent:''):selectedItem[7]?'Confirm today’s availability on Square.':'Order at the counter. Call the shop to check availability.';
+ $('#dish-cta').href=i===1?tel:selectedItem[7]||visitURL;
+ $('#dish-cta').textContent=i===1?'Call the Shop':!selectedItem[7]?'Visit the Shop':title==='Half & Half'?'Choose Your Halves':i===0?'Order a Whole Pie':'Order on Square';
  showPhoto(mode);dialog.showModal();dialog.scrollTop=0
 }
 if(dialog){
