@@ -57,8 +57,8 @@ header .wrap{height:100%;justify-content:space-between;gap:22px}
 .feature-photo{position:absolute;inset:0;display:grid;place-items:center;transform:rotate(5deg)}
 .feature-photo img{width:100%;height:100%;object-fit:contain;position:absolute;filter:drop-shadow(3px 9px 0 #070809) drop-shadow(1px 5px 4px #0002);-webkit-user-drag:none}
 .feature-photo img.fromzip{width:112%;height:112%;max-width:none;left:-6%;top:-6%}
-.feature[data-new=true] .feature-photo{animation:change .42s both cubic-bezier(.21,.83,.35,1.1)}
-@keyframes change{0%{opacity:.55;transform:rotate(-16deg) scale(.93)}100%{opacity:1;transform:rotate(5deg) scale(1)}}
+.feature-photo{pointer-events:none;backface-visibility:hidden}
+.feature-photo img,.tag-tape img{-webkit-user-drag:none;user-select:none}
 .tag-tape{position:absolute;width:51%;left:2%;bottom:3%;transform:rotate(-9deg);filter:drop-shadow(1px 3px 1px #10100033);z-index:4;transition:transform .2s}
 .tag-tape:hover{transform:rotate(-5deg) scale(1.045)}
 .tag-tape img{width:100%;display:block}
@@ -248,3 +248,13 @@ footer .wrap{justify-content:space-around}
  html:not(.js) .links a{font-size:.9rem;padding:5px 0}
 }
 @media(max-width:420px){.footerlinks{max-width:300px}}
+
+/* Source tape scans have different exposure. Match the lime in sRGB. */
+img[src$="/tape-al-pastor.webp"]{filter:url("#tone-al-pastor")}
+img[src$="/tape-cheese.webp"]{filter:url("#tone-cheese")}
+img[src$="/tape-forest-floor-mushroom.webp"]{filter:url("#tone-forest-floor-mushroom")}
+img[src$="/tape-gourmet-veggie.webp"]{filter:url("#tone-gourmet-veggie")}
+img[src$="/tape-hawaiian.webp"]{filter:url("#tone-hawaiian")}
+img[src$="/tape-heatwave.webp"]{filter:url("#tone-heatwave")}
+img[src$="/tape-pepperoni.webp"]{filter:url("#tone-pepperoni")}
+img[src$="/tape-sausage-alla-vodka.webp"]{filter:url("#tone-sausage-alla-vodka")}

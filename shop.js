@@ -81,31 +81,124 @@ dialog.querySelector('.close').onclick=()=>dialog.close();
 dialog.addEventListener('click',event=>{if(event.target!==dialog)return;let rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close()});
 }
 if (feature) {
-const caption=$('#current'),tape=$('#tape'),pie=$('#pie');
-function displayPie(step=0){
- slide=(slide+step+available.length)%available.length;
- const id=available[slide],row=menu[0][3][id],name=row[0],key=row[4],file=assets[row[5]];
- pie.classList.toggle('fromzip',!!file);
- pie.src=file||heroFallback;pie.alt=name+' pizza';caption.textContent=name;
- const label=assets['t-'+key];
- if(label){const tapeImg=ui('img');tapeImg.src=label;tapeImg.alt='';tape.replaceChildren(tapeImg)}
- else tape.replaceChildren(ui('span','paper',name));
- tape.setAttribute('aria-label','See '+name+' details');
- if(!label)tape.querySelector('span').style.fontSize=name.length>11?'clamp(1.04rem,2.1vw,2.2rem)':'';
- if(step){feature.dataset.new='false';void feature.offsetWidth;feature.dataset.new='true'}
+// A slide is one decoded photo/label pair. Keep the current pair visible until
+// the requested one is ready. Only the latest request can commit a frame.
+const caption = $('#current'), tape = $('#tape'), photo = $('.feature-photo');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let wanted = 0, generation = 0, travelling = false, direction = 1;
+const cache = new Map();
+function wrap(i) { return (i + available.length) % available.length; }
+async function loadImage(src, alt) {
+  const img = new Image();
+  img.alt = alt;
+  img.draggable = false;
+  if (img.decode) {
+    img.src = src;
+    await img.decode();
+  } else {
+    await new Promise((resolve,reject) => {
+      img.onload = resolve;
+      img.onerror = reject;
+      img.src = src;
+    });
+  }
+  return img;
 }
-tape.onclick=()=>openDish(0,available[slide]);
-$('#next').onclick=()=>displayPie(1);$('#prev').onclick=()=>displayPie(-1);
-feature.onkeydown=e=>{if(available.length>1&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();displayPie(e.key==='ArrowRight'?1:-1)}};
-let startX=0,startY=0;
-feature.addEventListener('touchstart',e=>{startX=e.touches[0].clientX;startY=e.touches[0].clientY},{passive:true});
-feature.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(available.length>1&&Math.abs(dx)>48&&Math.abs(dx)>1.4*Math.abs(dy))displayPie(dx<0?1:-1)},{passive:true});
+function prepare(i) {
+  if (cache.has(i)) return cache.get(i);
+  const [name,,,,key,id] = menu[0][3][available[i]];
+  const task = Promise.all([
+    loadImage(assets[id], name+' pizza'),
+    loadImage(assets['t-'+key], '').catch(() => ui('span','paper',name))
+  ]).then(([image,label]) => {
+    image.id = 'pie';
+    image.className = 'fromzip';
+    image.width = image.height = 646;
+    return {image,label,name};
+  }).catch(() => { cache.delete(i); return null; });
+  cache.set(i,task);
+  return task;
+}
+function warmNeighbors(){
+  if (navigator.connection?.saveData) return;
+  prepare(wrap(slide+1));
+  prepare(wrap(slide-1));
+}
+function move(frames, duration, easing) {
+  if (reduced.matches || !photo.animate) return Promise.resolve();
+  const player = photo.animate(frames,{duration,easing,fill:'forwards'});
+  return player.finished.catch(()=>{}).then(()=>player.cancel());
+}
+async function transition() {
+  const token = ++generation, index = wanted;
+  if (index === slide) return;
+  const ready = await prepare(index);
+  if (token !== generation || travelling) return;
+  if (!ready) {
+    wanted = slide;
+    caption.textContent = 'Image unavailable. Still showing '+menu[0][3][available[slide]][0]+'.';
+    return;
+  }
+  travelling = true;
+  const still = {transform:'rotate(5deg) scale(1)'};
+  const turn = d => ({transform:'rotate('+(5 + d*10)+'deg) scale(.94)'});
+  const d = direction;
+  await move([still,turn(d)],95,'ease-in');
+  if (wanted === index) {
+    photo.replaceChildren(ready.image);
+    tape.replaceChildren(ready.label);
+    tape.setAttribute('aria-label','See '+ready.name+' details');
+    caption.textContent = ready.name;
+    slide = index;
+    warmNeighbors();
+    await move([turn(-d),still],220,'cubic-bezier(.18,.74,.24,1)');
+  } else {
+    await move([turn(d),still],85,'ease-out');
+  }
+  travelling = false;
+  if (wanted !== slide) transition();
+}
+function displayPie(step) {
+  if (available.length < 2) return;
+  direction = step;
+  wanted = wrap(wanted+step);
+  if (travelling) prepare(wanted);
+  else transition();
+}
+tape.onclick = () => openDish(0,available[slide]);
+$('#next').onclick = () => displayPie(1);
+$('#prev').onclick = () => displayPie(-1);
+feature.onkeydown = e => {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  e.preventDefault();
+  if (!e.repeat) displayPie(e.key==='ArrowRight'?1:-1);
+};
+let origin, ignoreTapUntil = 0;
+feature.addEventListener('touchstart', e => {
+  origin = e.touches.length===1 ? e.touches[0] : null;
+},{passive:true});
+feature.addEventListener('touchcancel',()=>{origin=null;},{passive:true});
+feature.addEventListener('touchend', e => {
+  if (!origin || e.touches.length) return;
+  const dx=e.changedTouches[0].clientX-origin.clientX, dy=e.changedTouches[0].clientY-origin.clientY;
+  origin=null;
+  if (Math.abs(dx)>45 && Math.abs(dx)>1.4*Math.abs(dy)) {
+    ignoreTapUntil=performance.now()+320;
+    displayPie(dx<0?1:-1);
+  }
+},{passive:true});
+feature.addEventListener('click',e=>{
+  if (e.detail && performance.now()<ignoreTapUntil) { e.preventDefault(); e.stopPropagation(); }
+},true);
 function mount(){
  const root=document.documentElement.style;
  if(assets.border){root.setProperty('--border','url("'+assets.border+'")');$$('.checks').forEach(a=>a.classList.add('custom'))}
  if(assets.frame)root.setProperty('--frame','url("'+assets.frame+'")');
  slide=0;available=menu[0][3].map((r,i)=>i).filter(i=>i===0||assets[menu[0][3][i][5]]);
- $('.feature-nav').hidden=available.length<2;displayPie();
+ $('.feature-nav').hidden=available.length<2;
+ cache.set(0, Promise.resolve({image:$('#pie'),label:$('#tape img'),name:menu[0][3][available[0]][0]}));
+ if ($('#pie').complete) warmNeighbors();
+ else $('#pie').addEventListener('load',warmNeighbors,{once:true});
  const p=$('#party-photo'),img=p.querySelector('img');
  img.onerror=()=>{img.onerror=null;p.classList.add('noimage');img.src=assets[4]||assets[1]||heroFallback;img.alt='Pizza Supreme Being pizza'};
  if(assets.party){img.src=assets.party;p.classList.remove('noimage')}

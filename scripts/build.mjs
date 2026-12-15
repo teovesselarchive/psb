@@ -26,6 +26,7 @@ const nav = extract(/<header>[\s\S]+?<\/header>/);
 const foot = extract(/<footer>[\s\S]+?<\/footer>/);
 const icon = extract(/<link rel="icon".*?>/);
 const modal = extract(/<dialog[\s\S]+?<\/dialog>/);
+const tones = extract(/<svg class="tape-tones"[\s\S]+?<\/svg>/);
 const menuData = extract(/<script type="application\/json" id="menu-data">[\s\S]*?id="image-data">[\s\S]*?<\/script>/);
 const ids = menu.map(([category])=>category.toLowerCase());
 
@@ -51,6 +52,7 @@ ${icon}
 <link rel="stylesheet" href="${up}pages.css">
 </head>
 <body class="inside ${section}-page" id="top">
+${route==='menu'?tones:''}
 <a class="skip" href="#main">Skip to content</a>
 ${common(nav)}
 <main id="main" tabindex="-1">
