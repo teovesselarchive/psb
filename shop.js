@@ -1,27 +1,36 @@
 'use strict';
 const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q));
-const menu=JSON.parse($('#menu-data').textContent);
-const assets=JSON.parse($('#image-data').textContent);
+const menu=JSON.parse($('#menu-data')?.textContent || '[]');
+const assets=JSON.parse($('#image-data')?.textContent || '{}');
 const orderURL='https://curbyourpickup.square.site/';
-const tel='tel:+19169175559', feature=$('.feature'), dialog=$('#item'), heroFallback=$('#pie').getAttribute('src');
+const tel='tel:+19169175559', feature=$('.feature'), dialog=$('#item'), heroFallback=$('#pie')?.getAttribute('src');
 const price=n=>'$'+(Number.isInteger(n)?n:n.toFixed(2));
 const ui=(tag,cl,content)=>{const el=document.createElement(tag);if(cl)el.className=cl;if(content!==undefined)el.textContent=content;return el};
+document.documentElement.classList.add('js');
 const grain=document.createElement('canvas');grain.width=grain.height=150;
-const ctx=grain.getContext('2d'),pix=ctx.createImageData(150,150);
+const ctx=grain.getContext('2d');
+if(ctx){
+const pix=ctx.createImageData(150,150);
 for(let i=0;i<pix.data.length;i+=4){let shade=Math.floor(Math.random()*256);pix.data[i]=pix.data[i+1]=pix.data[i+2]=shade;pix.data[i+3]=255}
 ctx.putImageData(pix,0,0);
 document.documentElement.style.setProperty('--grain','url('+grain.toDataURL()+')');
+}
 function nav(open){
  $('header').classList.toggle('open',open);
  const t=$('.nav-button');t.setAttribute('aria-expanded',String(open));t.setAttribute('aria-label',open?'Close navigation':'Open navigation')
 }
-$('.nav-button').onclick=()=>nav(!$('header').classList.contains('open'));
+$('.nav-button').onclick=e=>{
+ const open=!$('header').classList.contains('open');
+ nav(open);
+ if(open && e?.detail===0) $('#links a').focus();
+};
+document.addEventListener('focusin',e=>{if(!e.target.closest('header'))nav(false)});
 document.addEventListener('click',e=>{if(!e.target.closest('header')||e.target.closest('header a'))nav(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('header').classList.contains('open')){nav(false);$('.nav-button').focus()}});
 matchMedia('(min-width:851px)').addEventListener('change',()=>nav(false));
 let catIndex=0,slide=0,available=[],selectedItem,category=0;
 const cats=$('.subnav');
-menu.forEach((group,i)=>{const b=ui('button','',group[0]);b.type='button';b.setAttribute('aria-controls','items');b.onclick=()=>renderCategory(i);cats.append(b)});
+if(cats) menu.forEach((group,i)=>{const b=ui('button','',group[0]);b.type='button';b.setAttribute('aria-controls','items');b.onclick=()=>renderCategory(i);cats.append(b)});
 function renderCategory(i){
  catIndex=i;const [section,note,labels,rows]=menu[i];
  Array.from(cats.children).forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
@@ -56,19 +65,22 @@ function showPhoto(mode){
  $$('.formats button').forEach((el,i)=>el.setAttribute('aria-pressed',String(mode===i)))
 }
 $$('.formats button').forEach((el,i)=>el.onclick=()=>showPhoto(i));
-function openDish(i,j){
+function openDish(i,j,mode=0){
  category=i;const [section,note,labels,rows]=menu[i];selectedItem=rows[j];
  const [title,description]=selectedItem;
  $('#dish-title').textContent=title;
  $('#dish-info').textContent=description;
  $('.pricegrid').replaceChildren(...labels.map((label,k)=>ui('span','',(label==='Pie'?'Whole pie':label)+' '+price(selectedItem[k+2]))));
- $('#dish-rules').textContent=i===0?'Order whole pies online. Slices are available in person while they last.':i===1?'For a whole pan, call at least 24 hours ahead. Individual squares are sold at the shop.':i===3?note+(j===1?' '+$('#allergy').textContent:''):'Check today’s availability when ordering.';
+ $('#dish-rules').textContent=i===0?'Order whole pies online. Slices are available in person while they last.':i===1?'For a whole pan, call at least 24 hours ahead. Individual squares are sold at the shop.':i===3?note+(title.endsWith('*')?' '+$('#allergy').textContent:''):'Check today’s availability when ordering.';
  $('#dish-cta').href=i===1?tel:orderURL;
  $('#dish-cta').textContent=i===1?'Call the Shop':i===0?'Order a Whole Pie':'Order Online';
- showPhoto(0);dialog.showModal();dialog.scrollTop=0
+ showPhoto(mode);dialog.showModal();dialog.scrollTop=0
 }
+if(dialog){
 dialog.querySelector('.close').onclick=()=>dialog.close();
 dialog.addEventListener('click',event=>{if(event.target!==dialog)return;let rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close()});
+}
+if (feature) {
 const caption=$('#current'),tape=$('#tape'),pie=$('#pie');
 function displayPie(step=0){
  slide=(slide+step+available.length)%available.length;
@@ -107,4 +119,4 @@ function mount(){
 }
 renderCategory(0);
 mount();
-
+}

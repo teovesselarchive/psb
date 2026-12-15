@@ -234,3 +234,17 @@ footer .wrap{flex-direction:column}.footerlinks{justify-content:center;gap:14px 
 @media(min-width:1100px) and (max-height:790px){.hero-grid{width:87%;max-width:1200px;padding-block:44px 51px}}
 
 .wordmark{height:auto}.altmark .mark{width:82%}.feature-photo img{width:112%;height:112%;left:-6%;top:-6%;max-width:none}.logo .mark{width:100%}.note .extra{display:inline-flex}@media(max-width:850px){.note .extra{display:none}}
+.links [aria-current=page]{background:linear-gradient(transparent 54%,var(--green) 54%)}
+.visit-guide{display:inline-block;margin-top:24px}
+.footerlinks{justify-content:center;gap:16px 22px}
+footer .wrap{justify-content:space-around}
+@media(max-width:850px){
+ .links{max-height:calc(100dvh - var(--head));overflow:auto}
+ .links [aria-current=page]{background:none;text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:5px}
+ html:not(.js) .nav-button{display:none}
+ html:not(.js) header{height:auto;position:static}
+ html:not(.js) header .wrap{flex-wrap:wrap;padding-block:10px}
+ html:not(.js) .links{order:3;display:flex;position:static;gap:8px 16px;flex-wrap:wrap;padding:0;border:none}
+ html:not(.js) .links a{font-size:.9rem;padding:5px 0}
+}
+@media(max-width:420px){.footerlinks{max-width:300px}}
