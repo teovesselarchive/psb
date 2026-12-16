@@ -11,7 +11,6 @@
 .arcade-strip h2{font-size:clamp(2.8rem,5.6vw,5.2rem);line-height:1;transform:rotate(-2deg)}
 .arcade-strip p{font-size:clamp(1rem,1.45vw,1.3rem);margin-top:10px}
 .arcade-strip .btn{margin-left:auto;flex:none}
-.arcade-strip .btn span{font:900 1.5em/1 Arial}
 .arcade-strip+.social{padding-top:clamp(47px,5vw,75px)}
 
 .arcade-launch span img{width:3.4em;max-width:none;opacity:.96}

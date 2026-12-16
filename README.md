@@ -2,6 +2,10 @@
 
 Static HTML, CSS and vanilla JavaScript for the Sacramento shop. Open `index.html` or serve the root directory. All 16 pages and the legacy home redirect are checked in. There are no runtime dependencies, package installs or build steps for hosting. Relative links work at the domain root, under a GitHub project path and when opening the files locally.
 
+## Loading indicator
+
+When a visible photo, a requested pizza slide or a page navigation takes more than 800 ms, `loading.js` displays a nonblocking 3D token. Both faces use a small embedded copy of `assets/psb-sacramento-stamp.webp`. The edge is made of 48 CSS panels. The token stays still when reduced motion is enabled. Navigation never waits for an animation to finish.
+
 ## Pages
 
 - `home/` redirects to the root homepage, which retains the eight-pie gallery, taped labels, full menu, location information, Accolades and Instagram photos.

@@ -121,10 +121,14 @@ function move(frames, duration, easing) {
   const player = photo.animate(frames,{duration,easing,fill:'forwards'});
   return player.finished.catch(()=>{}).then(()=>player.cancel());
 }
+let finishWait;
 async function transition() {
+  finishWait?.();
   const token = ++generation, index = wanted;
   if (index === slide) return;
+  const finish = finishWait = globalThis.psbWait?.(feature);
   const ready = await prepare(index);
+  finish?.();
   if (token !== generation || travelling) return;
   if (!ready) {
     wanted = slide;

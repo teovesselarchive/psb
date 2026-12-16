@@ -183,7 +183,7 @@ if ($('.cart-link') || $('#cart-data')) {
       const row=ui('article','saved-item'),img=ui('img'),details=ui('div');
       img.src=p.photo;img.alt='';
       const heading=ui('h3','heavy',name), links=ui('div','jump-links');
-      for (const [href,label] of [[p.pickup,'Pickup ↗'],[p.ship,'Shipping ↗']]) {
+      for (const [href,label] of [[p.pickup,'Pickup'],[p.ship,'Shipping']]) {
         const a=ui('a','',label); a.href=href; a.setAttribute('aria-label',label+' for '+name);links.append(a);
       }
       details.append(heading,links);

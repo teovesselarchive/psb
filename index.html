@@ -7,15 +7,16 @@
 <meta name="description" content="Sourdough pizza, slices and squares at 14th and O in Sacramento. See the menu, order a whole pie or plan your next pizza party.">
 <title>Pizza Supreme Being | Sourdough pizza in Sacramento, CA</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23cdee00'/%3E%3Ctext x='49' y='74' font-family='Georgia' font-weight='900' font-size='70' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=10">
-<link rel="stylesheet" href="pages.css?v=10">
-<link rel="stylesheet" href="arcade.css?v=4">
+<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="pages.css?v=11">
+<link rel="stylesheet" href="arcade.css?v=5">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Pizza Supreme Being","servesCuisine":"Pizza","telephone":"+19169175559","address":{"@type":"PostalAddress","streetAddress":"1425 14th St, Suite C","addressLocality":"Sacramento","addressRegion":"CA","postalCode":"95814","addressCountry":"US"},"openingHours":"Mo-Su 11:00-21:30","sameAs":["https://www.instagram.com/pizzasupremebeing/"]}</script>
 <meta property="og:title" content="Pizza Supreme Being | Sacramento, CA">
 <meta property="og:description" content="Being Supreme Since 2015. Slices, squares and 20-inch sourdough pies at 14th &amp; O.">
 <meta property="og:image" content="https://teovesselarchive.github.io/psb/assets/social.jpg?v=sliz">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<script defer src="loading.js?v=1"></script>
 </head>
 <body id="top" class="home-page">
 <svg class="tape-tones" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs>
@@ -55,7 +56,7 @@
   <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 9H6V6h4V3h4v3h4v3h-4v8h-4Z"/><path d="M4 14h4v3H4ZM1 18h22v5H1Z"/></svg><img src="assets/ink-play.svg" alt="Play me"></span>
 </button>
 <button type="button" class="tag-tape" id="tape" aria-label="See Pepperoni details"><img alt="" src="assets/tape-pepperoni.webp"></button>
-<div class="feature-nav" hidden><button type="button" id="prev" class="circle" aria-label="Previous pizza"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button><button type="button" id="next" class="circle" aria-label="Next pizza"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button></div>
+<div class="feature-nav" hidden><button type="button" id="prev" class="circle" aria-label="Previous pizza">Prev</button><button type="button" id="next" class="circle" aria-label="Next pizza">Next</button></div>
 <figcaption class="sr" aria-live="polite" id="current">Pepperoni</figcaption>
 </figure></div>
 <div class="checks" aria-hidden="true"></div></section>
@@ -68,7 +69,19 @@
 <section id="menu" tabindex="-1" class="inside home-menu" aria-labelledby="menuheading">
 <div class="wrap menu-top">
   <h2 id="menuheading">The Menu</h2>
-  <div class="menu-stamp"><img src="assets/psb-sacramento-stamp.webp" width="2048" height="2048" loading="lazy" alt=""></div>
+  <svg class="menu-doodle" viewBox="0 0 154 104" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6">
+    <g transform="rotate(-7 73 52)">
+      <path fill="var(--green)" d="M23 70 99 14c13 3 31 29 28 53l-17 4-1 10c-2 8-8 7-9 1l-1-12-31 1c-6 0-5 9-8 10-4 2-7-2-8-7l-10 1-2 13c-1 9-9 6-9 1V75l-8 1q-6-2 0-6Z"/>
+      <path fill="white" d="M21 69 96 10q27 15 27 54c-12 3-22-3-29 0-8 5-11-4-18-2l-25 5c-12 3-20 0-30 2Z"/>
+      <path fill="var(--green)" d="M92 18q-9-5-1-12c8-7 21 3 26 9q6 1 7 9c8 4 9 15 10 21 8 15-4 27-14 20-6-5-3-9-7-15-3-5-2-12-9-15-6-5-4-12-12-17Z"/>
+      <path d="M99 11q7 1 10 8m14 18 3 5m-1 12 1 4M80 45q6 0 8 4m-35 9 3-2" stroke-width="3"/>
+      <g fill="currentColor" stroke="none">
+        <ellipse cx="91" cy="31" rx="8" ry="7"/><ellipse cx="69" cy="53" rx="8" ry="6"/><ellipse cx="102" cy="54" rx="9" ry="6"/>
+        <path d="M15 21q3 14 13 14-11 1-13 16Q13 36 3 36q10-1 12-15ZM142 57q2 13 11 13-9 1-11 14-1-13-10-13 9-2 10-14Z"/>
+      </g>
+      <path d="m34 15 6 10m12-17 2 13m16-8-4 7"/>
+    </g>
+  </svg>
 </div>
 <div class="menu-paper">
  <nav class="menu-jump" aria-label="Menu categories"><div class="wrap"><a class="heavy" href="#pizza">Pizza</a><a class="heavy" href="#squares">Squares</a><a class="heavy" href="#wings">Wings</a><a class="heavy" href="#goodies">Goodies</a><a class="heavy" href="#salads">Salads</a><a class="heavy" href="#sweets">Sweets</a><a class="heavy" href="#dips">Dips</a><a class="heavy" href="#drinks">Drinks</a></div></nav>
@@ -550,10 +563,10 @@
 <button type="button" class="dish-expand" data-group="13" data-item="3" aria-label="View details for Arizona Iced Tea · Honey Green" aria-haspopup="dialog" hidden><span aria-hidden="true">+</span></button>
 </article></li></ul>
 </section></div>
-<div class="jump-links"><a href="https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM#6OTRDYTOCWCK4LPIPMHRNIIB">Today’s beer ↗</a><a href="https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM#OMLLY233SEWKYMSOIZOPAOLC">Today’s wine ↗</a></div>
+<div class="jump-links"><a href="https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM#6OTRDYTOCWCK4LPIPMHRNIIB">Today’s beer</a><a href="https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM#OMLLY233SEWKYMSOIZOPAOLC">Today’s wine</a></div>
 
 </section>
- <div class="center-links"><a class="btn" href="order/index.html">Order Online</a><a class="btn white" href="catering/index.html">Catering</a><a href="#top" class="inline heavy">Back to top ↑</a></div>
+ <div class="center-links"><a class="btn" href="order/index.html">Order Online</a><a class="btn white" href="catering/index.html">Catering</a><a href="#top" class="inline heavy">Back to top</a></div>
  </div></div>
 </section>
 <!-- /full-menu -->
@@ -572,7 +585,7 @@
 <span class="hours">11:00 AM – 9:30 PM</span>
 <small>We close early if we run out of dough.</small><br>
 <a class="phone inline" href="tel:+19169175559">(916) 917-5559</a><br>
-<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Pizza+Supreme+Being+1425+14th+Street+Suite+C+Sacramento+CA+95814"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Get Directions</a><br><a class="inline heavy visit-guide" href="visit/index.html">More about your visit →</a>
+<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Pizza+Supreme+Being+1425+14th+Street+Suite+C+Sacramento+CA+95814"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Get Directions</a><br><a class="inline heavy visit-guide" href="visit/index.html">More about your visit</a>
 </div>
 <figure id="shop-photo" class="photo">
 <img loading="lazy" src="assets/instagram-store.webp" alt="Wings and dipping sauce in front of Pizza Supreme Being’s sidewalk tables in Sacramento">
@@ -600,17 +613,17 @@
   <article>
     <h3 class="heavy">Diners, Drive-Ins and Dives</h3>
     <p>On “Coast to Coast Creations,” Guy Fieri stopped by 14th &amp; O for our <a href="#forest-floor-mushroom">Forest Floor Mushroom</a> and <a href="#lap-cheong-square">Lap Cheong Square</a>.</p>
-    <a class="heavy recipe-link" href="https://www.foodnetwork.com/recipes/lap-cheong-square-pizza-with-garlic-cream-and-hot-honey-24085582">Get the recipe on Food Network <span aria-hidden="true">↗</span></a>
+    <a class="heavy recipe-link" href="https://www.foodnetwork.com/recipes/lap-cheong-square-pizza-with-garlic-cream-and-hot-honey-24085582">Get the recipe on Food Network</a>
   </article>
   <article>
     <h3 class="heavy">20th in the world</h3>
     <p>We took our <a href="#cheese">cheese pie</a> to Vegas and placed 20th in the World’s Best Cheese Slice division at the 2025 International Pizza Challenge.</p>
-    <a class="heavy recipe-link" href="https://pizzatoday.com/news/international-pizza-challenge-2025-daily-results/148852/">See the results in Pizza Today <span aria-hidden="true">↗</span></a>
+    <a class="heavy recipe-link" href="https://pizzatoday.com/news/international-pizza-challenge-2025-daily-results/148852/">See the results in Pizza Today</a>
   </article>
   <article>
     <h3 class="heavy">Esquire Magazine</h3>
     <p>SPAM, pineapple and fresh jalapeños. Our <a href="#hawaiian">Hawaiian</a> made Esquire’s national roundup of pineapple pizzas.</p>
-    <a class="heavy recipe-link" href="https://www.esquire.com/food-drink/food/a60695672/pineapple-hawaiian-pizza/">Read the Esquire feature <span aria-hidden="true">↗</span></a>
+    <a class="heavy recipe-link" href="https://www.esquire.com/food-drink/food/a60695672/pineapple-hawaiian-pizza/">Read the Esquire feature</a>
   </article>
 </div>
 </div>
@@ -626,7 +639,7 @@
       </svg>
     </div>
     <div><h2>River City Roll</h2><p>Skate with Big Sliz from Tower Bridge to 14th &amp; O.</p></div>
-    <button type="button" class="btn white" data-arcade aria-haspopup="dialog" aria-controls="psb-arcade">Play now <span aria-hidden="true">→</span></button>
+    <button type="button" class="btn white" data-arcade aria-haspopup="dialog" aria-controls="psb-arcade">Play now</button>
   </div>
 </section>
 <section class="social" aria-label="On Instagram"><div class="wrap">
@@ -638,7 +651,7 @@
 <footer><div class="wrap"><a aria-label="Pizza Supreme Being home" class="logo" href="#top"><img class="mark" src="assets/psb.webp" alt=""></a>
 <nav class="footerlinks" aria-label="Footer"><a href="order/index.html">Order Online</a><a href="menu/index.html">Menu</a><a href="catering/index.html">Catering</a><a href="visit/index.html">Visit Us</a><a href="merch/index.html">Merch</a><a href="careers/index.html">Careers</a><a href="#accolades">Accolades</a><a href="accessibility/index.html">Accessibility</a><a href="cart/index.html">Merch Cart</a><a href="mailto:info@pizzasupremebeing.com">Email Us</a><a href="https://www.instagram.com/pizzasupremebeing/">Instagram</a></nav>
 <div class="colophon"><small>© 2026 Pizza Supreme Being</small>
-<a href="https://vessel-archive.com/" target="_blank" rel="noopener noreferrer" class="design-credit">Designed by <strong>Vessel Archive</strong> <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a></div></div></footer>
+<a href="https://vessel-archive.com/" target="_blank" rel="noopener noreferrer" class="design-credit">Designed by <strong>Vessel Archive</strong><span class="sr"> (opens in a new tab)</span></a></div></div></footer>
 <dialog id="item" aria-labelledby="dish-title">
 <button type="button" class="circle close" aria-label="Close details">×</button>
 <div class="dishshot" hidden><img alt=""><div class="formats" hidden><button type="button" data-mode="0">Whole pie</button><button type="button" data-mode="1">Slice</button></div></div>
@@ -676,8 +689,8 @@
   </div>
 </dialog>
 <script src="access.js?v=2"></script>
-<script src="shop.js?v=8"></script>
-<script src="pages.js?v=4"></script>
+<script src="shop.js?v=9"></script>
+<script src="pages.js?v=5"></script>
 <script src="arcade.js?v=5"></script>
 
 </body></html>

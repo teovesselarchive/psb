@@ -67,8 +67,9 @@ function page(route,title,description,content) {
 <meta property="og:description" content="${escape(description)}">
 <meta property="og:image" content="https://teovesselarchive.github.io/psb/assets/social.jpg?v=sliz">
 ${icon}
-<link rel="stylesheet" href="${up}style.css?v=10">
-<link rel="stylesheet" href="${up}pages.css?v=10">
+<link rel="stylesheet" href="${up}style.css?v=11">
+<link rel="stylesheet" href="${up}pages.css?v=11">
+<script defer src="${up}loading.js?v=1"></script>
 </head>
 <body class="inside ${section}-page" id="top">
 ${route==='menu'?tones:''}
@@ -81,8 +82,8 @@ ${checks}
 ${common(foot)}
 ${route==='menu'?modal+'\n'+menuData:''}
 <script src="${up}access.js?v=2"></script>
-<script src="${up}shop.js?v=8"></script>
-<script src="${up}pages.js?v=4"></script>
+<script src="${up}shop.js?v=9"></script>
+<script src="${up}pages.js?v=5"></script>
 </body>
 </html>`;
  const dest = join(root,local(route));
@@ -135,7 +136,7 @@ ${id==='wings'?wingArt:''}${dishCards(i)}
 ${children.length?`<div class="menu-subsections">${children.map(k=>`<section id="${ids[k]}" aria-labelledby="${ids[k]}-title">
 <h3 class="cooper" id="${ids[k]}-title">${escape(menu[k][0])}</h3>
 ${dishCards(k)}</section>`).join('\n')}</div>`:''}
-${id==='drinks'?`<div class="jump-links"><a href="${aisle('beer')}">Today’s beer ↗</a><a href="${aisle('wine')}">Today’s wine ↗</a></div>`:''}
+${id==='drinks'?`<div class="jump-links"><a href="${aisle('beer')}">Today’s beer</a><a href="${aisle('wine')}">Today’s wine</a></div>`:''}
 ${id==='salads'?`<p class="footnote" id="allergy">${caesarNote}</p>`:''}
 </section>`;
 }
@@ -143,7 +144,7 @@ ${id==='salads'?`<p class="footnote" id="allergy">${caesarNote}</p>`:''}
 const fullMenu = `<div class="menu-paper">
  <nav class="menu-jump" aria-label="Menu categories"><div class="wrap">${menuLinks}</div></nav>
  <div class="wrap all-food">${mainSections.map(items).join('\n')}
- <div class="center-links">${btn(order,'Order Online')}${btn(local('catering'),'Catering','white')}<a href="#top" class="inline heavy">Back to top ↑</a></div>
+ <div class="center-links">${btn(order,'Order Online')}${btn(local('catering'),'Catering','white')}<a href="#top" class="inline heavy">Back to top</a></div>
  </div></div>`;
 
 // Rebuild both views from the same dish rows. Keep the hero images first in the load queue.
@@ -153,7 +154,19 @@ const homeMenu = `<!-- full-menu -->
 <section id="menu" tabindex="-1" class="inside home-menu" aria-labelledby="menuheading">
 <div class="wrap menu-top">
   <h2 id="menuheading">The Menu</h2>
-  <div class="menu-stamp"><img src="assets/psb-sacramento-stamp.webp" width="2048" height="2048" loading="lazy" alt=""></div>
+  <svg class="menu-doodle" viewBox="0 0 154 104" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6">
+    <g transform="rotate(-7 73 52)">
+      <path fill="var(--green)" d="M23 70 99 14c13 3 31 29 28 53l-17 4-1 10c-2 8-8 7-9 1l-1-12-31 1c-6 0-5 9-8 10-4 2-7-2-8-7l-10 1-2 13c-1 9-9 6-9 1V75l-8 1q-6-2 0-6Z"/>
+      <path fill="white" d="M21 69 96 10q27 15 27 54c-12 3-22-3-29 0-8 5-11-4-18-2l-25 5c-12 3-20 0-30 2Z"/>
+      <path fill="var(--green)" d="M92 18q-9-5-1-12c8-7 21 3 26 9q6 1 7 9c8 4 9 15 10 21 8 15-4 27-14 20-6-5-3-9-7-15-3-5-2-12-9-15-6-5-4-12-12-17Z"/>
+      <path d="M99 11q7 1 10 8m14 18 3 5m-1 12 1 4M80 45q6 0 8 4m-35 9 3-2" stroke-width="3"/>
+      <g fill="currentColor" stroke="none">
+        <ellipse cx="91" cy="31" rx="8" ry="7"/><ellipse cx="69" cy="53" rx="8" ry="6"/><ellipse cx="102" cy="54" rx="9" ry="6"/>
+        <path d="M15 21q3 14 13 14-11 1-13 16Q13 36 3 36q10-1 12-15ZM142 57q2 13 11 13-9 1-11 14-1-13-10-13 9-2 10-14Z"/>
+      </g>
+      <path d="m34 15 6 10m12-17 2 13m16-8-4 7"/>
+    </g>
+  </svg>
 </div>
 ${fullMenu.replaceAll('loading="eager"','loading="lazy"')}
 </section>
@@ -184,7 +197,7 @@ ${ids[i]==='salads'?'<p class="footnote">'+caesarNote+'</p>':''}</section>`;
 page('accessibility','Accessibility and Text Menu','Get help with an order, contact the Sacramento shop and read the complete Pizza Supreme Being menu in plain text.',
  `<section class="access-top texture"><div class="wrap reading">
  ${ink('Accessibility')}
- <div class="jump-links"><a href="#text-menu">Skip to the text menu ↓</a></div>
+ <div class="jump-links"><a href="#text-menu">Skip to the text menu</a></div>
  <div class="access-inner" hidden>
   <fieldset><legend class="heavy">Display settings</legend>
    <label>Higher contrast<input type="checkbox" data-pref="contrast"></label>
@@ -206,7 +219,7 @@ page('accessibility','Accessibility and Text Menu','Get help with an order, cont
  <div class="heading-line"><h2>Text menu</h2></div>
  <nav class="jump-links" aria-label="Text menu sections">${menuLinks.replaceAll('href="#','href="#text-')}</nav>
  ${txtMenu}
- <div class="center-links">${btn(order,'Order Online')}<a class="inline heavy" href="#text-menu">Back to menu ↑</a></div>
+ <div class="center-links">${btn(order,'Order Online')}<a class="inline heavy" href="#text-menu">Back to menu</a></div>
  </div></div>`);
 
 const cateringURL=shop+'/catering#block-67688c353774c94dc59e';
@@ -235,13 +248,13 @@ page('catering','Pizza Catering in Sacramento','Plan a party with 20-inch sourdo
  <label id="salad-type" hidden>Salad choice<select id="variety"><option>Caesar</option><option>Wedge</option><option>Seasonal grain</option></select></label>
  </div>
  <p>Caesar, wedge or seasonal grain salad costs $78 per tray. A tray feeds about six people.</p>
- <a class="inline heavy" href="menu/index.html#pizza">Check out the pies →</a>
+ <a class="inline heavy" href="menu/index.html#pizza">Check out the pies</a>
  </div>
  <div class="ticket" id="request">${slizSticker}<h3 class="heavy">Your pizza plan</h3>
  <div id="estimate" aria-live="polite" aria-atomic="true"><p>20 people, 5 pies, 40 slices.</p></div>
  <button type="button" id="copy-plan" hidden>Copy plan</button><span role="status" id="copied"></span>
  <p class="request-note">Copy your plan into the Message field on our form. Add your contact info, address, event date and Pacific time. We’ll send a quote within 48 hours.</p>
- ${btn(cateringURL,'Open Request Form ↗')}<small class="helper">Please send catering questions through the form so the shop phone stays free.</small>
+ ${btn(cateringURL,'Open Request Form')}<small class="helper">Please send catering questions through the form so the shop phone stays free.</small>
  </div></section></div>`);
 
 function framed(src,alt,label,link) {
@@ -265,12 +278,12 @@ page('visit','Visit Us at 14th and O','Directions, shop hours and the phone numb
  </div></section>${checks}
  <div class="white-page"><section class="wrap visit-info"><div>
  <h2>At the shop</h2><p>Grab a slice and a cold beer. Split some wings. Save room for a swirl of soft serve.</p>
- <a href="menu/index.html" class="inline heavy">See the menu →</a></div>
+ <a href="menu/index.html" class="inline heavy">See the menu</a></div>
  <div class="questions">${questions.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('\n')}</div>
  </section>
  <div class="wrap shop-strip">
  ${[['Dgg5bmHAx1p','Al Pastor slice'],['DgnIQYespGs','Chicken wings'],['DgqHu2HvUBe','Zio Trio square']].map(([post,label])=>`<a href="${instagram}p/${post}/"><img loading="lazy" src="assets/instagram-${post}.webp" alt="${label} on Instagram"></a>`).join('')}
- </div><div class="center-links"><a class="heavy inline" href="${instagram}">@pizzasupremebeing ↗</a></div></div>`);
+ </div><div class="center-links"><a class="heavy inline" href="${instagram}">@pizzasupremebeing</a></div></div>`);
 
 const jobs = [
  ['Baker & pizza maker','Start with the dough. Bake bread, stretch pies and run the oven through the rush.'],
@@ -306,10 +319,10 @@ products.forEach((p,i)=>{
  p.photo=photos[p.photos[0][0]];
 });
 const productPath = p => 'merch/p/'+p.slug;
-const cart = '<a class="cart-link heavy" href="cart/index.html">Merch cart <span data-count></span>→</a>';
+const cart = '<a class="cart-link heavy" href="cart/index.html">Merch cart <span data-count></span></a>';
 const gallery = (items) => `<ul class="products">${items.map(p=>`
 <li><a href="${local(productPath(p))}"><div class="product-shot"><img class="shop-img" src="${photos[p.photos[0][0]]}" alt=""><span class="price-tag" data-price="${p.price}">${money(p.price)}</span></div>
-<div class="product-name heavy">${p.name}<span aria-hidden="true">↗</span></div></a></li>`).join('')}</ul>`;
+<div class="product-name heavy">${p.name}</div></a></li>`).join('')}</ul>`;
 const shelves = [['merch','All merch'],['merch/plushie','Plushies'],['merch/jersey','Jersey'],['merch/hats','Hats']];
 for (const [route,label] of shelves){
  const visible = route==='merch'?products:products.filter(p=>route==='merch/'+p.type);
@@ -319,7 +332,7 @@ for (const [route,label] of shelves){
  `<div class="white-page racks"><div class="wrap">
  <nav class="shelves" aria-label="Merch categories">${bar}</nav>
  ${visible.length===1?`<div class="single-shelf">${gallery(visible)}<div><h2>${visible[0].name}</h2><p>${visible[0].copy}</p>${btn(local(productPath(visible[0])),route==='merch/jersey'?'Details & sizing':'View hat')}</div></div>`:gallery(visible)}
- <div class="center-links"><a class="inline heavy" href="${instagram}">Follow for new drops ↗</a></div></div></div>`);
+ <div class="center-links"><a class="inline heavy" href="${instagram}">Follow for new drops</a></div></div></div>`);
 }
 const jerseyGuide = `<details class="size-guide"><summary class="heavy">Jersey measurements in inches</summary>
  <p>Measure across the chest just below the armholes, down the center back from the collar to the hem, and from the shoulder seam to the sleeve edge. Allow 0.6 inches either way.</p>
@@ -334,17 +347,17 @@ const jerseyGuide = `<details class="size-guide"><summary class="heavy">Jersey m
 for (const p of products){
  const [lead,alt]=p.photos[0];
  page(productPath(p),p.name,p.copy,
- `<div class="wrap trail"><a class="heavy inline" href="merch/index.html">← All merch</a>${cart}</div>
+ `<div class="wrap trail"><a class="heavy inline" href="merch/index.html">All merch</a>${cart}</div>
  <section class="wrap product-detail"><div>
  <div class="product-shot detail-shot"><img class="shop-img" id="main-img" src="${photos[lead]}" alt="${alt}"></div>
  ${p.photos.length>1?`<div class="angles" aria-label="Product views" role="group">${p.photos.map(([id,label],n)=>`<a href="${photos[id]}" data-label="${label}" aria-current="${n===0?'true':'false'}">${['Front','Back','Size chart'][n]}</a>`).join('')}</div>`:''}
  </div><div class="product-copy">
  <h1 class="cooper">${p.name}</h1><p class="product-price" data-price="${p.price}">${money(p.price)}</p>
  <p>${p.copy}</p>${p.note?'<p>'+p.note+'</p>':''}
- ${p.type==='jersey'?`<a class="inline heavy" href="${photos[5]}" target="_blank" rel="noopener">Open full size chart ↗</a>${jerseyGuide}`:''}
+ ${p.type==='jersey'?`<a class="inline heavy" href="${photos[5]}" target="_blank" rel="noopener">Open full size chart</a>${jerseyGuide}`:''}
  <div class="buy-options">
- ${btn(escape(p.pickup),'Pick up with pizza ↗')}
- ${btn(shop+'/'+productPath(p),'Ship to me ↗','white')}</div>
+ ${btn(escape(p.pickup),'Pick up with pizza')}
+ ${btn(shop+'/'+productPath(p),'Ship to me','white')}</div>
  <small>Pick up through Square or order shipping from the PSB merch store. Choose your final options and check out there.</small>
  <form class="save-item" data-slug="${p.slug}" hidden>
  ${p.type==='jersey'?'<label>Size<select name="size"><option>S</option><option>M</option><option>L</option><option>XL</option></select></label>':''}
@@ -358,13 +371,13 @@ for (const p of products){
 page('cart','Merch Cart','Review your saved merch, check your shipping cart or pick up PSB gear with a pizza in Sacramento.',
  `<section class="cover texture basket-top"><div class="wrap">
  ${ink('Merch cart')}<p>Shopping for pickup or shipping? Each store has its own cart.</p>
- <div class="pair">${btn(shop+'/cart','Open shipping cart ↗') }${btn(aisle('merch'),'Shop pickup on Square ↗','white')}</div>
+ <div class="pair">${btn(shop+'/cart','Open shipping cart') }${btn(aisle('merch'),'Shop pickup on Square','white')}</div>
  </div></section>${checks}
  <div class="white-page"><div class="wrap saved">
  <section id="saved-list" hidden><h2>Your list</h2>
  <p>Keep your picks here while you shop. Open each item below and add it in the store to check out. Your list stays on this device.</p>
  <div class="saved-rows"></div><p class="heavy sum" aria-live="polite"></p></section>
- <div class="heading-line"><h2>Shop the collection</h2><a href="merch/index.html" class="inline heavy">All merch →</a></div>
+ <div class="heading-line"><h2>Shop the collection</h2><a href="merch/index.html" class="inline heavy">All merch</a></div>
  ${gallery(products)}
  <script type="application/json" id="cart-data">${JSON.stringify(products.map(p=>({...p,ship:shop+'/'+productPath(p),url:'../'+local(productPath(p))})))}</script>
  </div></div>`);
@@ -376,14 +389,14 @@ const onlineGroups = ['pizza','dips','salads','drinks'].map(id=>{
  return `<section class="online-group" id="order-${id}"><h3 class="cooper">${id==='pizza'?'Whole pies':name}</h3>
  ${rows.filter(r=>r[7]).map(row=>{
  const amount=row[4]==='sausage-alla-vodka'?48:row[labels.length+1];
- return `<a href="${escape(row[7])}"><span>${escape(row[0])}${row[8]?'<small class="dish-credit">'+escape(row[8].label)+'</small>':''}</span><b>${money(amount)} ↗</b></a>`
+ return `<a href="${escape(row[7])}"><span>${escape(row[0])}${row[8]?'<small class="dish-credit">'+escape(row[8].label)+'</small>':''}</span><b>${money(amount)}</b></a>`
  }).join('')}
  ${flavors.map(k=>{
    const [drink,,,variants,options]=menu[k];
-   return `<section class="online-flavors"><h4 class="heavy"><a href="${escape(options.url)}">${escape(drink)} <span>${money(variants[0][2])} ↗</span></a></h4>
+   return `<section class="online-flavors"><h4 class="heavy"><a href="${escape(options.url)}">${escape(drink)} <span>${money(variants[0][2])}</span></a></h4>
    <ul>${variants.map(row=>`<li>${escape(row[0])}</li>`).join('')}</ul><small>Choose your flavor on Square.</small></section>`;
  }).join('')}
- ${id==='drinks'?`<div class="jump-links"><a href="${aisle('beer')}">Beer ↗</a><a href="${aisle('wine')}">Wine ↗</a></div>`:''}</section>`;
+ ${id==='drinks'?`<div class="jump-links"><a href="${aisle('beer')}">Beer</a><a href="${aisle('wine')}">Wine</a></div>`:''}</section>`;
 });
 const orderQA=[
  ['How does pickup work?','Pick a time on Square and check it before paying. If we need to move your pickup, we’ll contact you about a new time or a refund. Once the order is ready at the agreed time, we can’t refund it.'],
@@ -395,18 +408,18 @@ const orderQA=[
 page('order','Order Pizza Online','Choose your whole pie, sides, salad or drink. See pickup and delivery information for Pizza Supreme Being in Sacramento.',
  `<section class="cover texture order-cover"><div class="wrap split"><div>
  ${ink('Order pizza')}<p>Pick up at 14th &amp; O or choose delivery on Square. Just want a slice? Come say hi at the counter.</p>
- <div class="pair">${btn(square,'Start an order ↗')}${btn('#online','Pick a pie','white')}</div>
- <div class="jump-links"><a href="#ordering-faq">Pickup &amp; delivery FAQ ↓</a></div></div>
+ <div class="pair">${btn(square,'Start an order')}${btn('#online','Pick a pie','white')}</div>
+ <div class="jump-links"><a href="#ordering-faq">Pickup &amp; delivery FAQ</a></div></div>
  <div class="order-art" aria-hidden="true">${stars}<img src="assets/pepperoni-tray.webp" alt=""><img src="assets/grape.webp" alt=""></div>
  </div></section>${checks}
  <div class="white-page"><div class="wrap online" id="online"><h2>Order by item</h2>
  <p>Choose an item to customize it on Square. Online prices are shown below. The shop has a <a class="inline heavy" href="menu/index.html">bigger menu</a> at the counter.</p>
  <nav class="jump-links" aria-label="Order categories"><a href="#order-pizza">Pies</a><a href="#order-dips">Dips</a><a href="#order-salads">Salads</a><a href="#order-drinks">Drinks</a><a href="merch/index.html">Merch</a></nav>
  <div class="online-list">${onlineGroups.join('')}</div>
- <div class="center-links">${btn(square,'Open Square menu ↗')}</div></div></div>
+ <div class="center-links">${btn(square,'Open Square menu')}</div></div></div>
  <section class="wrap visit-info ordering" id="ordering-faq"><div><h2>Before you order</h2>
  <p>Check your time and location before you pay. For the shortest trip from oven to table, pick up at the shop.</p>
- <a href="https://curbyourpickup.square.site/" class="inline heavy">Full ordering policies ↗</a></div>
+ <a href="https://curbyourpickup.square.site/" class="inline heavy">Full ordering policies</a></div>
  <div class="questions">${orderQA.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`);
 const alias=join(root,'home','index.html');
 mkdirSync(dirname(alias),{recursive:true});
