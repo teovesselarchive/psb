@@ -1,14 +1,5 @@
-/* Triple Take Marker retains the handwriting alternates in the shop's font. */
-@font-face{
- font-family:"Triple Take Marker";
- src:url("assets/triple-take-marker.woff") format("woff");
- font-weight:400;
- font-style:normal;
- font-display:swap;
- font-feature-settings:"calt" 1;
-}
 *{box-sizing:border-box}
-:root{--blue:#74bcf6;--green:#cdee00;--black:#0a0a09;--white:#fff;--heavy:"Arial Black","Arial-Black",Arial,Helvetica,sans-serif;--marker:"Triple Take Marker","Arial Narrow",Arial,sans-serif;--sign:SignPainter,"SignPainter-HouseScript","Brush Script MT","Segoe Script",cursive;--cooper:"Cooper Black","CooperBlackStd","cooper-black-std",Georgia,serif;--head:82px;--edge:max(5vw,(100vw - 1400px)/2);scroll-padding-top:var(--head);scroll-behavior:smooth}
+:root{--blue:#74bcf6;--green:#cdee00;--black:#0a0a09;--white:#fff;--heavy:"Arial Black","Arial-Black",Arial,Helvetica,sans-serif;--sign:SignPainter,"SignPainter-HouseScript","Brush Script MT","Segoe Script",cursive;--cooper:"Cooper Black","CooperBlackStd","cooper-black-std",Georgia,serif;--head:82px;--edge:max(5vw,(100vw - 1400px)/2);scroll-padding-top:var(--head);scroll-behavior:smooth}
 body{margin:0;color:var(--black);background:var(--blue);font:1.05rem/1.42 Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
 button,a,input,summary{font:inherit;color:inherit;touch-action:manipulation}
 button,summary{cursor:pointer}
@@ -72,7 +63,7 @@ header .wrap{height:100%;justify-content:space-between;gap:22px}
 .tag-tape:hover{transform:rotate(-5deg) scale(1.045)}
 .tag-tape img{width:100%;display:block}
 .tag-tape{container-type:inline-size}
-.paper{background:var(--green);font:400 12cqw/1.04 var(--marker);text-wrap:balance;padding:4% 5%;text-align:center;text-transform:uppercase;display:block;position:relative;isolation:isolate;clip-path:polygon(0 0,12% 1%,33% 0,78% 2%,100% 0,99.5% 15%,100% 32%,99.5% 44%,100% 65%,99.5% 74%,100% 90%,99.7% 100%,74% 98%,20% 100%,0 98%,.6% 80%,0 67%,.5% 42%,0 31%,.7% 16%)}
+.paper{background:var(--green);font:900 9cqw/1.04 var(--heavy);text-wrap:balance;padding:4% 5%;text-align:center;text-transform:uppercase;display:block;position:relative;isolation:isolate;clip-path:polygon(0 0,12% 1%,33% 0,78% 2%,100% 0,99.5% 15%,100% 32%,99.5% 44%,100% 65%,99.5% 74%,100% 90%,99.7% 100%,74% 98%,20% 100%,0 98%,.6% 80%,0 67%,.5% 42%,0 31%,.7% 16%)}
 .paper:after{content:"";position:absolute;inset:0;background:var(--grain);mix-blend-mode:multiply;opacity:.32}
 .sliz-sticker{position:absolute;height:auto;pointer-events:none;filter:drop-shadow(2px 3px 0 var(--black))}
 .feature .sliz-sticker{width:35%;bottom:-4%;right:-9%;transform:rotate(6deg);z-index:3}
@@ -268,14 +259,6 @@ footer .wrap{justify-content:center}
 
 /* Menu credits stay with the dish in the menu and its detail view. */
 .dish-credit{display:block;grid-column:1/-1;justify-self:start;width:fit-content;max-width:100%;margin:5px 0;background:var(--green);color:var(--black);padding:4px 7px;transform:rotate(-1.65deg);font:900 .7rem/1.23 var(--heavy);letter-spacing:-.018em;text-transform:uppercase;text-wrap:balance;text-align:center}
-.special,.detail .marker-special{font:400 1.04rem/1.11 var(--marker);text-transform:uppercase;letter-spacing:normal}
-:root :is(.sign>span,.paper,.special,.marker-special,.price-tag,.product-price,.arcade-launch span){
- font-kerning:normal;
- font-variant-ligatures:contextual;
- font-feature-settings:"calt" 1;
- font-synthesis:none;
- -webkit-text-stroke:0;
-}
 .pizza-grid .dish-credit{max-width:min(100%,15em);margin:10px 0 7px}
 .online-group .dish-credit{margin:10px 0 6px}
 .detail .dish-credit{margin:15px 0 8px}

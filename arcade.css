@@ -1,6 +1,6 @@
 /* Big Sliz is both the homepage sticker and the entrance to the arcade. */
 .arcade-launch{position:absolute;z-index:4;width:35%;aspect-ratio:628/744;right:-9%;bottom:-4%;border-radius:30%}
-.arcade-launch span{position:absolute;bottom:1%;left:40%;display:flex;align-items:center;gap:.29em;white-space:nowrap;transform:translateX(-50%) rotate(-8deg);font:400 clamp(1rem,1.6vw,1.5rem)/1 var(--marker);text-transform:uppercase;letter-spacing:normal;color:var(--black);background:var(--green);padding:.21em .48em .21em .35em;border:2px solid;box-shadow:1px 2px;transition:transform .18s}
+.arcade-launch span{position:absolute;bottom:1%;left:40%;display:flex;align-items:center;gap:.29em;white-space:nowrap;transform:translateX(-50%) rotate(-8deg);font-size:clamp(1rem,1.6vw,1.5rem);color:var(--black);background:var(--green);padding:.18em .45em .18em .33em;border:2px solid;box-shadow:1px 2px;transition:transform .18s}
 .arcade-launch svg{width:.84em;fill:currentColor}
 .feature .sliz-sticker{transition:transform .2s ease-out}
 .feature:has(.arcade-launch:is(:hover,:focus-visible)) .sliz-sticker{transform:translateY(-3%) rotate(-3deg)}
@@ -13,125 +13,75 @@
 .arcade-strip .btn{margin-left:auto;flex:none}
 .arcade-strip .btn span{font:900 1.5em/1 Arial}
 .arcade-strip+.social{padding-top:clamp(47px,5vw,75px)}
-.mini-claw{position:relative;width:20%;align-self:stretch;flex:none}
-.mini-claw>*{position:absolute;left:50%;transform:translateX(-50%);width:auto;max-width:none}
-.mini-claw img{height:123%;bottom:-18%;transform:translateX(-50%) rotate(6deg);filter:drop-shadow(2px 3px 0 var(--black))}
-.mini-claw svg{height:127%;bottom:58%;z-index:1}
+
+.arcade-launch span img{width:3.4em;max-width:none;opacity:.96}
+.skate-sticker{width:min(166px,18%);flex:none;transform:rotate(-11deg);margin:-30px 0 -27px;filter:drop-shadow(3px 4px #100d1f)}
+.skate-sticker img{width:80%;height:auto;margin:auto auto -10%}
+.skate-sticker svg{width:100%}
 @media(max-width:700px){
  .arcade-launch{right:-7%;bottom:-3%}
- .arcade-launch span{left:43%;bottom:0;font-size:clamp(.88rem,3.9vw,1.22rem);padding:.17em .36em;gap:.2em}
- .arcade-strip .wrap{display:grid;grid-template-columns:31% 65%;gap:15px 4%;padding:32px 0 35px}
- .arcade-strip h2{font-size:min(7.9vw,3.2rem)}
- .arcade-strip p{line-height:1.22;margin-top:7px}
- .arcade-strip .btn{font-size:.91rem;min-height:44px;margin:0;justify-self:start;padding:9px 19px}
- .mini-claw{grid-row:span 2;width:100%;height:130px;align-self:center}
- .mini-claw img{height:auto;width:min(92%,127px);bottom:0}
- .mini-claw svg{height:auto;width:min(82%,112px);bottom:min(24vw,131px)}
+ .arcade-launch span{left:43%;bottom:0;font-size:clamp(.84rem,3.8vw,1.22rem);padding:.17em .36em;gap:.2em}
+ .arcade-strip .wrap{display:grid;grid-template-columns:29% 66%;gap:15px 5%;padding:32px 0}
+ .arcade-strip h2{font-size:min(7.55vw,3.2rem)}
+ .arcade-strip p{line-height:1.25;margin-top:8px}
+ .arcade-strip .btn{font-size:.92rem;min-height:44px;margin:0;justify-self:start;padding:9px 19px}
+ .skate-sticker{grid-row:span 2;width:100%;margin:0}
 }
-@media(max-width:370px){
- .feature .sliz-sticker,.arcade-launch{width:32%}
-}
+@media(max-width:370px){.feature .sliz-sticker,.arcade-launch{width:32%}}
 
-/* Full-screen cabinet. Keep close, sound, and play controls within thumb reach. */
-#psb-arcade{--ink:#0a0a12;--cabinet:min(516px,92vw,calc((100dvh - 149px) * .795));inset:0;margin:auto;padding:0;border:0;border-radius:0;background:#97cdff;color:var(--ink);width:100%;height:100%;height:100dvh;max-width:none;max-height:none;box-shadow:none;overflow:auto}
+/* Leave room for the controls even with the mobile browser bar visible. */
+#psb-arcade{--ink:#100e1d;--lime:#cdee00;inset:0;margin:auto;padding:0;border:0;border-radius:0;color:var(--ink);width:100%;height:100%;height:100dvh;max-width:none;max-height:none;box-shadow:none;overflow:auto;overscroll-behavior:contain;background:repeating-conic-gradient(from 0deg at 50% 48%,#74bcf6 0deg 10deg,#94ceff 10deg 20deg)}
 #psb-arcade::backdrop{background:#74bcf6}
-#psb-arcade button{-webkit-tap-highlight-color:transparent}
-#psb-arcade button:focus-visible{outline:3px solid white;box-shadow:0 0 0 6px #252053;outline-offset:1px}
-.arcade-room{min-height:100%;width:100%;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;isolation:isolate;overflow:hidden;gap:12px;padding:max(10px,env(safe-area-inset-top)) 8px max(10px,env(safe-area-inset-bottom));background:repeating-conic-gradient(from 0deg at 50% 46%,#74bcf6 0deg 10deg,#95cdff 10deg 20deg)}
-.arcade-bar{position:relative;z-index:6;display:flex;align-items:center;justify-content:flex-end;gap:12px;width:max(285px,var(--cabinet));max-width:94vw}
-.arcade-bar button,.arcade-score{height:44px;background:white;border:2.5px solid;border-radius:50%;box-shadow:2px 3px 0;display:flex;justify-content:center;align-items:center;transition:transform .15s}
-.arcade-bar button{width:44px}
-.arcade-bar svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.arcade-bar button:hover,.arcade-bar button[aria-pressed="true"]{background:var(--green);transform:rotate(-4deg)}
-.arcade-sound[aria-pressed="false"] .audible,.arcade-sound[aria-pressed="true"] .muted{display:none}
-.arcade-score{padding:0 16px;font:1000 15px/1 var(--heavy);letter-spacing:-.03em;text-transform:uppercase;gap:8px;margin-right:auto;border-radius:35px}
-.arcade-score svg{fill:var(--green);width:20px}
-#sliz-wins{font:900 18px/1 monospace}
-.sliz-machine{position:relative;width:max(280px,var(--cabinet));max-width:94vw;container-type:inline-size;border:3px solid;background:var(--blue);border-radius:24px 24px 16px 16px;box-shadow:6px 7px var(--ink),inset 4px 0 #fff8,inset -5px 0 #2675ad;user-select:none;-webkit-user-select:none}
-.sliz-sign{position:relative;height:18cqw;display:flex;align-items:center;justify-content:center;gap:3.5cqw;background:var(--green);text-align:center;border-bottom:3px solid;border-radius:20px 20px 0 0;box-shadow:inset 0 4px #f5ffa1,inset 0 -5px #9dae00}
-.sliz-sign::before,.sliz-sign::after{content:"";position:absolute;width:88%;left:6%;height:1.3cqw;background:radial-gradient(circle at center,#fff 0 37%,#0a0a12 41% 52%,transparent 55%) 0 0/4cqw 100%;top:1.42cqw;animation:sliz-bulbs 1.45s ease-in-out 3 alternate}
-.sliz-sign::after{top:auto;bottom:1.4cqw;animation-direction:alternate-reverse}
-@keyframes sliz-bulbs{from{opacity:.62}to{opacity:1;filter:drop-shadow(0 0 3px white)}}
-.sliz-sign span{font-size:7.4cqw;line-height:1;transform:rotate(12deg)}
-#arcade-heading{font:1000 10.2cqw/.98 var(--cooper);color:#fff;letter-spacing:-.048em;paint-order:stroke fill;-webkit-text-stroke:.82cqw var(--ink);text-shadow:.48cqw .69cqw 0 var(--ink);transform:rotate(-2.5deg) translateY(-.4cqw);white-space:nowrap}
-.sliz-rail{height:3.6cqw;border-bottom:2px solid;background:repeating-conic-gradient(var(--ink) 0 25%,white 0 50%) 0 0/6.4cqw 6.4cqw}
-.arcade-window{position:relative;margin:2.5cqw 3cqw 2.4cqw;border-radius:9px;border:3px solid;background:#14204b;overflow:hidden;box-shadow:0 2px #fff8}
-#sliz-glass{width:100%;touch-action:none;cursor:crosshair;display:block}
-.arcade-window::before{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 3px #0003,inset 0 8px 16px #03062238;z-index:1;pointer-events:none}
-.sliz-machine:not(.locked) .sliz-flash{display:none}
-.sliz-machine.locked #sliz-sight{stroke:var(--green);stroke-width:4px}
-.sliz-console{position:relative;display:grid;gap:2.4cqw;padding:2.6cqw 6cqw 4.4cqw;background:#ecf7ff;border-top:3px solid;box-shadow:inset 0 -5px #8aaabc;border-radius:0 0 12px 12px}
-.sliz-console::before,.sliz-console::after{content:"";position:absolute;top:3cqw;left:3cqw;width:1.6cqw;aspect-ratio:1;border:1.5px solid;border-radius:50%;background:linear-gradient(45deg,#adbed2 38%,var(--ink) 39% 61%,#adbed2 62%)}
-.sliz-console::after{left:auto;right:3cqw}
-.sliz-readout{justify-self:center;background:#0c1120;color:white;font:900 clamp(11px,3.2cqw,17px)/1.15 monospace;text-transform:uppercase;letter-spacing:.04em;border-radius:4px;min-width:82%;text-align:center;padding:1.2cqw .5cqw}
-.locked .sliz-readout{background:var(--green);color:var(--ink);outline:2px solid var(--ink)}
-.sliz-controls{display:grid;grid-template-columns:1fr 1fr 2fr;gap:3cqw}
-.sliz-controls button{display:grid;place-items:center;min-height:44px;height:12.6cqw;background:#74bcf6;border:2.5px solid;border-radius:50px;box-shadow:0 1cqw 0 var(--ink),inset 0 .85cqw 0 #fffa,inset 0 -1.25cqw 0 #0002;touch-action:none}
-.sliz-controls svg{fill:currentColor;width:7.2cqw}
-.sliz-controls button:is(:active,.driving){box-shadow:0 1px 0 var(--ink),inset 0 1cqw 0 #0002;transform:translateY(.87cqw)}
-#sliz-drop{background:var(--green);font:1000 clamp(19px,5.3cqw,28px)/1 var(--heavy);letter-spacing:-.045em;text-transform:uppercase}
-.locked #sliz-drop{outline:3px dashed #0e1120;outline-offset:1cqw}
-.sliz-controls [aria-disabled="true"]{filter:saturate(.35);cursor:default}
-#arcade-help{text-align:center;position:relative;font-size:clamp(13px,2.1vh,16px);font-weight:bold;line-height:1.4;margin-top:5px}
-#arcade-help span{font:900 .78em/1.3 var(--heavy);text-transform:uppercase;letter-spacing:.035em}
-@media(max-height:560px) and (orientation:landscape) and (min-width:560px){
- #psb-arcade{--cabinet:min(58vw,calc((100dvh - 26px)*.79))}
- .arcade-room{display:grid;grid-template-columns:max(280px,var(--cabinet)) min(216px,31vw);grid-template-rows:1fr 1fr;column-gap:5vw}
- .sliz-machine{grid-column:1;grid-row:1/3}
- .arcade-bar{width:auto;align-self:end;justify-content:center;gap:8px;flex-wrap:wrap}
- .arcade-score{margin-right:0;width:100%}
- #arcade-help{align-self:start}
+#psb-arcade button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#psb-arcade button:focus-visible{outline:3px solid #fffdff;box-shadow:0 0 0 5px #371c94;outline-offset:1px}
+.roll-frame{width:min(880px,94vw,max(442px,(100dvh - 240px)*1.46));min-height:100%;margin:auto;padding:max(12px,env(safe-area-inset-top)) 0 max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:12px;position:relative}
+.roll-bar,.roll-dash,.roll-stats,.roll-console,.roll-title{display:flex;align-items:center;justify-content:space-between}
+.roll-bar{gap:10px}
+.roll-kicker{margin-right:auto;font:1000 clamp(16px,2vw,22px)/1 var(--heavy);letter-spacing:-.04em;text-transform:uppercase;transform:rotate(-3deg);padding:7px 15px;background:var(--lime);border:2.5px solid;box-shadow:2px 3px}
+.roll-icon,#roll-pause{display:grid;place-items:center;min-width:44px;height:44px;border-radius:50%;background:white;border:2.5px solid;box-shadow:2px 3px}
+.roll-icon:hover,#roll-sound[aria-pressed=true]{background:var(--lime)}
+.roll-icon svg{width:24px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#roll-sound[aria-pressed=false] .on,#roll-sound[aria-pressed=true] .off{display:none}
+.roll-game{container-type:inline-size;border:3px solid;border-radius:24px 24px 16px 16px;overflow:hidden;background:var(--ink);box-shadow:5px 6px var(--ink);user-select:none;-webkit-user-select:none}
+.roll-title{justify-content:center;gap:5%;padding:clamp(10px,2.1cqw,17px) 4% clamp(11px,2.3cqw,19px);background:var(--lime);box-shadow:inset 0 5px #eaff70,inset 0 -5px #9db800;position:relative}
+.roll-title::before,.roll-title::after{content:"";width:9%;background:repeating-conic-gradient(var(--ink) 0 25%,white 0 50%) 0 0/4.6cqw 4.6cqw;position:absolute;inset:0 auto 0 0;border-right:3px solid}
+.roll-title::after{inset:0 0 0 auto;transform:scaleX(-1)}
+.roll-title span{font-size:4.8cqw;line-height:1}
+#roll-name{font:1000 7cqw/.99 var(--cooper);letter-spacing:-.04em;transform:rotate(-2deg);paint-order:stroke fill;-webkit-text-stroke:.57cqw var(--ink);color:#fff;text-shadow:.46cqw .56cqw var(--ink);white-space:nowrap}
+.roll-dash{color:#fff;padding:0 1.8% 0 3%}
+.roll-stats{width:86%;font:900 clamp(11px,2.5cqw,17px)/1 var(--heavy);letter-spacing:-.02em;text-transform:uppercase}
+.roll-stats b{font:900 1.17em/1 ui-monospace,monospace;color:var(--lime)}
+#roll-lives{color:#ff7384;font-size:clamp(18px,3.75cqw,29px);letter-spacing:.06em}
+#roll-pause{background:transparent;color:white;box-shadow:none;border:none;border-radius:4px}
+#roll-pause:enabled:hover{color:var(--lime)}
+#roll-pause:disabled{opacity:.4;cursor:default}
+#roll-pause svg{fill:currentColor;width:1.4rem}
+.roll-stage{position:relative;overflow:hidden;background:#77bfff;touch-action:manipulation;cursor:pointer}
+#roll-street{display:block;width:100%;height:auto;aspect-ratio:840/408;touch-action:manipulation}
+#roll-outcome{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;text-align:center;padding:5%;background:#140d28b0;gap:12px;color:#fff;pointer-events:none}
+#roll-outcome strong{font:1000 clamp(29px,8.1cqw,70px)/1 var(--cooper);color:#fff;transform:rotate(-4deg);paint-order:stroke fill;-webkit-text-stroke:.8cqw #100e1d;text-shadow:.08em .09em #100e1d}
+#roll-outcome p{color:var(--ink);padding:5px 10px;background:var(--lime);font:900 clamp(13px,2.45cqw,21px)/1.25 var(--heavy);box-shadow:2px 3px;transform:rotate(-2deg)}
+.roll-progress{height:10px;background:#312944;border-block:2px solid}
+.roll-progress div{height:100%;background:var(--lime);width:0}
+.roll-console{gap:6px;padding:clamp(12px,2.1cqw,18px) 3.5%;background:#fff9e8;box-shadow:inset 0 -5px #d4c5ae}
+.roll-console b,.roll-console span{display:block}
+#roll-stop{font:1000 clamp(15px,4.1cqw,28px)/1 var(--heavy);letter-spacing:-.045em}
+#roll-hint{font:bold clamp(11px,2.8cqw,16px)/1.2 Arial,sans-serif;margin-top:5px}
+#roll-action{flex:none;justify-content:center;border:2.5px solid;color:var(--ink);background:var(--lime);min-width:32%;min-height:48px;font-size:clamp(.92rem,4.15cqw,1.5rem);padding:.52em .92em;box-shadow:0 4px;touch-action:none}
+#roll-action:active{box-shadow:0 1px;transform:translateY(3px)}
+#roll-how{text-align:center;margin:5px 0 0;text-wrap:balance;font:bold clamp(13px,2.1dvh,16px)/1.45 Arial, sans-serif}
+@media(max-width:600px){#roll-street{aspect-ratio:560/408}.roll-frame{width:min(93vw,max(302px,(100dvh - 235px)*1.07))}#roll-action{min-width:37%}.roll-title{gap:3%}#roll-name{font-size:8cqw}}
+@media(orientation:landscape) and (max-height:530px){
+ .roll-frame{width:min(96vw,calc(155px + (100dvh - 146px)*2.05));display:grid;grid-template-columns:minmax(0,1fr) 146px;grid-template-rows:auto auto;align-content:center;align-items:center;gap:6px 14px;padding:5px 0}
+ .roll-bar{grid-column:2;grid-row:1;align-self:end;justify-content:center;flex-wrap:wrap;gap:7px}
+ .roll-kicker{margin:auto;font-size:13px;padding:5px 8px}
+ .roll-game{grid-column:1;grid-row:1/3}
+ .roll-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+ #roll-street{aspect-ratio:840/408}
+ #roll-how{grid-column:2;align-self:start;line-height:1.2}
+ .roll-console{padding:5px 3% 9px}
+ #roll-action{min-height:40px}
+ .roll-dash,#roll-pause{height:38px}
 }
-/* On a catch, launch Big Sliz from the real hook position past the cabinet. */
-.arcade-room:has(.sliz-result:not([hidden])) .arcade-bar{position:absolute;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%)}
-.sliz-result{position:absolute;inset:0;padding-top:36px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#2663af;animation:sliz-backdrop .42s both;z-index:5;isolation:isolate;overflow:hidden}
-.sliz-burst{position:absolute;width:145vmax;height:145vmax;z-index:-1;background:repeating-conic-gradient(var(--green) 0 8deg,#faffbd 8deg 16deg);mask-image:radial-gradient(closest-side,#000 12%,#000a 32%,transparent 85%);animation:sliz-spin 4.5s ease-out forwards}
-.sliz-jump{height:min(43dvh,440px,85vw);width:auto;max-width:75vw;object-fit:contain;filter:drop-shadow(5px 7px 0 var(--ink));transform:rotate(-7deg);animation:sliz-pop .98s both}
-.sliz-prize{position:relative;text-align:center;margin-top:12px;animation:sliz-reveal .35s .65s both}
-.sliz-prize h3{color:#fff;font:1000 clamp(2.4rem,min(12vw,10vh),6rem)/1 var(--cooper);letter-spacing:-.055em;paint-order:stroke fill;-webkit-text-stroke:.11em var(--ink);text-shadow:.06em .08em var(--ink);transform:rotate(-5deg);margin-bottom:clamp(11px,2.25vh,24px)}
-#sliz-punchline p{display:table;margin:0 auto clamp(15px,2.8dvh,26px);font:900 clamp(15px,2.4dvh,22px)/1.25 var(--heavy);letter-spacing:-.025em;background:white;padding:5px 15px;box-shadow:3px 3px var(--ink);border:2px solid var(--ink);transform:rotate(-2deg)}
-#arcade-help{max-width:min(92vw,440px)}
-.more-contrast #psb-arcade :is(.arcade-room,.sliz-result){background:white}
-.more-contrast #psb-arcade .sliz-burst{display:none}
-.more-contrast .sliz-prize h3{transform:none}
-.more-contrast :is(#arcade-heading,.sliz-prize h3){color:black;-webkit-text-stroke:0;text-shadow:none}
-.reduce-motion .sliz-confetti{display:none}
-@media(max-height:660px){
- .sliz-jump{height:min(36dvh,72vw)}
- #sliz-punchline p{margin-bottom:12px}
-}
-.sliz-prize .btn{display:block;margin:auto;min-width:190px}
-#psb-arcade .sliz-done{color:white;background:#0b0b10;font:900 14px var(--heavy);padding:10px 17px;margin-top:14px;border-radius:24px;min-height:42px}
-.sliz-confetti,.sliz-confetti i{position:absolute;pointer-events:none}
-.sliz-confetti{inset:0;overflow:hidden}
-.sliz-confetti i{left:50%;top:42%;width:10px;height:20px;opacity:0;border:1.5px solid;animation:sliz-rain var(--duration) .38s ease-out}
-@keyframes sliz-backdrop{from{background-color:transparent}to{background-color:#2663af}}
-@keyframes sliz-spin{to{transform:rotate(58deg)}}
-@keyframes sliz-pop{
- 0%{transform:translate(var(--start-x),var(--start-y)) scale(var(--start-scale)) rotate(4deg)}
- 17%{transform:translate(var(--start-x),calc(var(--start-y) + 20px)) scale(var(--start-scale)) rotate(-9deg)}
- 55%{transform:translateY(6%) scale(1.64) rotate(8deg)}
- 77%{transform:translateY(3%) scale(.91) rotate(-10deg)}
- 91%{transform:translateY(-1%) scale(1.045) rotate(-5deg)}
- 100%{transform:rotate(-7deg)}
-}
-@keyframes sliz-reveal{from{opacity:0;transform:translateY(50%) scale(.7)}to{opacity:1;transform:none}}
-@keyframes sliz-rain{
- 0%{opacity:1;transform:translate(0,0) rotate(0)}
- 40%{opacity:1;transform:translate(var(--dx),var(--dy)) rotate(340deg);animation-timing-function:ease-in}
- 85%{opacity:1}
- 100%{opacity:0;transform:translate(calc(1.6 * var(--dx)),70vh) rotate(790deg)}
-}
-@media(max-height:560px) and (orientation:landscape) and (min-width:560px){
- .sliz-result{flex-direction:row;gap:4vw;padding-top:60px}
- #psb-arcade .sliz-done{margin-top:8px;min-height:38px}
- .sliz-prize .btn{min-height:44px;padding:10px 18px}
- .sliz-jump{height:53dvh;max-width:34vw}
- .sliz-prize{margin:0}
- .arcade-room:has(.sliz-result:not([hidden])) .arcade-bar{left:auto;right:14px;top:10px;transform:none}
- .arcade-room:has(.sliz-result:not([hidden])) .arcade-score{width:auto}
-}
-@media(prefers-reduced-motion:reduce){
- .sliz-confetti{display:none}
-}
+.more-contrast #psb-arcade{background:#fff}
 @media print{.arcade-launch,.arcade-strip,#psb-arcade{display:none!important}}

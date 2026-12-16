@@ -14,11 +14,13 @@ Static HTML, CSS and vanilla JavaScript for the Sacramento shop. Open `index.htm
 - `careers/` lists positions and opens an email to the shop’s hiring address. Applicants attach their own résumé and references.
 - `accessibility/` offers an accessibility statement, help by phone or email and a static text menu with print styles. The shared header opens display choices via `access.js` and links directly to this page without JavaScript. Settings stay in this browser. Test changes with keyboard navigation, zoom, reduced motion and a screen reader against WCAG 2.2 AA. Include external ordering and catering in manual reviews.
 
-## Grab Big Sliz
+## River City Roll
 
-Open the homepage at `#arcade`, tap Big Sliz by the featured pie, or use Play Now below Accolades. Drag in the cabinet or hold the left and right buttons to aim. Activate Drop when the readout says “On target!” With Drop focused, the arrow keys move the claw and Space drops it. The game allows unlimited attempts and counts catches until the page reloads. There are no prizes or redemptions.
+Open the homepage at `#arcade`, tap Big Sliz by the featured pie, or use Play Now below Accolades. The route goes from Tower Bridge through Old Sacramento and the Capitol to PSB at 14th & O. Jump with a tap, Space or the up arrow. A second jump in the air reaches higher slices. Press P to pause or resume. Esc returns to the page.
 
-The homepage holds the SVG cabinet. `arcade.css` handles its appearance and `arcade.js` runs movement, scoring and optional sound. The game runs only while open. Reduced motion keeps the target still and skips the victory animation.
+A standard round lasts 48 seconds. You get three lives, 50 points per obstacle cleared and 100 points per slice. Every fifth consecutive slice is worth 250. Finishing adds 500 points per remaining life. High scores stay in the current browser. There are no prizes or redemptions.
+
+The scene and physics run locally in `arcade.js` while the dialog is open. Optional sound includes a low jump cue. Changing tabs pauses a run. Reduced motion slows the course, holds the scenery still and omits decorative motion. The controls and scoreboard are HTML. The canvas game still relies on timing and sight.
 
 ## Update content
 
@@ -31,7 +33,7 @@ The homepage holds the SVG cabinet. `arcade.css` handles its appearance and `arc
 
 - Check seasonal items, current pricing, opening hours, merch availability and catering rules with the shop.
 - Online food orders go to [Square](https://curbyourpickup.square.site/). The catering form, merch product purchase links and merch cart currently use [PSB’s original website](https://www.pizzasupremebeing.com/). Keep those URLs reachable. Before moving the restaurant domain to this project, point these links at a separate working store and form host, or integrate their replacements, to avoid routing visitors back to the same page.
-- All product photographs, food, shop and Instagram photos and branding are hosted in `assets/`. Use candid shop and product photos, including ones with people in the background. Avoid individual employee spotlights, portraits and staff names. The eight original pizza labels are scans of the shop’s handwritten tape. Preserve those scans. For new labels, use the `sign()` helper in `scripts/build.mjs` and the self-hosted Triple Take Marker webfont. Leave contextual alternates on so repeated letters vary. The brand tagline stays in SignPainter. The SVG filters at the top of the homepage and menu calibrate the eight tape scans in sRGB. The carousel preloads adjacent photos and labels, then commits each pair together.
+- All product photographs, food, shop and Instagram photos and branding are hosted in `assets/`. Use candid shop and product photos, including ones with people in the background. Avoid individual employee spotlights, portraits and staff names. The eight original pizza labels are scans of the shop’s handwritten tape. Preserve those scans. The `sign()` helper uses custom paths in `scripts/lettering.mjs`. The build renders these as `assets/ink-*.svg` and `pages.css` layers them over the tape texture. New prices fall back to text until new lettering is drawn. The brand tagline stays in SignPainter. The SVG filters at the top of the homepage and menu calibrate the eight tape scans in sRGB. The carousel preloads adjacent photos and labels, then commits each pair together.
 - Change the absolute social preview URL from the GitHub Pages address to the final domain when launching. Test on the target domain and on a phone, including the handoff to ordering, catering and merchandise. No checkout credentials are used in this repository.
 
 ## Design and content sources

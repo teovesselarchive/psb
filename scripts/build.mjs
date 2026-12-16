@@ -1,4 +1,5 @@
 // Rebuild static PSB pages with Node. No third-party packages or network access.
+import './lettering.mjs';
 import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {dirname, join} from 'node:path';
@@ -33,7 +34,7 @@ const checks = '<div class="checks custom" aria-hidden="true"></div>';
 const stars = '<span class="spark s1" aria-hidden="true"></span><span class="spark s2" aria-hidden="true"></span><span class="spark s3" aria-hidden="true"></span>';
 const slizSticker = extract(/<img class="sliz-sticker"[^>]*>/);
 const btn = (href,label,cls='') => `<a class="btn${cls?' '+cls:''}" href="${href}">${label}</a>`;
-const sign = (id,label) => `<span class="sign sign-${id}"><span>${escape(label)}</span></span>`;
+const sign = (id,label) => `<span class="sign sign-${id}"><img src="assets/ink-${id}.svg" alt="${escape(label)}"></span>`;
 const ink = (label,cl='') => `<h1 class="headline cooper${cl ? ' '+cl : ''}">${label}</h1>`;
 const nav = extract(/<header>[\s\S]+?<\/header>/);
 const foot = extract(/<footer>[\s\S]+?<\/footer>/);
@@ -67,8 +68,8 @@ function page(route,title,description,content) {
 <meta property="og:description" content="${escape(description)}">
 <meta property="og:image" content="https://teovesselarchive.github.io/psb/assets/social.jpg?v=sliz">
 ${icon}
-<link rel="stylesheet" href="${up}style.css?v=8">
-<link rel="stylesheet" href="${up}pages.css?v=8">
+<link rel="stylesheet" href="${up}style.css?v=9">
+<link rel="stylesheet" href="${up}pages.css?v=9">
 </head>
 <body class="inside ${section}-page" id="top">
 ${route==='menu'?tones:''}
@@ -303,7 +304,7 @@ products.forEach((p,i)=>{
 const productPath = p => 'merch/p/'+p.slug;
 const cart = '<a class="cart-link heavy" href="cart/index.html">Merch cart <span data-count></span>→</a>';
 const gallery = (items) => `<ul class="products">${items.map(p=>`
-<li><a href="${local(productPath(p))}"><div class="product-shot"><img class="shop-img" src="${photos[p.photos[0][0]]}" alt=""><span class="price-tag">${money(p.price)}</span></div>
+<li><a href="${local(productPath(p))}"><div class="product-shot"><img class="shop-img" src="${photos[p.photos[0][0]]}" alt=""><span class="price-tag" data-price="${p.price}">${money(p.price)}</span></div>
 <div class="product-name heavy">${p.name}<span aria-hidden="true">↗</span></div></a></li>`).join('')}</ul>`;
 const shelves = [['merch','All merch'],['merch/plushie','Plushies'],['merch/jersey','Jersey'],['merch/hats','Hats']];
 for (const [route,label] of shelves){
@@ -334,7 +335,7 @@ for (const p of products){
  <div class="product-shot detail-shot"><img class="shop-img" id="main-img" src="${photos[lead]}" alt="${alt}"></div>
  ${p.photos.length>1?`<div class="angles" aria-label="Product views" role="group">${p.photos.map(([id,label],n)=>`<a href="${photos[id]}" data-label="${label}" aria-current="${n===0?'true':'false'}">${['Front','Back','Size chart'][n]}</a>`).join('')}</div>`:''}
  </div><div class="product-copy">
- <h1 class="cooper">${p.name}</h1><p class="product-price">${money(p.price)}</p>
+ <h1 class="cooper">${p.name}</h1><p class="product-price" data-price="${p.price}">${money(p.price)}</p>
  <p>${p.copy}</p>${p.note?'<p>'+p.note+'</p>':''}
  ${p.type==='jersey'?`<a class="inline heavy" href="${photos[5]}" target="_blank" rel="noopener">Open full size chart ↗</a>${jerseyGuide}`:''}
  <div class="buy-options">
