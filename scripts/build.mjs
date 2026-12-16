@@ -31,7 +31,7 @@ const money = n => n==null?'—':typeof n==='string'?n:'$'+(Number.isInteger(n)?
 const local = name => name+'/index.html';
 const checks = '<div class="checks custom" aria-hidden="true"></div>';
 const stars = '<span class="spark s1" aria-hidden="true"></span><span class="spark s2" aria-hidden="true"></span><span class="spark s3" aria-hidden="true"></span>';
-const cat = '<img class="kitten" src="assets/laser-cat.webp" alt="">';
+const slizSticker = extract(/<img class="sliz-sticker"[^>]*>/);
 const btn = (href,label,cls='') => `<a class="btn${cls?' '+cls:''}" href="${href}">${label}</a>`;
 const sign = (id,label) => `<span class="sign"><img src="assets/sign-${id}.svg" alt="${label}"></span>`;
 const ink = (label,cl='') => `<h1 class="headline cooper${cl ? ' '+cl : ''}">${label}</h1>`;
@@ -64,10 +64,10 @@ function page(route,title,description,content) {
 <meta name="description" content="${escape(description)}">
 <meta property="og:title" content="${escape(title)} | Pizza Supreme Being">
 <meta property="og:description" content="${escape(description)}">
-<meta property="og:image" content="https://teovesselarchive.github.io/psb/assets/social.jpg">
+<meta property="og:image" content="https://teovesselarchive.github.io/psb/assets/social.jpg?v=sliz">
 ${icon}
-<link rel="stylesheet" href="${up}style.css?v=5">
-<link rel="stylesheet" href="${up}pages.css?v=5">
+<link rel="stylesheet" href="${up}style.css?v=6">
+<link rel="stylesheet" href="${up}pages.css?v=6">
 </head>
 <body class="inside ${section}-page" id="top">
 ${route==='menu'?tones:''}
@@ -224,7 +224,7 @@ page('catering','Pizza Catering in Sacramento','Plan a party with 20-inch sourdo
  <p>Caesar, wedge or seasonal grain salad costs $78 per tray. A tray feeds about six people.</p>
  <a class="inline heavy" href="menu/index.html#pizza">Check out the pies →</a>
  </div>
- <div class="ticket" id="request">${cat}<h3 class="heavy">Your pizza plan</h3>
+ <div class="ticket" id="request">${slizSticker}<h3 class="heavy">Your pizza plan</h3>
  <div id="estimate" aria-live="polite" aria-atomic="true"><p>20 people, 5 pies, 40 slices.</p></div>
  <button type="button" id="copy-plan" hidden>Copy plan</button><span role="status" id="copied"></span>
  <p class="request-note">Copy your plan into the Message field on our form. Add your contact info, address, event date and Pacific time. We’ll send a quote within 48 hours.</p>
@@ -302,7 +302,7 @@ for (const [route,label] of shelves){
  const visible = route==='merch'?products:products.filter(p=>route==='merch/'+p.type);
  const bar = shelves.map(([slug,text])=>`<a class="heavy" ${route===slug?'aria-current="page" ':''}href="${local(slug)}">${text}</a>`).join('');
  page(route,route==='merch'?'Merch':label+' • Merch','Shop PSB hats, jerseys and plushies for pickup in Sacramento or shipping from the merch store.',
- heading(route==='merch'?'Merch':label,`<div class="jump-links">${cart}</div>`, `<div class="merch-art" aria-hidden="true">${stars}${cat}${sign('shop','Pizza forever')}</div>`)+
+ heading(route==='merch'?'Merch':label,`<div class="jump-links">${cart}</div>`, `<div class="merch-art" aria-hidden="true">${stars}${slizSticker}${sign('shop','Pizza forever')}</div>`)+
  `<div class="white-page racks"><div class="wrap">
  <nav class="shelves" aria-label="Merch categories">${bar}</nav>
  ${visible.length===1?`<div class="single-shelf">${gallery(visible)}<div><h2>${visible[0].name}</h2><p>${visible[0].copy}</p>${btn(local(productPath(visible[0])),route==='merch/jersey'?'Details & sizing':'View hat')}</div></div>`:gallery(visible)}

@@ -143,8 +143,7 @@
 .salad{margin:24px 0 0;font-weight:bold}
 .ticket{position:relative;background:var(--blue);padding:clamp(26px,3.4vw,52px);border:2.5px solid;box-shadow:6px 7px;transform:rotate(1deg)}
 .ticket h3{text-transform:uppercase;font-size:1.15rem;max-width:80%;margin-bottom:15px}
-.kitten{filter:drop-shadow(2px 3px var(--black))}
-.ticket .kitten{position:absolute;width:29%;top:0;right:-3%;transform:translateY(-60%) rotate(4deg)}
+.ticket .sliz-sticker{width:25%;top:0;right:-2%;transform:translateY(-62%) rotate(6deg)}
 #estimate{font-size:1.15rem;padding-block:16px;border-block:2px dashed;user-select:text}
 #estimate strong{display:block;font:900 clamp(2.1rem,4vw,4rem)/1.1 var(--cooper);letter-spacing:-.04em;margin-bottom:7px}
 #estimate small{display:block;margin-top:10px}
@@ -181,7 +180,7 @@
 
 /* Shop and product pages */
 .merch-art{width:90%;margin-left:auto}
-.merch-art .kitten{position:absolute;right:10%;top:-18%;height:140%;width:auto;transform:rotate(4deg)}
+.merch-art .sliz-sticker{right:9%;top:-18%;height:138%;width:auto;transform:rotate(6deg)}
 .merch-art .sign{width:57%;bottom:-6%;left:0}
 .merch-art .s1{left:10%}.merch-art .s2{left:21%}
 .products{display:grid;grid-template-columns:repeat(4,1fr);gap:50px 3%;padding:16px 0 10px!important}
@@ -228,7 +227,6 @@
  .page-top .wrap{grid-template-columns:58% 42%}
  .menu-art .big-pie{top:7%}
  .planning{grid-template-columns:46% 48%;gap:6%}
- .ticket .kitten{width:25%}
 }
 @media(max-width:850px){
  .cover .split{grid-template-columns:49% 45%}
@@ -262,7 +260,7 @@
  .menu-art .menu-label{width:78%;bottom:7%;left:-4%}
  .menu-art .s1{top:0;left:3%}.menu-art .s2{left:14%;top:-4%}
  .merch-art{top:8%;width:40%;right:4%;height:80%;aspect-ratio:auto}
- .merch-art .kitten{top:1%;height:auto;width:81%;right:0;max-height:100%;object-fit:contain}
+ .merch-art .sliz-sticker{top:0;height:auto;width:81%;right:0;max-height:94%;object-fit:contain}
  .merch-art .sign{width:94%;bottom:0;left:-1%}
  .merch-art .s1{top:3%;left:9%}.merch-art .s2{left:17%;top:0}
  .menu-paper{--jump:84px}
@@ -288,7 +286,7 @@
  .food-list .dish p{margin-right:-32px;font-size:1rem}
  .planning{gap:76px}
  .ticket{width:98%;margin:auto;transform:rotate(0)}
- .ticket .kitten{width:26%;max-width:105px}
+ .ticket .sliz-sticker{width:25%;max-width:88px}
  .role-list article{padding:22px 0;gap:9px}
  .apply .wrap{gap:20px}
  .questions summary{padding:17px 0}

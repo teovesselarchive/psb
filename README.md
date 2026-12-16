@@ -30,7 +30,7 @@ Static HTML, CSS and vanilla JavaScript for the Sacramento shop. Open `index.htm
 
 ## Design and content sources
 
-The shop’s Cooper Black lettering, Arial Black interface and outlined SignPainter graphics use baby blue `#74bcf6` and green `#cdee00`. The food photography and original tape and checker art come from the supplied archives. The laser cat is an original generated sticker.
+The shop’s Cooper Black lettering, Arial Black interface and outlined SignPainter graphics use baby blue `#74bcf6` and green `#cdee00`. The food photography and original tape and checker art come from the supplied archives. The Big Sliz sticker is based on the shop’s plush toy photos. The page builder reuses the homepage sticker on catering and merchandise pages.
 
 - [PSB menu](https://www.pizzasupremebeing.com/menu) and [text menu](https://www.pizzasupremebeing.com/accessibility)
 - [Catering](https://www.pizzasupremebeing.com/catering), [careers](https://www.pizzasupremebeing.com/careers) and [merchandise](https://www.pizzasupremebeing.com/merch)

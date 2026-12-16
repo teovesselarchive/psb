@@ -64,7 +64,8 @@ header .wrap{height:100%;justify-content:space-between;gap:22px}
 .tag-tape img{width:100%;display:block}
 .paper{background:var(--green);font:normal clamp(1.55rem,3.45vw,3.3rem)/1.08 var(--sign);white-space:nowrap;padding:4% 5%;text-align:center;text-transform:uppercase;display:block;position:relative;isolation:isolate;clip-path:polygon(0 0,12% 1%,33% 0,78% 2%,100% 0,99.5% 15%,100% 32%,99.5% 44%,100% 65%,99.5% 74%,100% 90%,99.7% 100%,74% 98%,20% 100%,0 98%,.6% 80%,0 67%,.5% 42%,0 31%,.7% 16%)}
 .paper:after{content:"";position:absolute;inset:0;background:var(--grain);mix-blend-mode:multiply;opacity:.32}
-.kitty{width:36%;position:absolute;bottom:-3.2%;right:-9.5%;transform:rotate(1deg);z-index:3;filter:drop-shadow(2px 4px 0 #111);pointer-events:none}
+.sliz-sticker{position:absolute;height:auto;pointer-events:none;filter:drop-shadow(2px 3px 0 var(--black))}
+.feature .sliz-sticker{width:35%;bottom:-4%;right:-9%;transform:rotate(6deg);z-index:3}
 .feature-nav{position:absolute;top:43%;left:-7.2%;right:-7.2%;justify-content:space-between;pointer-events:none}
 .circle{display:inline-grid;place-items:center;width:clamp(43px,3.85vw,62px);aspect-ratio:1;border-radius:100%;border:2px solid var(--black);box-shadow:2px 3px var(--black);background:#fff;pointer-events:auto;transition:.18s}
 .circle:hover{background:var(--green)}
@@ -179,7 +180,7 @@ header .wrap{width:92%;gap:10px}
 .feature{order:3;width:min(80vw,417px);margin:6.75vw auto 0}
 .actions{order:4;margin:9% auto 0;gap:14px;justify-content:center}
 .actions .btn{font-size:.9rem;min-height:48px;padding:11px 21px}.feature-nav{left:-6%;right:-6%}
-.tag-tape{left:0;width:54%;bottom:2%}.paper{font-size:min(6.8vw,2.1rem)}.kitty{width:37%;right:-8%;bottom:-3%}
+.tag-tape{left:0;width:54%;bottom:2%}.paper{font-size:min(6.8vw,2.1rem)}.feature .sliz-sticker{right:-7%;bottom:-3%}
 .note{padding:14px 0}.note .wrap{flex-direction:column;gap:6px}.note i{display:none}
 .split,.visit .split{display:flex;flex-direction:column;gap:44px;align-items:stretch}
 .split h2{font-size:clamp(3.25rem,13vw,4.5rem)}
