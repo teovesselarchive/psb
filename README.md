@@ -14,6 +14,12 @@ Static HTML, CSS and vanilla JavaScript for the Sacramento shop. Open `index.htm
 - `careers/` lists positions and opens an email to the shop’s hiring address. Applicants attach their own résumé and references.
 - `accessibility/` offers phone and email support plus a fully static text menu with print styles.
 
+## Grab Big Sliz
+
+Open the homepage at `#arcade`, tap Big Sliz by the featured pie, or use Play Now below Accolades. Drag in the cabinet or hold the left and right buttons to aim. Press Drop or Space when the readout turns green. The game allows unlimited attempts and counts catches until the page reloads. All wins are virtual.
+
+The homepage holds the SVG cabinet. `arcade.css` handles its appearance and `arcade.js` runs movement, scoring and optional sound. The game runs only while open. Reduced motion keeps the target still and skips the victory animation.
+
 ## Update content
 
 1. Edit `index.html` for shared navigation, footer, main menu data and menu photographs. The `menu-data` JSON block contains category names, notes, price labels and rows. Each pizza row holds the name, description, slice and pie prices, tape key and two photo IDs. The eighth field holds the Square product URL or null for counter items. The optional ninth field holds a menu badge with an `id` for links from Accolades and a `label` for the dish. Use a string such as `AQ` for a quoted price. Each group can include a fifth field with display options. Use `parent` to nest a subsection, `item` with a `{flavor}` placeholder for dish titles, `special` for a featured flavor, and `url` when every flavor uses the same Square selector. Keep each group together with its subsections. The `image-data` block maps those IDs to local assets.
