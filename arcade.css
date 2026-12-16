@@ -1,7 +1,7 @@
 /* Big Sliz is both the homepage sticker and the entrance to the arcade. */
 .arcade-launch{position:absolute;z-index:4;width:35%;aspect-ratio:628/744;right:-9%;bottom:-4%;border-radius:30%}
-.arcade-launch span{position:absolute;bottom:1%;left:40%;display:flex;align-items:center;gap:.29em;white-space:nowrap;transform:translateX(-50%) rotate(-8deg);font:1000 clamp(.72rem,1.12vw,1.05rem)/1 var(--heavy);text-transform:uppercase;letter-spacing:-.03em;color:var(--black);background:var(--green);padding:.38em .65em .38em .52em;border:2px solid;box-shadow:1px 2px;transition:transform .18s}
-.arcade-launch svg{width:1.14em;fill:currentColor}
+.arcade-launch span{position:absolute;bottom:1%;left:40%;display:flex;align-items:center;gap:.29em;white-space:nowrap;transform:translateX(-50%) rotate(-8deg);font:400 clamp(1rem,1.6vw,1.5rem)/1 var(--marker);text-transform:uppercase;letter-spacing:normal;color:var(--black);background:var(--green);padding:.21em .48em .21em .35em;border:2px solid;box-shadow:1px 2px;transition:transform .18s}
+.arcade-launch svg{width:.84em;fill:currentColor}
 .feature .sliz-sticker{transition:transform .2s ease-out}
 .feature:has(.arcade-launch:is(:hover,:focus-visible)) .sliz-sticker{transform:translateY(-3%) rotate(-3deg)}
 .arcade-launch:is(:hover,:focus-visible) span{transform:translateX(-50%) rotate(2deg) scale(1.08)}
@@ -19,7 +19,7 @@
 .mini-claw svg{height:127%;bottom:58%;z-index:1}
 @media(max-width:700px){
  .arcade-launch{right:-7%;bottom:-3%}
- .arcade-launch span{left:43%;bottom:0;font-size:clamp(.66rem,2.8vw,.83rem);padding:.28em .5em;gap:.25em}
+ .arcade-launch span{left:43%;bottom:0;font-size:clamp(.88rem,3.9vw,1.22rem);padding:.17em .36em;gap:.2em}
  .arcade-strip .wrap{display:grid;grid-template-columns:31% 65%;gap:15px 4%;padding:32px 0 35px}
  .arcade-strip h2{font-size:min(7.9vw,3.2rem)}
  .arcade-strip p{line-height:1.22;margin-top:7px}

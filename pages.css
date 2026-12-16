@@ -20,7 +20,12 @@
 .white-page{padding-block:var(--space)}
 .headline{display:inline-block;position:relative;transform:rotate(-3deg);color:white;font-size:clamp(4.4rem,9.5vw,9.8rem);line-height:1.06;-webkit-text-stroke:.063em var(--black);paint-order:stroke fill;text-shadow:.018em .035em 0 var(--black),.04em .061em 0 var(--black),.052em .078em 0 var(--black);margin:0 0 .2em -.02em;letter-spacing:-.055em}
 .sign,.price-tag{position:absolute;z-index:2;display:grid;place-items:center;width:54%;padding:3% 6%;background-color:var(--green);clip-path:polygon(1% 1%,36% 0,77% 2%,99% 0,100% 22%,99% 53%,100% 89%,99% 98%,81% 100%,41% 98%,0 100%,1% 70%,0 34%);transform:rotate(-8deg)}
-.sign img{width:100%;max-height:100%}
+/* Size each line to the tape itself, from the smallest wing photo to the full hero. */
+.sign{container-type:inline-size;aspect-ratio:4.85;padding:0;grid-template-columns:100%}
+.sign>span{font:400 12cqw/1 var(--marker);white-space:nowrap;text-transform:uppercase;letter-spacing:normal;transform:translateY(-.025em)}
+.sign-party>span{font-size:12.8cqw}
+.sign-shop>span{font-size:11.4cqw}
+.sign-wings>span{font-size:12.4cqw}
 .sign:after,.price-tag:after{position:absolute;inset:0;content:"";pointer-events:none;background-image:var(--grain);mix-blend-mode:multiply;opacity:.18}
 .cover .split{grid-template-columns:51% 43%;gap:6%;padding-block:clamp(64px,6vw,95px) clamp(72px,7.2vw,120px)}
 .cover .pair{margin-top:25px}
@@ -114,8 +119,7 @@
 .wing-art .spark.s1{left:2%;top:11%}
 .wing-art .spark.s2{top:5%;left:13%;background:var(--blue)}
 .wing-art .spark.s3{top:20%;right:2%;width:6%}
-.wing-art .heavy{position:absolute;left:0;bottom:8%;text-align:center;font-size:clamp(.9rem,1.8vw,1.65rem);letter-spacing:-.04em;line-height:1;padding:4% 7%;background:var(--green);transform:rotate(-8deg);text-transform:uppercase;clip-path:polygon(1% 0,51% 2%,100% 0,99% 49%,100% 97%,72% 100%,0 98%,1% 69%,0 36%)}
-.wing-art .heavy:after{position:absolute;content:"";inset:0;background:var(--grain);mix-blend-mode:multiply;opacity:.2}
+.wing-art .sign{left:0;bottom:8%;width:65%}
 
 /* Catering */
 .pie-pile{position:relative;aspect-ratio:1.18}
@@ -191,14 +195,14 @@
 .product-shot:before{content:"";position:absolute;top:-5%;left:29%;width:43%;height:10%;background-color:var(--green);background-image:var(--grain);background-blend-mode:soft-light;opacity:.88;transform:rotate(-6deg)}
 .shop-img{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0;z-index:0;padding:3%}
 .product-shot:before{z-index:1;pointer-events:none}
-.price-tag{width:auto;bottom:-4%;right:-3%;font-size:clamp(1.04rem,1.6vw,1.5rem);padding:2% 8%;transform:rotate(-6deg)}
+.price-tag{width:auto;bottom:-4%;right:-3%;font:400 clamp(1.5rem,2.3vw,2.25rem)/1 var(--marker);padding:2.8% 7%;transform:rotate(-6deg)}
 .product-name{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:clamp(1.18rem,1.72vw,1.65rem);margin-top:32px;line-height:1.2}
 .products li a{display:block}
 .trail{padding:32px 0;max-width:1160px}
 .product-detail{padding-block:32px var(--space)}
 .product-detail>div:first-child{max-width:530px}
 .product-copy h1{font-size:clamp(3.25rem,5.38vw,5.6rem);text-wrap:balance}
-.product-copy .product-price{display:inline-block;padding:3px 15px;background:var(--green);font-size:1.5rem;transform:rotate(-3deg);margin:26px 0 8px}
+.product-copy .product-price{display:inline-block;padding:4px 15px;background:var(--green);font:400 2.1rem/1.12 var(--marker);transform:rotate(-3deg);margin:26px 0 8px}
 .product-copy small{display:block;margin-top:22px;font-size:.96rem;max-width:39ch}
 .angles{display:flex;justify-content:center;gap:10px;margin-top:36px;flex-wrap:wrap}
 .angles a{background:white;border:2px solid}
@@ -261,7 +265,7 @@
  .menu-art .s1{top:0;left:3%}.menu-art .s2{left:14%;top:-4%}
  .merch-art{top:8%;width:40%;right:4%;height:80%;aspect-ratio:auto}
  .merch-art .sliz-sticker{top:0;height:auto;width:81%;right:0;max-height:94%;object-fit:contain}
- .merch-art .sign{width:94%;bottom:0;left:-1%}
+ .merch-art .sign{width:clamp(94%,140px,110%);bottom:0;left:auto;right:6%}
  .merch-art .s1{top:3%;left:9%}.merch-art .s2{left:17%;top:0}
  .menu-paper{--jump:84px}
  .menu-jump .wrap{display:grid;grid-template-columns:repeat(3,1fr);width:98%}
@@ -295,7 +299,7 @@
  .products,.related .products{gap:40px 7%;grid-template-columns:repeat(2,minmax(0,1fr))}
  .product-name{font-size:1.08rem;margin-top:23px;gap:4px}
  .product-name span{font-size:1rem}
- .price-tag{font-size:1rem}
+ .price-tag{font-size:1.4rem}
  .product-detail{padding-top:4px}
  .product-detail>div:first-child{width:92%;margin:auto}
  .product-copy h1{font-size:clamp(2.9rem,10vw,4rem)}
@@ -467,12 +471,13 @@
  #wings .food-list{grid-column:1/-1}
  .wing-art{grid-area:1/2;width:108%;max-width:164px;justify-self:end}
  .wing-art img{filter:drop-shadow(2px 3px 0 var(--black))}
- .wing-art .heavy{font-size:clamp(.61rem,2.3vw,.84rem);bottom:0;left:-5%}
- #wings .special{font-size:.69rem}
+ .wing-art .sign{width:110%;bottom:0;left:-8%}
+ #wings .special{font-size:1rem}
 }
 @media(max-width:400px){
  #soft-serve .dish{grid-template-columns:1fr}
  #soft-serve .numbers{justify-content:flex-start}
+ .wing-art .sign{width:117%;left:-13%}
  #wings .special{display:table;margin:6px 0 0}
 }
 @media print{

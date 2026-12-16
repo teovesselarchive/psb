@@ -51,6 +51,7 @@ function openDish(i,j,mode=0){
  const credit=$('#dish-credit');
  if(credit){
   credit.hidden=!(award||special);
+  credit.classList.toggle('marker-special',special&&!award);
   credit.textContent=award?.label||(special?'Special':'');
  }
  const info=section==='Wings'?note:dips?description+' '+dips.join(' or ')+'.':description;
