@@ -35,7 +35,7 @@
 /* Full-screen cabinet. Keep close, sound, and play controls within thumb reach. */
 #psb-arcade{--ink:#0a0a12;--cabinet:min(516px,92vw,calc((100dvh - 149px) * .795));inset:0;margin:auto;padding:0;border:0;border-radius:0;background:#97cdff;color:var(--ink);width:100%;height:100%;height:100dvh;max-width:none;max-height:none;box-shadow:none;overflow:auto}
 #psb-arcade::backdrop{background:#74bcf6}
-#psb-arcade button{color:var(--ink);-webkit-tap-highlight-color:transparent}
+#psb-arcade button{-webkit-tap-highlight-color:transparent}
 #psb-arcade button:focus-visible{outline:3px solid white;box-shadow:0 0 0 6px #252053;outline-offset:1px}
 .arcade-room{min-height:100%;width:100%;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;isolation:isolate;overflow:hidden;gap:12px;padding:max(10px,env(safe-area-inset-top)) 8px max(10px,env(safe-area-inset-bottom));background:repeating-conic-gradient(from 0deg at 50% 46%,#74bcf6 0deg 10deg,#95cdff 10deg 20deg)}
 .arcade-bar{position:relative;z-index:6;display:flex;align-items:center;justify-content:flex-end;gap:12px;width:max(285px,var(--cabinet));max-width:94vw}
@@ -49,7 +49,7 @@
 #sliz-wins{font:900 18px/1 monospace}
 .sliz-machine{position:relative;width:max(280px,var(--cabinet));max-width:94vw;container-type:inline-size;border:3px solid;background:var(--blue);border-radius:24px 24px 16px 16px;box-shadow:6px 7px var(--ink),inset 4px 0 #fff8,inset -5px 0 #2675ad;user-select:none;-webkit-user-select:none}
 .sliz-sign{position:relative;height:18cqw;display:flex;align-items:center;justify-content:center;gap:3.5cqw;background:var(--green);text-align:center;border-bottom:3px solid;border-radius:20px 20px 0 0;box-shadow:inset 0 4px #f5ffa1,inset 0 -5px #9dae00}
-.sliz-sign::before,.sliz-sign::after{content:"";position:absolute;width:88%;left:6%;height:1.3cqw;background:radial-gradient(circle at center,#fff 0 37%,#0a0a12 41% 52%,transparent 55%) 0 0/4cqw 100%;top:1.42cqw;animation:sliz-bulbs 1.45s ease-in-out infinite alternate}
+.sliz-sign::before,.sliz-sign::after{content:"";position:absolute;width:88%;left:6%;height:1.3cqw;background:radial-gradient(circle at center,#fff 0 37%,#0a0a12 41% 52%,transparent 55%) 0 0/4cqw 100%;top:1.42cqw;animation:sliz-bulbs 1.45s ease-in-out 3 alternate}
 .sliz-sign::after{top:auto;bottom:1.4cqw;animation-direction:alternate-reverse}
 @keyframes sliz-bulbs{from{opacity:.62}to{opacity:1;filter:drop-shadow(0 0 3px white)}}
 .sliz-sign span{font-size:7.4cqw;line-height:1;transform:rotate(12deg)}
@@ -82,20 +82,31 @@
  .arcade-score{margin-right:0;width:100%}
  #arcade-help{align-self:start}
 }
-/* On a catch, send the prize from the real hook position past the cabinet. */
+/* On a catch, launch Big Sliz from the real hook position past the cabinet. */
 .arcade-room:has(.sliz-result:not([hidden])) .arcade-bar{position:absolute;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%)}
 .sliz-result{position:absolute;inset:0;padding-top:36px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#2663af;animation:sliz-backdrop .42s both;z-index:5;isolation:isolate;overflow:hidden}
-.sliz-burst{position:absolute;width:145vmax;height:145vmax;z-index:-1;background:repeating-conic-gradient(var(--green) 0 8deg,#faffbd 8deg 16deg);mask-image:radial-gradient(closest-side,#000 12%,#000a 32%,transparent 85%);animation:sliz-spin 28s linear infinite}
-.sliz-jump{height:min(47dvh,450px,89vw);width:auto;max-width:75vw;object-fit:contain;filter:drop-shadow(5px 7px 0 var(--ink));transform:rotate(-7deg);animation:sliz-pop .98s both}
-.sliz-prize{position:relative;text-align:center;margin-top:-2.8vh;animation:sliz-reveal .35s .65s both}
-.sliz-prize h3{color:#fff;font:1000 clamp(2.4rem,min(12vw,10vh),6rem)/1 var(--cooper);letter-spacing:-.055em;paint-order:stroke fill;-webkit-text-stroke:.11em var(--ink);text-shadow:.06em .08em var(--ink);transform:rotate(-5deg);margin-bottom:clamp(20px,4vh,42px)}
+.sliz-burst{position:absolute;width:145vmax;height:145vmax;z-index:-1;background:repeating-conic-gradient(var(--green) 0 8deg,#faffbd 8deg 16deg);mask-image:radial-gradient(closest-side,#000 12%,#000a 32%,transparent 85%);animation:sliz-spin 4.5s ease-out forwards}
+.sliz-jump{height:min(43dvh,440px,85vw);width:auto;max-width:75vw;object-fit:contain;filter:drop-shadow(5px 7px 0 var(--ink));transform:rotate(-7deg);animation:sliz-pop .98s both}
+.sliz-prize{position:relative;text-align:center;margin-top:12px;animation:sliz-reveal .35s .65s both}
+.sliz-prize h3{color:#fff;font:1000 clamp(2.4rem,min(12vw,10vh),6rem)/1 var(--cooper);letter-spacing:-.055em;paint-order:stroke fill;-webkit-text-stroke:.11em var(--ink);text-shadow:.06em .08em var(--ink);transform:rotate(-5deg);margin-bottom:clamp(11px,2.25vh,24px)}
+#sliz-punchline p{display:table;margin:0 auto clamp(15px,2.8dvh,26px);font:900 clamp(15px,2.4dvh,22px)/1.25 var(--heavy);letter-spacing:-.025em;background:white;padding:5px 15px;box-shadow:3px 3px var(--ink);border:2px solid var(--ink);transform:rotate(-2deg)}
+#arcade-help{max-width:min(92vw,440px)}
+.more-contrast #psb-arcade :is(.arcade-room,.sliz-result){background:white}
+.more-contrast #psb-arcade .sliz-burst{display:none}
+.more-contrast .sliz-prize h3{transform:none}
+.more-contrast :is(#arcade-heading,.sliz-prize h3){color:black;-webkit-text-stroke:0;text-shadow:none}
+.reduce-motion .sliz-confetti{display:none}
+@media(max-height:660px){
+ .sliz-jump{height:min(36dvh,72vw)}
+ #sliz-punchline p{margin-bottom:12px}
+}
 .sliz-prize .btn{display:block;margin:auto;min-width:190px}
 #psb-arcade .sliz-done{color:white;background:#0b0b10;font:900 14px var(--heavy);padding:10px 17px;margin-top:14px;border-radius:24px;min-height:42px}
 .sliz-confetti,.sliz-confetti i{position:absolute;pointer-events:none}
 .sliz-confetti{inset:0;overflow:hidden}
 .sliz-confetti i{left:50%;top:42%;width:10px;height:20px;opacity:0;border:1.5px solid;animation:sliz-rain var(--duration) .38s ease-out}
 @keyframes sliz-backdrop{from{background-color:transparent}to{background-color:#2663af}}
-@keyframes sliz-spin{to{transform:rotate(1turn)}}
+@keyframes sliz-spin{to{transform:rotate(58deg)}}
 @keyframes sliz-pop{
  0%{transform:translate(var(--start-x),var(--start-y)) scale(var(--start-scale)) rotate(4deg)}
  17%{transform:translate(var(--start-x),calc(var(--start-y) + 20px)) scale(var(--start-scale)) rotate(-9deg)}
@@ -112,7 +123,9 @@
  100%{opacity:0;transform:translate(calc(1.6 * var(--dx)),70vh) rotate(790deg)}
 }
 @media(max-height:560px) and (orientation:landscape) and (min-width:560px){
- .sliz-result{flex-direction:row;gap:4vw;padding-top:44px}
+ .sliz-result{flex-direction:row;gap:4vw;padding-top:60px}
+ #psb-arcade .sliz-done{margin-top:8px;min-height:38px}
+ .sliz-prize .btn{min-height:44px;padding:10px 18px}
  .sliz-jump{height:53dvh;max-width:34vw}
  .sliz-prize{margin:0}
  .arcade-room:has(.sliz-result:not([hidden])) .arcade-bar{left:auto;right:14px;top:10px;transform:none}

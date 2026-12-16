@@ -129,9 +129,9 @@ header .wrap{height:100%;justify-content:space-between;gap:22px}
 .visit .phone{display:inline-block;margin-block:20px 12px}
 .visit small{font-size:1rem}
 .social{background:#fff;padding-bottom:60px}
-.post-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.post-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
 .post-grid img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
-.post-grid a{aspect-ratio:4/5;overflow:hidden;position:relative}
+.post-grid a{aspect-ratio:1;overflow:hidden;position:relative}
 .post-grid a:hover img{transform:scale(1.06)}
 .social .flex{font:bold clamp(1.2rem,2.1vw,2rem) var(--heavy);gap:10px;justify-content:center}
 .social .flex svg{width:1.16em}
@@ -187,7 +187,7 @@ header .wrap{width:92%;gap:10px}
 .split .photo{width:85%;max-width:410px}.split .photo.noimage img{max-height:68vw}
 .split p{margin-block:17px}.visit .photo{order:-1}
 footer .wrap{flex-direction:column}.footerlinks{justify-content:center;gap:14px 20px;font-size:.84rem}
-.post-grid{grid-template-columns:repeat(2,1fr);gap:6px}
+.post-grid{gap:6px}
 .detail{padding:32px 21px 25px}.detail h2{font-size:2.3rem}
 }
 @media(max-width:370px){.actions .btn{padding:10px 15px;font-size:.84rem}.logo{width:72px}.tools{gap:6px}.tools .btn{font-size:.76rem}}

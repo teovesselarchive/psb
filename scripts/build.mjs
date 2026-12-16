@@ -39,6 +39,7 @@ const nav = extract(/<header>[\s\S]+?<\/header>/);
 const foot = extract(/<footer>[\s\S]+?<\/footer>/);
 const icon = extract(/<link rel="icon".*?>/);
 const modal = extract(/<dialog[\s\S]+?<\/dialog>/);
+const accessPanel = extract(/<dialog id="access-panel"[\s\S]+?<\/dialog>/);
 const tones = extract(/<svg class="tape-tones"[\s\S]+?<\/svg>/);
 const menuData = extract(/<script type="application\/json" id="menu-data">[\s\S]*?id="image-data">[\s\S]*?<\/script>/);
 const ids = menu.map(([name])=>name.toLowerCase().replaceAll(' ','-'));
@@ -66,8 +67,8 @@ function page(route,title,description,content) {
 <meta property="og:description" content="${escape(description)}">
 <meta property="og:image" content="https://teovesselarchive.github.io/psb/assets/social.jpg?v=sliz">
 ${icon}
-<link rel="stylesheet" href="${up}style.css?v=6">
-<link rel="stylesheet" href="${up}pages.css?v=6">
+<link rel="stylesheet" href="${up}style.css?v=7">
+<link rel="stylesheet" href="${up}pages.css?v=7">
 </head>
 <body class="inside ${section}-page" id="top">
 ${route==='menu'?tones:''}
@@ -79,7 +80,9 @@ ${content}
 ${checks}
 ${common(foot)}
 ${route==='menu'?modal+'\n'+menuData:''}
-<script src="${up}shop.js?v=6"></script>
+${accessPanel}
+<script src="${up}access.js?v=1"></script>
+<script src="${up}shop.js?v=7"></script>
 <script src="${up}pages.js?v=3"></script>
 </body>
 </html>`;
@@ -149,7 +152,7 @@ const menuTools = '<div class="jump-links"><a href="accessibility/index.html#tex
 const menuRegion = /<!-- full-menu -->[\s\S]*?<!-- \/full-menu -->/;
 if(!menuRegion.test(home)) throw new Error('Missing homepage full-menu markers');
 const homeMenu = `<!-- full-menu -->
-<section id="menu" class="inside home-menu" aria-labelledby="menuheading">
+<section id="menu" tabindex="-1" class="inside home-menu" aria-labelledby="menuheading">
 <div class="wrap menu-top">
   <div><h2 id="menuheading">The Menu</h2>${menuTools}</div>
   <div class="menu-stamp"><img src="assets/psb-sacramento-stamp.webp" width="2048" height="2048" loading="lazy" alt=""></div>
@@ -183,13 +186,18 @@ ${ids[i]==='salads'?'<p class="footnote">'+caesarNote+'</p>':''}</section>`;
 
 page('accessibility','Accessibility and Text Menu','Get help with an order, contact the Sacramento shop and read the complete Pizza Supreme Being menu in plain text.',
  `<section class="access-top texture"><div class="wrap reading">
- ${ink('Accessibility')}<p>Need help reading the menu, ordering food or using our site? Call or email us. Tell us which page gave you trouble and how you’d like us to help.</p>
+ ${ink('Accessibility')}
+ <div class="jump-links"><a href="#text-menu">Skip to the text menu ↓</a><button type="button" data-open-access hidden>Display settings</button></div>
+ <h2>Need a hand?</h2>
+ <p>Call the shop for help reading the menu or placing an order. We’re at 1425 14th St, Suite C, Sacramento, open daily from 11 AM to 9:30 PM or until we sell out of dough.</p>
  <div class="jump-links"><a href="tel:+19169175559">(916) 917-5559</a><a href="mailto:info@pizzasupremebeing.com">info@pizzasupremebeing.com</a></div>
- <p>1425 14th St, Suite C, Sacramento, CA 95814<br>Daily from 11 AM to 9:30 PM, or until the dough runs out.</p>
- <div class="jump-links"><a href="#text-menu">Skip to the text menu ↓</a><a href="visit/index.html">Visit the shop</a></div>
+ <h2>Accessibility statement</h2>
+ <p>We want everyone to be able to browse the menu, plan a visit and order pizza. Our goal for this site is to meet the <a class="inline" href="https://www.w3.org/TR/WCAG22/">Web Content Accessibility Guidelines (WCAG) 2.2, Level AA</a>.</p>
+ <p>Use Tab to move between controls and Escape to close a dialog. The accessibility icon in the header opens display settings. The text menu below includes prices and a print option.</p>
+ <p>Checkout and catering requests open on separate sites. If you get stuck anywhere, <a class="inline" href="mailto:info@pizzasupremebeing.com?subject=Website%20accessibility">email us about an accessibility issue</a> or call the shop. Please tell us which page you were on, what you were trying to do and how we can help.</p>
  </div></section>
  ${checks}
- <div class="white-page"><div id="text-menu" class="wrap reading">
+ <div class="white-page"><div id="text-menu" tabindex="-1" class="wrap reading">
  <div class="heading-line"><h2>Text menu</h2><button type="button" class="btn print" hidden>Print menu</button></div>
  <nav class="jump-links" aria-label="Text menu sections">${menuLinks.replaceAll('href="#','href="#text-')}</nav>
  ${txtMenu}
@@ -208,7 +216,7 @@ page('catering','Pizza Catering in Sacramento','Plan a party with 20-inch sourdo
  <p>Two slices per person is a good place to start. Got a few crust fiends on the guest list? Bump it up to three.</p>
  <div class="calculator" hidden>
  <label for="guests" class="heavy">How many people?</label>
- <div class="stepper"><button type="button" aria-label="One fewer guest" id="subtract">−</button><input inputmode="numeric" type="number" min="1" step="1" required id="guests" value="24"><button type="button" aria-label="One more guest" id="add">+</button></div>
+ <div class="stepper"><button type="button" aria-label="One fewer guest" id="subtract">−</button><input inputmode="numeric" type="number" min="1" step="1" required id="guests" aria-describedby="estimate" value="24"><button type="button" aria-label="One more guest" id="add">+</button></div>
  <fieldset><legend class="heavy">Slices per person</legend>
  <div class="switches"><label><input type="radio" name="hunger" value="2" checked>2 slices</label><label><input type="radio" name="hunger" value="3">3 slices</label></div></fieldset>
  <fieldset class="delivery-type"><legend class="heavy">How will you get it?</legend>
@@ -248,7 +256,7 @@ page('visit','Visit Us at 14th and O','Directions, shop hours and the phone numb
  <p><strong>Daily, 11 AM – 9:30 PM</strong><br>We close early if we sell out of dough.</p>
  <div class="pair">${btn(map,'Get Directions')}${btn('tel:+19169175559','(916) 917-5559','white')}</div>
  </div>
- ${framed('instagram-store','The sidewalk tables and front window at Pizza Supreme Being',sign('sacramento','Sacramento, CA'),instagram+'p/DgIsH07gdrP/')}
+ ${framed('storefront','The sidewalk tables and front window at Pizza Supreme Being',sign('sacramento','Sacramento, CA'))}
  </div></section>${checks}
  <div class="white-page"><section class="wrap visit-info"><div>
  <h2>At the shop</h2><p>Grab a slice and a cold beer. Split some wings. Save room for a swirl of soft serve.</p>
@@ -269,7 +277,7 @@ page('careers','Careers in Sacramento','Learn about kitchen and counter jobs at 
  `<section class="cover texture"><div class="wrap split"><div>
  ${ink('Careers')}<p>We’re an independent pizza shop at 14th &amp; O. If you like working with your hands, learning from the person next to you and eating pizza, we’d love to hear from you.</p>
  ${btn('#apply','How to Apply')}</div>
- ${framed('instagram-DgbW9CYBi0v','Gustavo working at Pizza Supreme Being',sign('crew','Join the crew'),instagram+'p/DgbW9CYBi0v/')}
+ ${framed('instagram-Dgg5bmHAx1p','Al Pastor slice on a blue tray',sign('crew','Join the crew'))}
  </div></section>${checks}
  <div class="white-page"><section class="wrap jobs"><h2>Inside PSB</h2>
  <p>We offer flexible schedules, a 401(k) and a chance to learn every day. And yes, there’s pizza.</p>
@@ -279,7 +287,7 @@ page('careers','Careers in Sacramento','Learn about kitchen and counter jobs at 
  <div><h2>Say hello</h2><p>Email your résumé and three references to <a href="${apply}">work@pizzasupremebeing.com</a>. Let us know which role you’re interested in.</p></div>
  ${btn(apply,'Apply by Email','white')}</div></section>`);
 
-const photos = ['sliz-charm','sliz','jersey','dad-hat','jersey-back','jersey-detail'].map(key=>'assets/'+key+'.webp');
+const photos = ['sliz-charm','sliz','jersey','psb-cap','jersey-back','jersey-detail'].map(key=>'assets/'+key+'.webp');
 const products = [
  {name:'SLIZ Bag Charm Plush',slug:'sliz-bag-charm-plush',price:35,photos:[[0,'SLIZ bag charm plush']],copy:'A little slice with a big attitude. Clip SLIZ to your bag and take a piece of PSB with you.'},
  {name:'SLIZ Pizza Plushie',slug:'sliz-pizza-plushie',price:45,photos:[[1,'SLIZ pizza plushie']],copy:'Meet the softest slice in the shop. SLIZ looks tough, but this one’s a big softie.'},
@@ -308,6 +316,16 @@ for (const [route,label] of shelves){
  ${visible.length===1?`<div class="single-shelf">${gallery(visible)}<div><h2>${visible[0].name}</h2><p>${visible[0].copy}</p>${btn(local(productPath(visible[0])),route==='merch/jersey'?'Details & sizing':'View hat')}</div></div>`:gallery(visible)}
  <div class="center-links"><a class="inline heavy" href="${instagram}">Follow for new drops ↗</a></div></div></div>`);
 }
+const jerseyGuide = `<details class="size-guide"><summary class="heavy">Jersey measurements in inches</summary>
+ <p>Measure across the chest just below the armholes, down the center back from the collar to the hem, and from the shoulder seam to the sleeve edge. Allow 0.6 inches either way.</p>
+ <table><caption class="sr">Jersey measurements in inches</caption>
+ <thead><tr><th scope="col">Size</th><th scope="col">Chest width</th><th scope="col">Back length</th><th scope="col">Sleeve length</th></tr></thead>
+ <tbody>${[
+  ['XS','24.8','22.4','8.7'],['S','25.6','23.2','9.1'],['M','26.4','24.0','9.4'],
+  ['L','27.2','24.8','9.8'],['XL','28.0','25.6','10.2'],['2XL','29.1','26.4','10.6'],
+  ['3XL','30.3','27.2','11.0'],['4XL','31.5','28.0','11.4'],['5XL','32.7','28.7','11.8']
+ ].map(([size,chest,back,sleeve])=>`<tr><th scope="row">${size}</th><td>${chest}</td><td>${back}</td><td>${sleeve}</td></tr>`).join('')}</tbody></table>
+ </details>`;
 for (const p of products){
  const [lead,alt]=p.photos[0];
  page(productPath(p),p.name,p.copy,
@@ -318,7 +336,7 @@ for (const p of products){
  </div><div class="product-copy">
  <h1 class="cooper">${p.name}</h1><p class="product-price heavy">${money(p.price)}</p>
  <p>${p.copy}</p>${p.note?'<p>'+p.note+'</p>':''}
- ${p.type==='jersey'?`<a class="inline heavy" href="${photos[5]}" target="_blank" rel="noopener">Open full size chart ↗</a>`:''}
+ ${p.type==='jersey'?`<a class="inline heavy" href="${photos[5]}" target="_blank" rel="noopener">Open full size chart ↗</a>${jerseyGuide}`:''}
  <div class="buy-options">
  ${btn(escape(p.pickup),'Pick up with pizza ↗')}
  ${btn(shop+'/'+productPath(p),'Ship to me ↗','white')}</div>

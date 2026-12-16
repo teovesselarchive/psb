@@ -116,7 +116,7 @@ function warmNeighbors(){
   prepare(wrap(slide-1));
 }
 function move(frames, duration, easing) {
-  if (reduced.matches || !photo.animate) return Promise.resolve();
+  if (reduced.matches || document.documentElement.classList.contains('reduce-motion') || !photo.animate) return Promise.resolve();
   const player = photo.animate(frames,{duration,easing,fill:'forwards'});
   return player.finished.catch(()=>{}).then(()=>player.cancel());
 }
@@ -195,9 +195,7 @@ function mount(){
  if(assets.party){img.src=assets.party;p.classList.remove('noimage')}
  else if(assets[4]){p.classList.add('noimage');img.src=assets[4];img.alt='Hawaiian sourdough pizza'}
  else if(img.complete&&!img.naturalWidth)img.onerror();
- const shop=$('#shop-photo'),visitPic=assets.store||assets[12];
- if(visitPic){const shot=ui('img');shot.alt=assets.store?'Outside Pizza Supreme Being on 14th Street':'Pepperoni slice on a PSB blue tray';shot.loading='lazy';shot.src=visitPic;if(assets.store){const post=ui('a');post.href='https://www.instagram.com/pizzasupremebeing/p/DgIsH07gdrP/';post.style.position='absolute';post.style.inset='0';shot.style.cssText='width:100%;height:100%;object-fit:cover';post.append(shot);shop.replaceChildren(post)}else shop.replaceChildren(shot);shop.classList.toggle('noimage',!assets.store)}
- let posts=[['DgqHu2HvUBe','Zio Trio square'],['DgnIQYespGs','Wings at the shop'],['Dgg5bmHAx1p','A slice at PSB'],['DgbW9CYBi0v','Gustavo at Pizza Supreme Being']].filter(([k])=>assets[k]);let grid=$('.post-grid');grid.replaceChildren();
+ const posts=[['DgqHu2HvUBe','Zio Trio square'],['DgnIQYespGs','Wings at the shop'],['Dgg5bmHAx1p','A slice at PSB']].filter(([k])=>assets[k]);let grid=$('.post-grid');grid.replaceChildren();
  for(let [post,alt] of posts){const a=ui('a'),pic=ui('img');a.href='https://www.instagram.com/pizzasupremebeing/p/'+post+'/';pic.alt=alt+' on Instagram';pic.loading='lazy';pic.src=assets[post];a.append(pic);grid.append(a)}
  grid.hidden=!posts.length;
 }

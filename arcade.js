@@ -23,6 +23,7 @@
   const replay = find('#sliz-replay');
   const speaker = find('.arcade-sound');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const motionOff = () => reduced.matches || document.documentElement?.classList.contains('reduce-motion');
   const inks = ['#ff6a69', '#74bcf6', '#cdee00', '#ffe455', '#fc9fcd', '#b391ff', '#fff'];
   const clamp = x => Math.max(65, Math.min(415, x));
   const translate = (node, x, y) => node.setAttribute('transform', 'translate(' + x + ' ' + y + ')');
@@ -108,10 +109,10 @@
       held += dt;
       if (held > .16) x = clamp(x + direction * dt * 208);
     }
-    if (!reduced.matches) angle += dt * Math.min(.9, .44 + wins * .045);
+    if (!motionOff()) angle += dt * Math.min(.9, .44 + wins * .045);
     toyX = 240 + 145 * Math.sin(angle);
     guide();
-    const bounce = reduced.matches ? 0 : Math.sin(angle * 6);
+    const bounce = motionOff() ? 0 : Math.sin(angle * 6);
     pose(restY, 0, toyX, pitY + 4 * bounce, bounce * 5);
   }
   function release() {
@@ -169,9 +170,9 @@
   function advance(dt) {
     if (phase === 'aim') { aim(dt); return; }
     elapsed += dt;
-    const duration = reduced.matches ? .07 : {down:.49, grab:.28, lift:.63, miss:.59}[phase];
+    const duration = motionOff() ? .07 : {down:.49, grab:.28, lift:.63, miss:.59}[phase];
     const t = ease(Math.min(1, elapsed / duration));
-    const tilt = reduced.matches ? 0 : 7 * Math.sin(t * Math.PI * 2) * (1 - t);
+    const tilt = motionOff() ? 0 : 7 * Math.sin(t * Math.PI * 2) * (1 - t);
     if (phase === 'down') pose(mix(restY, reachY, t), 0, grabX, pitY, 0);
     if (phase === 'grab') pose(reachY, t, caught ? mix(grabX, x, t) : grabX, pitY, 0);
     if (phase === 'lift') {
@@ -208,7 +209,7 @@
     const dt = Math.min(.05, (now - lastTick) / 1000);
     lastTick = now;
     advance(dt);
-    if (phase !== 'won' && (phase !== 'aim' || !reduced.matches || direction)) frame = requestAnimationFrame(tick);
+    if (phase !== 'won' && (phase !== 'aim' || !motionOff() || direction)) frame = requestAnimationFrame(tick);
   }
   function wake() {
     if (frame != null || !game.open || document.hidden) return;
@@ -260,7 +261,7 @@
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       e.preventDefault();
       if (!e.repeat) drive(e.key === 'ArrowLeft' ? -1 : 1);
-    } else if (e.code === 'Space' && !e.target.closest('.arcade-bar')) {
+    } else if (e.code === 'Space' && e.target === drop) {
       e.preventDefault();
       if (!e.repeat) { grab(); wake(); }
     }
@@ -303,6 +304,7 @@
     else { if (sound) audio.resume(); wake(); }
   });
   reduced.addEventListener('change', wake);
+  document.addEventListener('psb-motion', () => { if (game.open) wake(); });
   fillPit();
   for (const entry of document.querySelectorAll('[data-arcade]')) {
     entry.hidden = false;
