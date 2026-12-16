@@ -1,9 +1,5 @@
 'use strict';
 // Uses the common navigation and dish dialog in shop.js.
-for (const button of $$('.print')) {
-  button.hidden = false;
-  button.onclick = () => window.print();
-}
 
 if ($('.pizza-grid')) {
   let slice = 0;

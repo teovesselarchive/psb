@@ -38,12 +38,9 @@ function text(str,x,y,size,c,edge=0){
 function star(x,y,r,c){
   shape(c,null,0,x-r,y,x-r*.23,y-r*.24,x,y-r*1.32,x+r*.24,y-r*.24,x+r,y,x+r*.24,y+r*.23,x,y+r*1.32,x-r*.23,y+r*.23)
 }
-function sky(stage){
-  const palettes=[['#6abadf','#ffadd4','#ffe6a0'],['#988aea','#fd91ad','#ffcd63'],['#5646af','#ee83b4','#ffb380'],['#282269','#8658cf','#fc91b8']];
-  const grad=g.createLinearGradient(0,0,0,234);
-  palettes[stage].forEach((v,i)=>grad.addColorStop(i*.5,v));box(0,0,1040,346,grad);
-  const sx=stage===2?305:216;
-  oval(sx,88+stage*13,57,57,'#fff6bb44');oval(sx,88+stage*13,48,48,stage===3?'#fffce1':'#ffed88');
+function capitolSky(){
+  box(0,0,1040,346,wash(0,234,'#5646af','#ee83b4','#ffb380'));
+  oval(305,114,57,57,'#fff6bb44');oval(305,114,48,48,'#ffed88');
   for(let j=0;j<32;j++)star((j*293)%1030,(j*79)%139,1+j%4,'#fff8dd');
   for(let i=0;i<6;i++){
     const x=i*185-25,y=[79,127,64,97,43,104][i];
@@ -66,38 +63,129 @@ function sky(stage){
   line('#dd9aff',9,761,169,756,0);line('#f8c7ff',3,761,169,756,0);
   for(let i=0;i<3;i++){let x=321+i*26,y=[78,57,70][i];line('#392e67',2.6,x-8,y-4,x,y+1,x+8,y-5)}
 }
-function water(){
-  box(0,238,1040,108,'#4c91b4');box(0,237,1040,7,'#425178');
-  for(let i=0;i<124;i++)box(i*61%1019,247+(i*19)%83,5+i%13*2,2,i%2?'#91dbd9':'#82b0d3');
-  for(let i=0;i<9;i++)box(191+i%3*5,249+i*7,56-i%2*15,3,'#ffe58f');
+// Scenery is cached. Keep the landmarks inside the moving phone crop (x=300..740).
+function wash(y,end,...colors){
+  const gradient=g.createLinearGradient(0,y,0,end);
+  colors.forEach((c,i)=>gradient.addColorStop(i/(colors.length-1),c));
+  return gradient;
 }
-// Golden vertical-lift bridge, seen from the river walk.
-function towerBridge(){
-  water();
-  const bright='#ffcd48', shade='#e28a3d', edge='#744755';
-  for(let x=0;x<1040;x+=42){
-    line(edge,6,x,210,x+21,184,x+42,210);line(bright,3,x,210,x+21,184,x+42,210)
+function dusk(stage){
+  const skyColors=[['#559ce5','#ffb9c9','#ffe5a6'],['#756bc6','#ffa1a5','#ffda92'],null,['#2a2265','#905ed4','#ffaab3']];
+  box(0,0,1040,350,wash(0,220,...skyColors[stage]));
+  const sx=[505,234,0,820][stage],sy=[111,88,0,66][stage];
+  for(const r of [82,62,46])oval(sx,sy,r,r,r===46?'#fff4af':'#ffed9d38');
+  for(let j=0;j<23;j++)star((j*293)%1030,(j*79)%112,1+j%3,'#fff8dd');
+  for(const [x,y] of [[56,54],[290,65],[445,132],[760,86],[953,27]]){
+    for(let j=0;j<4;j++)oval(x+j*21,y-6-j%2*6,26,9+j%2*5,'#fff0d993');
+    line('#fff4dc',2,x-40,y+2,x+119,y+2);line('#fff4dc99',2,x-9,y+9,x+80,y+9);
   }
-  box(0,181,1040,6,bright,2,edge);box(0,208,1040,12,shade,2,edge);box(0,208,1040,6,'#ffdc64');
-  for(const x of [398,642]){
-    box(x-39,221,78,40,'#ae7366',2,edge);box(x-44,218,88,10,'#f8b356',2,edge);
-    for(let i=0;i<7;i++)box(x-25+i%3*6,264+i*8,47-i%3*4,3,shade);
-    for(const offset of [-22,22]){
-      const a=x+offset;
-      box(a-9,47,18,169,bright,2.7,edge);box(a+1,49,6,164,shade);
-      box(a-4,60,4,127,'#fff2a4');box(a-11,42,22,12,bright,2,edge);
-      box(a-5,37,10,6,'#ffa939',1.5,edge);
+  // The purple beam and the riverfront skyline recede behind the trusses.
+  if(stage!==0)return;
+  shape('#b965ff88',null,0,302,153,282,0,325,0,311,153);
+  line('#dd9aff',9,306,152,303,0);line('#f8c7ff',3,306,152,303,0);
+  for(let i=0;i<3;i++){const x=418+i*30,y=[39,24,34][i];line('#51396b',2,x-7,y-3,x,y+1,x+7,y-4)}
+  for(let j=0;j<2;j++){
+    for(let i=0,x=0;x<560;i++){
+      const w=22+(i*37+j*19)%42,y=88+(i*47+j*53)%61+j*31+Math.max(0,x-275)*.23;
+      const wall=j?'#6c5989':'#b482a4',side=j?'#503f70':'#925d90';
+      box(x,y,w,236-y,wall);box(x+w*.72,y,w*.28,236-y,side);
+      if(i%2===0)box(x+6,y-7,w*.45,8,wall);
+      if(i%4===0)line(side,2,x+14,y,x+14,y-18);
+      for(let k=0;k<4;k++)for(let n=0;n<7;n++)if((k+n+i)%4)box(x+4+k*w*.16,y+6+n*11,w*.09,5,(n*i+k)%5?'#ffd2b055':'#ffffbdc0');
+      x+=w+2;
     }
-    box(x-35,49,70,32,bright,3,edge);box(x-25,36,50,18,shade,2,edge);
-    shape(bright,edge,2,x-28,38,x-20,27,x+20,27,x+28,38);
-    for(let i=-2;i<=2;i++)box(x+i*9-2,55,4,19,'#9c5e42');
-    for(let i=0;i<3;i++){let y=84+i*32;line(shade,4,x-12,y,x+12,y+30);line(bright,4,x+12,y,x-12,y+30)}
-    box(x-33,165,66,14,bright,2,edge);
-    for(const a of [-30,29])line(edge,1.6,x+a,30,x+a,13);
-    line('#faea9c',3,x-29,51,x+29,51)
   }
-  for(let x=33;x<1040;x+=114){line(edge,2,x,201,x,166,x+5,162);oval(x+7,162,4,4,'#fff28c')}
+  for(let j=0;j<2;j++)for(let x=0;x<1050;x+=11){
+    const h=10+Math.sin(x*.04)*5+(x*7%15)+Math.abs(x-640)*.047;
+    oval(x,238,18,h+j*7,j?'#46446a':'#a06789')
+  }
 }
+function towerBridge(){
+  const gold='#ffcc37',shade='#bf682d',edge='#643549',light='#fff494';
+  box(0,234,1040,112,wash(234,346,'#ffbf92','#b2789d','#536fa6','#384976'));
+  // Gold and plum reflections below the lift towers.
+  for(let i=0;i<420;i++){
+    const x=i*113%1041,y=235+i*41%109;
+    const glint=Math.abs(x-499)<43+14*Math.sin(y);
+    const tower=Math.abs(x-610)<34||Math.abs(x-392)<22;
+    box(x,y,4+(7*i)%34,1+i%3,glint?'#ffef9a':tower?'#ffac41':['#ffe1ad70','#7cc8ec8c','#31194f4d'][i%3]);
+  }
+  const deck=x=>226-x*.034;
+  const depth=x=>19+x*.03;
+  function pier(x,w){
+    const y=deck(x),h=21+x*.054;
+    shape('#75434e',edge,2,x-w,y,x+w,y,x+w,y+h,x-w*.56,y+h+5,x-w,y+h-1);
+    shape('#a25a52',null,0,x-w*.56,y+10,x+w-2,y+10,x+w-2,y+h-2,x-w*.56,y+h+3);
+    for(let i=0;i<7;i++)line('#e8996866',1.3,x-w*.43+i*w*.19,y+15,x-w*.43+i*w*.19,y+h-2);
+    box(x-w-3,y+6,w*2+6,8,'#efa45b',2,edge);
+    for(let i=0;i<10;i++)box(x-w+(i*13)%20,y+h+7+i*7,2*w-i%3*10,2,i<3?'#563249':'#ffa931');
+  }
+  for(const [x,w] of [[62,21],[237,17],[390,32],[611,47],[890,26]])pier(x,w);
+  // Far and near side of each through truss. The end spans slope down to the approaches.
+  function span(a,b,n,side){
+    const step=(b-a)/n;
+    for(let i=0;i<n;i++){
+      const x=a+i*step+side*14,end=x+step,low=deck(x)-side*7,low2=deck(end)-side*7;
+      const y=low-((i===0&&a===206)?0:depth(x)),y2=low2-((i===n-1&&b===904)?0:depth(end));
+      for(const [c,w] of (side?[[shade,3]]:[[edge,5],[gold,2.8]])){
+        line(c,w,x,y,end,y2,end,low2);
+        if(i%2===0)line(c,w,x,y,end,low2);
+        else line(c,w,x,low,end,y2);
+      }
+      if(!side){
+        line(light,1.2,x,y-1,end,y2-1);
+        if(y<low)line(shade,2,x,y,x+14,y-7);
+      }
+    }
+  }
+  function trusses(side){
+    span(206,390,6,side);span(390,611,7,side);span(611,904,7,side);
+  }
+  trusses(1);
+  // Small operator's house and pointed beacon above the central lift span.
+  box(481,159,44,28,shade,2,edge);
+  box(482,161,41,14,gold);
+  for(let i=0;i<5;i++)box(485+i*8,163,5,9,edge);
+  shape(gold,edge,2,474,160,491,153,500,153,503,134,507,153,516,153,531,160);
+  function tower(cx,scale){
+    g.save();g.translate(cx,deck(cx));g.scale(scale,scale);
+    // The crosshead is open underneath, with four narrow slots and two X braces.
+    g.transform(1,.18,0,1,0,-5);
+    for(const x of [-17,18])line('#754047',2,x,-149,x,-8);
+    for(let i=0;i<2;i++){
+      const y=-123+i*48;
+      for(const [c,w] of [[edge,8],[gold,5]]){
+        line(c,w,-22,y,22,y+47);line(c,w,22,y,-22,y+47);line(c,w,-21,y+47,21,y+47)
+      }
+    }
+    box(-25,-163,50,40,gold,2.5,edge);
+    line(light,2,-21,-159,21,-159);
+    for(let i=0;i<4;i++){
+      const x=-17+9*i;
+      box(x,-154,6,24,edge);line(shade,1.4,x+1,-153,x+1,-132);line(light,1.4,x+7,-154,x+7,-130)
+    }
+    for(const x of [-30,30]){
+      shape(gold,edge,2.4,x-12,-1,x-12,-171,x-7,-180,x-7,-186,x+5,-186,x+5,-180,x+11,-171,x+11,-1);
+      shape(shade,null,0,x-11,-2,x-11,-170,x-5,-178,x+2,-178,x+2,-2);
+      line(light,2.4,x+8,-3,x+8,-170,x+4,-179);
+      box(x-5,-185,9,4,'#ffe69e');
+      if(x>0){box(x-8,-163,6,148,edge);box(x-7,-163,1.6,148,'#df8738')}
+    }
+    g.restore();
+  }
+  tower(401,.72);tower(628,.96);
+  trusses(0);
+  for(let x=0;x<1040;x+=8)line('#754453',1,x,deck(x),x,deck(x)-8);
+  for(const [y,w,c] of [[-8,2,edge],[5,15,edge],[4,7,shade],[0,4,gold],[-2,1.4,light]]){
+    line(c,w,0,deck(0)+y,1040,deck(1040)+y);
+  }
+  for(let x=45;x<1040;x+=92){
+    const y=deck(x);
+    line(edge,2,x,y-2,x,y-19,x+3,y-22);oval(x+5,y-22,3,3,'#fff9b4');
+    box(x-5,y+4,10,5,edge)
+  }
+}
+
 function tree(x,y,r){
   line('#382341',10,x,y,x+3,y-60,x-9,y-80);line('#382341',6,x+2,y-45,x+16,y-73);
   for(let i=0;i<5;i++){
@@ -107,37 +195,280 @@ function tree(x,y,r){
     oval(cx-6,cy-10,r*.38,r*.31,'#88aa4e');
   }
 }
-function blocks(midtown){
-  const names=midtown?['REC★RDS','MARKET','PSB','BIKES','VINYL']:['HOTEL','SALOON','OLD SAC','MERCANTILE','BOARDWALK'];
-  const colors=midtown?['#8567ae','#f38879','#74bcf6','#695ec1','#dfa48a']:['#ca6153','#edaa66','#bf6b65','#e09365','#b5786d'];
-  box(0,214,1040,132,'#49395c');
-  for(let i=0;i<5;i++){
-    let x=i*211-10,y=(i===2?98:146-i%2*21),color=colors[i];
-    box(x,y,208,324-y,color,3,'#45304b');box(x-3,y-9,215,13,milk,3,'#45304b');
-    box(x+3,y+5,201,5,'#42233a54');
-    for(let j=0;j<5;j++){
-      let a=x+15+j*38;
-      box(a,y+18,24,42,'#49345c',3,milk);box(a+4,y+24,16,17,j%3?'#fbba83':'#87658d');
-      line(milk,2,a+12,y+18,a+12,y+59);line(milk,2,a,y+45,a+24,y+45);
+// Lettering is fitted to its panel so fallback fonts cannot spill into the next shop.
+function lettering(label,x,y,size,width,color,outline,weight=2){
+  g.save();
+  g.font='900 '+size+'px "Cooper Black",Georgia,serif';
+  g.textBaseline='middle';g.textAlign='center';
+  g.translate(x,y);g.scale(width/g.measureText(label).width,1);
+  if(outline){g.strokeStyle=outline;g.lineWidth=weight;g.strokeText(label,0,0)}
+  g.fillStyle=color;g.fillText(label,0,0);g.restore()
+}
+function streetLight(x,y,h){
+  const post='#2b2340',lamp=y-h;
+  box(x-3,lamp,6,h,post);
+  box(x-7,y-27,14,26,post);box(x-10,y-5,20,6,post);
+  line('#896385',1.6,x-1,lamp,x-1,y-30);
+  oval(x,lamp,32,34,'#ffce6a25');oval(x,lamp,21,24,'#ffcc7444');
+  oval(x,lamp,9,13,'#fff4ba',2,post);
+  box(x-8,lamp+10,16,6,post);
+  shape(post,null,0,x-12,lamp-8,x-3,lamp-15,x,lamp-23,x+3,lamp-15,x+12,lamp-8)
+}
+// Old Sacramento on I Street. Brick false fronts, iron shutters and a raised boardwalk.
+function oldSacramento(){
+  const dark='#522e40',bone='#fff0bb',wood='#9c5241',slate='#384266';
+  box(0,180,1040,168,'#594560');
+  // Receding brick walls behind the historic buildings.
+  for(const x of [-25,735]){
+    box(x,109,330,188,'#b35651',3,dark);
+    box(x,100,330,12,slate,3,dark);box(x,98,330,5,'#62aa94');
+    line(slate,2,x,85,x+330,85);
+    for(let i=0;i<30;i++)box(x+i*11,85,2,13,slate);
+    for(let i=0;i<9;i++){
+      const a=x+18+i*36;
+      oval(a,148,9,13,dark);box(a-9,148,18,49,dark);
+      box(a-6,147,12,43,'#ca8580');box(a-4,151,8,39,slate);
+      box(a-9,226,18,69,dark)
     }
-    box(x+4,236,199,81,'#322641',2);
-    for(let j=0;j<4;j++){box(x+16+j*45,252,34,43,'#ffc169');box(x+19+j*45,255,27,22,'#ffdc9d')}
-    if(!midtown)for(let j=0;j<17;j++){box(x+j*12+5,211,4,24,'#6c363b');box(x+j*12+5,208,12,3,'#ffd690')}
-    box(x+3,209,202,32,'#49304a',2);
-    for(let j=0;j<13;j++)box(x+4+j*15.6,212,15.6,20,j%2?milk:midtown?'#22599d':'#b93246');
-    const base=midtown&&i===2;
-    box(x+9,168,190,39,base?lime:'#663553',3,'#3a2c49');
-    text(names[i],x+104,188,base?32:21,base?ink:milk);
-    if(base){box(x+72,244,67,73,'#1b243e',3);text('OPEN',x+105,264,16,'#ff8ba4')}
   }
-  for(const x of [198,392,648,837])tree(x,310,37);
-  if(midtown){
-    box(687,146,8,182,'#4d394d');
-    for(const [y,title] of [[136,'14th St'],[164,'O St']]){
-      box(635,y,112,26,'#13594c',2,milk);text(title,691,y+14,18,'white');
+  shape('#813d46',dark,2,753,37,848,104,848,293,753,299);
+  for(let y=110;y<290;y+=89)for(let a=778;a<846;a+=30){
+    box(a,y,14,47,slate,2,dark);box(a-3,y-5,20,5,'#efae73')
+  }
+  function front(x,y,w,c,trim){
+    box(x,y,w,290-y,c,2.5,dark);
+    for(let i=0;i<75;i++){
+      const b=y+30+(i*41)%(246-y);
+      box(x+5+(i*53)%(w-17),b,10,3,i%3?'#903e342c':'#fffad63a')
     }
+    box(x,y-4,w,7,trim,2,dark);box(x+1,y+4,w-2,12,'#6c294f47');
+    for(let a=x+3;a<x+w-4;a+=8)box(a,y+4,4,6,trim);
+    line(dark,1.5,x,y+12,x+w,y+12)
+  }
+  function sash(x,y,w,h,trim,i){
+    box(x-w/2-2,y-3,w+4,h+5,dark);
+    box(x-w/2,y,w,h,slate,1,trim);
+    box(x-w/2+2,y+2,w-4,h-5,wash(y,y+h,i%2?'#72465e':'#463955',i%3?'#ffbf71':'#8e7b99'));
+    line(trim,1.5,x,y,x,y+h);
+    for(let k=1;k<4;k++)line(trim,1.4,x-w/2,y+h*k/4,x+w/2,y+h*k/4);
+    box(x-w/2-3,y+h+1,w+6,4,trim,1,dark)
+  }
+  // Retain the stepped parapets and twin street numbers, without any merchant signage.
+  front(188,81,184,'#ffe1a5',bone);
+  front(372,58,219,'#ffbe48','#ffe088');
+  front(591,41,169,'#e79150','#ffca7a');
+  for(const a of [428,547]){
+    box(a-18,43,36,21,bone,1.8,dark);lettering('54',a,55,16,24,dark)
+  }
+  for(const [x,y,w] of [[280,76,132],[675,34,108]]){
+    box(x-w/2,y-10,w,20,'#efab64',2,dark);
+    box(x-w/2+3,y-7,w-6,14,'#ffe4a6',1,wood);
+    for(const d of [-1,1])line(wood,2,x+d*13,y,x+d*(w/2-10),y);
+    star(x,y,6,wood)
+  }
+  for(const [x,y,n] of [[214,103,6],[405,87,5],[623,72,3]]){
+    const step=n===6?26:n===5?38:52;
+    for(let i=0;i<n;i++){
+      const a=x+i*step;
+      shape('#ffe6ac',wood,1,a-7,y,a,y-5,a+7,y,a,y+5)
+    }
+  }
+  for(let i=0;i<5;i++){
+    sash(210+i*35,113,18,60,bone,i);
+    const a=397+i*42;
+    sash(a,117,22,58,'#ffde8d',i+1);
+    shape('#ffe297',wood,1.5,a-15,114,a-15,109,a,103,a+15,109,a+15,114)
+  }
+  for(let i=0;i<3;i++){
+    const a=623+52*i;
+    sash(a,96,25,75,bone,i);
+    for(const side of [-1,1]){
+      const b=a+side*20-5;
+      box(b,94,10,80,slate,1.6,dark);
+      for(let k=0;k<9;k++)box(b+2,99+k*8,6,2,'#74698e')
+    }
+  }
+  box(188,189,403,101,'#61354b');
+  // Four arched entrances and the red shop doors in the shadow of the balcony.
+  for(let i=0;i<4;i++){
+    const a=614+i*41;
+    oval(a,210,19,23,slate,5,bone);
+    for(let j=-1;j<=1;j++)line(bone,1.6,a,209,a+j*11,191+Math.abs(j)*5);
+    box(a-19,210,38,80,bone,1.5,dark);
+    for(const b of [a-15,a+2]){
+      box(b,216,13,49,'#424259');box(b,266,13,20,'#d99b62');
+      line('#cf985e',2,b,236,b+13,236)
+    }
+    box(a-6,184,12,9,bone,1,dark);
+  }
+  for(let i=0;i<10;i++){
+    const a=i<5?198+i*34:382+(i-5)*41;
+    const paint=i<5?'#d1b580':'#e55a33';
+    box(a,210,32,80,paint,2,dark);
+    sash(a+16,216,22,47,paint,i+1);
+    box(a+4,270,24,15,i<5?'#886251':'#ac3b31',1,dark)
+  }
+  box(190,191,399,21,'#f8bc76',2,dark);
+  // Scalloped bunting under the balcony.
+  for(const [x,w] of [[183,94],[277,92],[369,107],[476,112]]){
+    for(const [h,c] of [[22,'#954142'],[16,bone],[10,slate]]){
+      g.fillStyle=c;g.beginPath();g.ellipse(x+w/2,191,w/2,h,0,0,PI);g.fill()
+    }
+  }
+  // Split balustrades and turned posts.
+  for(let x=185;x<600;x+=8){
+    box(x,154,3,31,bone,1,wood);
+    oval(x+1.5,168,2.6,6,bone)
+  }
+  for(const x of [183,277,369,476,588]){
+    box(x-4,151,9,148,bone,1.8,dark);
+    box(x+1,158,2,137,'#d59368');
+    for(const y of [149,193,284])box(x-6,y,13,6,bone,1,dark)
+  }
+  box(174,153,426,4,bone,1,dark);
+  box(174,179,426,14,bone,2,dark);
+  box(174,183,426,5,'#eca675');
+  // A single district marker on the gallery rail.
+  box(352,146,248,38,'#253e46',2,dark);
+  box(356,150,240,30,'#234545',1.5,'#ffbd61');
+  for(const x of [367,585])star(x,165,5,'#ffbd61');
+  lettering('OLD SACRAMENTO',476,166,19,197,bone);
+  box(0,290,1040,26,'#cc8156');
+  for(let x=-5;x<1050;x+=19)line(wood,1.6,x,290,x+(x-520)*.05,315);
+  box(0,313,1040,7,'#f1b57a',2,dark);
+  for(let i=0;i<2;i++)for(let x=-20;x<1040;x+=42){
+    box(x+i*14,323+i*12,40,10,(x+i)%3?'#795264':'#865b67')
+  }
+  for(const x of [171,306,340,557,780,851]){
+    box(x-15,266,30,29,wood,2,dark);
+    line('#e99b54',3,x-12,269,x+12,291);line('#e99b54',3,x-12,291,x+12,269)
+  }
+  for(const x of [332,812]){
+    oval(x,280,18,18,'#65314672',5,dark);oval(x,280,17,17,'#0000',2,'#e19a5f');
+    for(let i=0;i<12;i++)line('#d78953',2,x,280,x+16*Math.cos(i*PI/6),280+16*Math.sin(i*PI/6));
+    oval(x,280,4,4,'#d5854a',1.5,dark)
+  }
+  for(const x of [163,789,916])streetLight(x,319,142);
+}
+// PSB at 14th & O, with the shop's two glazed bays, cantilevered signs and sidewalk patio.
+function pizzaShop(){
+  const wall='#f1c898',mortar='#d69f80',trim='#ffedc9',shadow='#66435c',frame='#d2c3b1',metal='#44344e';
+  for(let i=0;i<16;i++){
+    const x=i*70,y=122+i*43%71;
+    box(x,y,69,280-y,'#493862');
+    for(let k=0;k<8;k++)box(x+9+(k%4)*14,y+9+Math.floor(k/4)*27,7,16,(i+k)%3?'#8e6392':'#ffd58b')
+  }
+  // Light rail lines across O Street.
+  for(const x of [108,838,965]){
+    box(x,85,6,210,metal);line(metal,3,x-30,106,x+40,106,x,123)
+  }
+  for(const y of [91,108])line(metal,1.5,0,y+7,108,y,393,y+15,838,y,1040,y+9);
+  for(const x of [40,165,852,990])tree(x,287,63);
+  box(0,279,1040,67,'#b48590');
+  for(const y of [281,288])line('#ffe5be',2,0,y,1040,y);
+  for(let x=705;x<1060;x+=55)shape('#f7cbb9',null,0,x,296,x+23,296,x+45,340,x+14,340);
+  shape('#ddb699',metal,2,38,346,171,278,754,278,812,346);
+  for(let x=160;x<811;x+=65)line('#b37d7d',2,x,282,x+(x-500)*.22,346);
+  line('#ad7879',2,126,309,779,309);
+  // Narrow brick courses and a recessed side elevation.
+  shape('#ac786e',metal,3,697,0,789,0,789,257,697,283);
+  for(let a=729;a<783;a+=29){
+    box(a,0,20,246,metal,2,shadow);
+    for(let y=26;y<240;y+=45)box(a,y,19,2,mortar);
+  }
+  box(208,-8,510,291,wall,3,metal);
+  for(let y=0;y<283;y+=6){
+    box(209,y,507,1.3,mortar);
+    for(let x=210+y%12*2;x<714;x+=26)box(x,y,1,6,mortar)
+  }
+  // Reflective dark windows, with trees and the dusk sky caught in the upper glass.
+  for(const x of [264,483]){
+    box(x,-10,204,244,wash(0,235,'#1e2042','#456182','#202138','#264558','#152038'),4,metal);
+    for(let j=0;j<31;j++){
+      const a=x+12+(j*67%180),b=10+Math.sin(j*.3)*18+Math.abs(a-x-105)*.22;
+      oval(a,b,11+j%4,10+j%5,j%2?'#162e4099':'#25705b66')
+    }
+    for(const a of [x+44,x+151]){
+      shape('#afd5f421',null,0,a,0,a+18,0,a-16,86,a-34,86);
+      shape('#ffb08636',null,0,a,147,a+19,147,a+37,225,a-24,225);
+      line('#ffecb0',2,a+1,149,a+17,149)
+    }
+    for(const y of [17,62,154]){
+      box(x,y,204,5,metal);box(x,y,204,2.5,frame)
+    }
+    box(x+142,0,4,232,metal);box(x+142,0,2,232,frame);
+    for(let i=0;i<11;i++)box(x+4+i*18,218-i%4*3,15,11+i%4*3,'#1e2033');
+    box(x,234,204,46,'#e3c7af',2,metal);
+    box(x,234,204,6,'#b99b98');box(x,239,204,3,trim)
+  }
+  box(469,0,14,281,'#efd2b8',2,shadow);box(471,0,4,280,trim);
+  box(264,125,421,18,'#1d1932');
+  // The aluminum-framed double doors sit in the right bay.
+  box(537,154,149,128,metal,2,metal);
+  for(const x of [541,612]){
+    box(x,157,68,123,frame);
+    box(x+4,161,60,108,wash(161,267,'#141a31','#345274','#132039'));
+    box(x+4,189,60,9,'#7499ac55');
+    shape('#f2eaff1c',null,0,x+49,161,x+58,161,x+20,269,x+11,269);
+    box(x+4,246,60,2,frame);
+    const pull=x===541?x+57:x+6;
+    box(pull,213,5,28,trim,1,metal);line(frame,2,pull,218,pull+5,218)
+  }
+  oval(579,229,7,7,'#f1e7c3',1);box(563,209,17,11,'#74bcf6',1);
+  oval(641,173,3,3,'#fff3ad');
+  // White window vinyl and the two blue-edged fascia signs.
+  lettering('PSB',337,191,42,100,'#273349','white',3);
+  lettering('PIZZA SUPREME BEING',337,214,9,106,'white');
+  for(const [x,label,size] of [[254,'Slices • Squares • Whole Pies',16],[481,'Pizza Supreme Being',21]]){
+    box(x+6,98,221,36,'#292136',2,metal);
+    box(x,90,221,36,'#b6a698',2.5,metal);
+    box(x,90,221,6,trim);box(x,123,221,3,'#706073');
+    for(let j=0;j<4;j++){
+      const a=x+9+j*66;
+      line('#634d62',5,a+7,79,a,97);line(trim,3,a+6,78,a-1,96)
+    }
+    lettering(label,x+110,112,size,207,'#176392','#176392',5.6);
+    lettering(label,x+110,110,size,207,'white','#469cda',3.6)
+  }
+  // Patio rail, pale green chairs, cafe tables and the green bike rack.
+  for(const x of [226,361]){
+    for(const a of [x-30,x+29]){
+      oval(a,254,13,14,'#76ae9e',2,metal);
+      box(a-12,256,24,13,'#76ae9e');
+      box(a-14,269,28,6,'#b1dcc3',1.5,metal);
+      for(const d of [-1,1])line(metal,2,a+d*9,275,a+d*12,296)
+    }
+    box(x-4,257,8,34,metal);box(x-13,289,26,5,metal);
+    box(x-25,251,50,8,'#f6b977',2,shadow)
+  }
+  for(let x=172;x<=436;x+=66)box(x,262,4,43,frame,1,metal);
+  box(171,260,269,5,trim,1,metal);
+  for(const [w,c] of [[8,metal],[5,'#22a878']]){
+    line(c,w,468,316,468,276,473,270,514,270,519,276,519,316);
+    line(c,w,468,295,519,295)
+  }
+  for(const x of [482,506])oval(x,284,8,8,'#0000',2,'#145d54');
+  line('#145d54',2,482,284,489,276,499,276,506,284,493,284,489,276);
+  // Large street trees frame the frontage without covering the lettering.
+  for(const [x,d] of [[179,1],[832,-1]]){
+    line('#342840',24,x,324,x+13*d,188,x,103,x+25*d,12);
+    line('#775155',5,x-6*d,306,x+6*d,185,x-5*d,106);
+    line('#342840',12,x+6*d,139,x+62*d,45,x+133*d,17);
+    line('#342840',14,x+5*d,170,x-42*d,78,x-115*d,42);
+    for(let i=0;i<58;i++){
+      const a=x+(i*73%398-180)*d,b=5+Math.sin(i)*39+Math.cos(i*.3)*20-Math.max(0,(a-x)*d-116)*.3;
+      oval(a,b,34,28,'#1c3344');
+      oval(a-6,b-8,29,26,i%3?'#235750':'#2f7256');
+      oval(a-9,b-16,17,13,i%3?'#347658':'#79a556')
+    }
+  }
+  streetLight(241,314,164);streetLight(898,295,147);
+  box(723,137,7,175,metal);box(724,138,2,173,frame);
+  for(const [x,y,w,label] of [[727,142,86,'14th St'],[744,167,68,'O St']]){
+    box(x-w/2,y-11,w,23,'#14634f',1.8,'#fffce7');text(label,x,y+1,16,'white')
   }
 }
+
 function capitol(){
   box(0,272,1040,66,'#79a054');
   const edge='#694f71',ivory='#ffedbf',gray='#be9a9f';
@@ -162,11 +493,15 @@ function paintScene(stage){
   sceneIndex=stage;
   scene=document.createElement('canvas');scene.width=Math.ceil(1040*scale);scene.height=Math.ceil(350*scale);
   g=scene.getContext('2d');g.scale(scale,scale);g.lineJoin='round';g.lineCap='round';
-  sky(stage);
-  if(stage===0)towerBridge();
-  if(stage===1||stage===3)blocks(stage===3);
-  if(stage===2)capitol();
-  if(stage!==0){box(0,315,1040,31,'#6a5077');box(0,314,1040,7,'#edbfaa')}
+  if(stage===2){
+    capitolSky();capitol();
+    box(0,315,1040,31,'#6a5077');box(0,314,1040,7,'#edbfaa')
+  }else{
+    dusk(stage);
+    if(stage===0)towerBridge();
+    if(stage===1)oldSacramento();
+    if(stage===3)pizzaShop();
+  }
   g=ctx;
 }
 

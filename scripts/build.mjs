@@ -40,7 +40,6 @@ const nav = extract(/<header>[\s\S]+?<\/header>/);
 const foot = extract(/<footer>[\s\S]+?<\/footer>/);
 const icon = extract(/<link rel="icon".*?>/);
 const modal = extract(/<dialog[\s\S]+?<\/dialog>/);
-const accessPanel = extract(/<dialog id="access-panel"[\s\S]+?<\/dialog>/);
 const tones = extract(/<svg class="tape-tones"[\s\S]+?<\/svg>/);
 const menuData = extract(/<script type="application\/json" id="menu-data">[\s\S]*?id="image-data">[\s\S]*?<\/script>/);
 const ids = menu.map(([name])=>name.toLowerCase().replaceAll(' ','-'));
@@ -68,8 +67,8 @@ function page(route,title,description,content) {
 <meta property="og:description" content="${escape(description)}">
 <meta property="og:image" content="https://teovesselarchive.github.io/psb/assets/social.jpg?v=sliz">
 ${icon}
-<link rel="stylesheet" href="${up}style.css?v=9">
-<link rel="stylesheet" href="${up}pages.css?v=9">
+<link rel="stylesheet" href="${up}style.css?v=10">
+<link rel="stylesheet" href="${up}pages.css?v=10">
 </head>
 <body class="inside ${section}-page" id="top">
 ${route==='menu'?tones:''}
@@ -81,10 +80,9 @@ ${content}
 ${checks}
 ${common(foot)}
 ${route==='menu'?modal+'\n'+menuData:''}
-${accessPanel}
-<script src="${up}access.js?v=1"></script>
+<script src="${up}access.js?v=2"></script>
 <script src="${up}shop.js?v=8"></script>
-<script src="${up}pages.js?v=3"></script>
+<script src="${up}pages.js?v=4"></script>
 </body>
 </html>`;
  const dest = join(root,local(route));
@@ -147,7 +145,6 @@ const fullMenu = `<div class="menu-paper">
  <div class="wrap all-food">${mainSections.map(items).join('\n')}
  <div class="center-links">${btn(order,'Order Online')}${btn(local('catering'),'Catering','white')}<a href="#top" class="inline heavy">Back to top ↑</a></div>
  </div></div>`;
-const menuTools = '<div class="jump-links"><a href="accessibility/index.html#text-menu">Text menu</a><button type="button" class="print" hidden>Print menu</button></div>';
 
 // Rebuild both views from the same dish rows. Keep the hero images first in the load queue.
 const menuRegion = /<!-- full-menu -->[\s\S]*?<!-- \/full-menu -->/;
@@ -155,7 +152,7 @@ if(!menuRegion.test(home)) throw new Error('Missing homepage full-menu markers')
 const homeMenu = `<!-- full-menu -->
 <section id="menu" tabindex="-1" class="inside home-menu" aria-labelledby="menuheading">
 <div class="wrap menu-top">
-  <div><h2 id="menuheading">The Menu</h2>${menuTools}</div>
+  <h2 id="menuheading">The Menu</h2>
   <div class="menu-stamp"><img src="assets/psb-sacramento-stamp.webp" width="2048" height="2048" loading="lazy" alt=""></div>
 </div>
 ${fullMenu.replaceAll('loading="eager"','loading="lazy"')}
@@ -164,8 +161,7 @@ ${fullMenu.replaceAll('loading="eager"','loading="lazy"')}
 writeFileSync(join(root,'index.html'),home.replace(menuRegion,()=>homeMenu));
 
 page('menu','Pizza Menu in Sacramento','Explore our sourdough pizzas by the pie or slice, focaccia squares, wings, salads, soft serve and dips. See prices and order online.',
- heading('The Menu',`<p>Whole pies online. Slices at the counter. When the dough goes, so do we.</p>
- ${menuTools}`,
+ heading('The Menu',`<p>Whole pies online. Slices at the counter. When the dough goes, so do we.</p>`,
  `<div class="menu-art" aria-hidden="true">${stars}<img class="big-pie" src="assets/heatwave.webp" alt=""><img class="menu-label" src="assets/tape-heatwave.webp" alt=""></div>`)+fullMenu);
 
 function textItems(i) {
@@ -188,18 +184,26 @@ ${ids[i]==='salads'?'<p class="footnote">'+caesarNote+'</p>':''}</section>`;
 page('accessibility','Accessibility and Text Menu','Get help with an order, contact the Sacramento shop and read the complete Pizza Supreme Being menu in plain text.',
  `<section class="access-top texture"><div class="wrap reading">
  ${ink('Accessibility')}
- <div class="jump-links"><a href="#text-menu">Skip to the text menu ↓</a><button type="button" data-open-access hidden>Display settings</button></div>
+ <div class="jump-links"><a href="#text-menu">Skip to the text menu ↓</a></div>
+ <div class="access-inner" hidden>
+  <fieldset><legend class="heavy">Display settings</legend>
+   <label>Higher contrast<input type="checkbox" data-pref="contrast"></label>
+   <label>Underline links<input type="checkbox" data-pref="underline"></label>
+   <label>Reduce motion<input type="checkbox" data-pref="motion" aria-describedby="motion-info"></label>
+  </fieldset>
+  <p id="motion-info">Reduce motion turns off decorative animations. In River City Roll, the scenery stays still and the course moves more slowly.</p>
+ </div>
  <h2>Need a hand?</h2>
  <p>Call the shop for help reading the menu or placing an order. We’re at 1425 14th St, Suite C, Sacramento, open daily from 11 AM to 9:30 PM or until we sell out of dough.</p>
  <div class="jump-links"><a href="tel:+19169175559">(916) 917-5559</a><a href="mailto:info@pizzasupremebeing.com">info@pizzasupremebeing.com</a></div>
  <h2>Accessibility statement</h2>
  <p>We want everyone to be able to browse the menu, plan a visit and order pizza. Our goal for this site is to meet the <a class="inline" href="https://www.w3.org/TR/WCAG22/">Web Content Accessibility Guidelines (WCAG) 2.2, Level AA</a>.</p>
- <p>Use Tab to move between controls and Escape to close a dialog. The accessibility icon in the header opens display settings. The text menu below includes prices and a print option.</p>
+ <p>Use Tab to move between controls and Escape to close a dialog. You can print the menu using your browser’s Print command.</p>
  <p>Checkout and catering requests open on separate sites. If you get stuck anywhere, <a class="inline" href="mailto:info@pizzasupremebeing.com?subject=Website%20accessibility">email us about an accessibility issue</a> or call the shop. Please tell us which page you were on, what you were trying to do and how we can help.</p>
  </div></section>
  ${checks}
  <div class="white-page"><div id="text-menu" tabindex="-1" class="wrap reading">
- <div class="heading-line"><h2>Text menu</h2><button type="button" class="btn print" hidden>Print menu</button></div>
+ <div class="heading-line"><h2>Text menu</h2></div>
  <nav class="jump-links" aria-label="Text menu sections">${menuLinks.replaceAll('href="#','href="#text-')}</nav>
  ${txtMenu}
  <div class="center-links">${btn(order,'Order Online')}<a class="inline heavy" href="#text-menu">Back to menu ↑</a></div>

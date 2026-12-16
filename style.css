@@ -88,13 +88,11 @@ header .wrap{height:100%;justify-content:space-between;gap:22px}
 .home-menu .menu-top{display:flex;align-items:center;justify-content:space-between;max-width:1300px;padding-block:clamp(38px,4vw,68px);gap:16px}
 .menu-stamp{position:relative;overflow:clip;width:clamp(89px,17vw,240px);flex:none;aspect-ratio:1.28;transform:rotate(9deg)}
 .menu-stamp img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:128%;max-width:none;height:auto}
-.home-menu .jump-links{margin-top:22px}
 .home-menu .menu-section h2{font-size:clamp(3rem,5.1vw,5rem);line-height:1.04}
 .home-menu p{line-height:1.48}
 @media(max-width:700px){
  .menu-top h2{font-size:clamp(2.3rem,11.9vw,4.4rem)}
  .home-menu .menu-top{gap:8px;padding-block:32px}
- .home-menu .jump-links{font-size:.87rem;gap:10px 14px;margin-top:14px}
  .menu-stamp{width:25vw}
 }
 @media print{

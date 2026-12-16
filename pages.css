@@ -342,7 +342,7 @@
 @media print{
  @page{margin:13mm}
  html,body.inside{background:white!important;font-size:10pt;line-height:1.25;color:black}
- header,footer,.checks,.menu-jump,.skip,.jump-links,.page-top,.access-top,.group-intro .btn,.size-picker,.pizza-art,.dish-expand,.center-links,.print,dialog{display:none!important}
+ header,footer,.checks,.menu-jump,.skip,.jump-links,.page-top,.access-top,.group-intro .btn,.size-picker,.pizza-art,.dish-expand,.center-links,dialog{display:none!important}
  .menu-page main:before,.accessibility-page main:before{display:block;content:"Pizza Supreme Being   /   1425 14th St, Suite C, Sacramento   /   (916) 917-5559";font-weight:900;padding-bottom:12pt;border-bottom:2pt solid}
  .inside main h2,#text-menu h3{font-size:20pt;break-after:avoid}
  .menu-section,#text-menu section,.white-page{padding:8pt 0 0;margin-top:0;border:0!important}
@@ -495,20 +495,13 @@
 :where(.footerlinks,.jump-links,.links) a,.jump-links button{min-height:26px;align-content:center}
 :where(.size-picker,.formats) [aria-pressed=true],.angles a[aria-current=true]{text-decoration:underline;text-underline-offset:.18em}
 .careers-page .portrait-photo{aspect-ratio:1}
-.access-link{display:grid;place-items:center;width:40px;height:44px;flex-shrink:0;border-radius:50%}
-.access-link:hover{background:white}
 .tools{gap:clamp(12px,1.5vw,22px)}
-#access-panel{width:min(92vw,435px);text-align:left}
-.access-inner{padding:28px clamp(18px,5vw,32px)}
-.access-inner h2{font-size:clamp(1.7rem,7.8vw,2.5rem);margin:0 32px 25px 0}
-.access-inner .close{top:19px;right:17px;background:var(--blue)}
-.access-inner .btn{width:100%;font-size:clamp(.8rem,3.5vw,1rem);padding:12px;min-height:46px;white-space:normal}
+.access-inner{max-width:32rem}
 .access-inner fieldset{min-inline-size:0;padding:0;border:0;margin:28px 0 0}
 .access-inner legend{width:100%;padding:0 0 8px;border-bottom:2px solid;font-size:1.15rem}
 .access-inner label{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-size:1.05rem;cursor:pointer;border-bottom:1px solid}
 .access-inner input{width:24px;height:24px;margin:0 4px;accent-color:black;cursor:pointer}
 .access-inner p{margin-top:13px;font-size:.94rem;line-height:1.45}
-.access-inner .jump-links{gap:12px;margin-top:22px;flex-direction:column;align-items:flex-start;line-height:1.45;font-size:.98rem}
 .inside main .access-top h2{font-size:clamp(1.9rem,4.8vw,3.1rem);margin-top:36px}
 .access-top h2+p,.access-top p+p{margin-top:14px}
 .access-top .jump-links{margin-top:18px}
@@ -545,8 +538,6 @@
 @media(max-width:700px){
  .tools{gap:9px}
  header .wrap{gap:5px}
- .access-link{width:36px}
- .access-link svg{width:26px}
 }
 @media(max-width:390px){
  .tools{gap:6px}
@@ -558,19 +549,8 @@
  .tools{gap:4px}
  .logo{width:64px}
  header .tools .btn{font-size:.75rem;padding-inline:9px}
- .access-inner .close{width:35px;top:23px;right:12px}
 }
 @media(max-height:540px){.all-food :focus-visible{scroll-margin-top:10px}}
-
-@media(max-height:650px){
- .access-inner{padding-block:18px}
- .access-inner .close{top:11px}
- .access-inner h2{margin-bottom:18px}
- .access-inner fieldset{margin-top:18px}
- .access-inner .jump-links{gap:8px;margin-top:14px}
- .access-inner label{min-height:44px}
- .access-inner p{margin-top:9px}
-}
 
 /* Torn edges and the two scales of grain in the original shop tape. */
 body :is(.sign,.special,.marker-special,.price-tag,.product-price,.arcade-launch span){

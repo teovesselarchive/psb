@@ -12,7 +12,7 @@ Static HTML, CSS and vanilla JavaScript for the Sacramento shop. Open `index.htm
 - `cart/` offers a saved list of items, quantities and size preferences on this device and links to the two separate stores. The list does not place an order or populate either provider cart. Pickup uses Square, and shipping uses the original PSB store. The links to each product go directly to its provider page.
 - `visit/` has hours, directions, phone and shop FAQs.
 - `careers/` lists positions and opens an email to the shop’s hiring address. Applicants attach their own résumé and references.
-- `accessibility/` offers an accessibility statement, help by phone or email and a static text menu with print styles. The shared header opens display choices via `access.js` and links directly to this page without JavaScript. Settings stay in this browser. Test changes with keyboard navigation, zoom, reduced motion and a screen reader against WCAG 2.2 AA. Include external ordering and catering in manual reviews.
+- `accessibility/` offers an accessibility statement, help by phone or email and a static text menu with print styles. The Accessibility link in every footer leads to inline display choices. `access.js` applies them across the site. The menu and contact details work without JavaScript. Settings stay in this browser. Test changes with keyboard navigation, zoom, reduced motion and a screen reader against WCAG 2.2 AA. Include external ordering and catering in manual reviews.
 
 ## River City Roll
 
