@@ -49,6 +49,7 @@ function renderCategory(i){
    if(name==='Al Pastor')namebox.append(ui('span','special','SPECIAL'));
    let plus=ui('span','more','+');plus.setAttribute('aria-hidden','true');namebox.append(plus);b.append(namebox);
    labels.forEach((label,k)=>{const val=ui('b','',price(item[k+2]));val.prepend(ui('span','sr',label+' '));b.append(val)});
+   if(item[8])b.append(ui('span','tv-credit',item[8].label));
    if(info)b.append(ui('span','description',info));
    group.append(b)
   });
@@ -73,6 +74,11 @@ function openDish(i,j,mode=0){
  category=i;const [section,note,labels,rows]=menu[i];selectedItem=rows[j];
  const [title,description]=selectedItem;
  $('#dish-title').textContent=title;
+ const credit=$('#dish-credit');
+ if(credit){
+  credit.hidden=!selectedItem[8];
+  credit.textContent=selectedItem[8]?.label||'';
+ }
  $('#dish-info').textContent=description;
  $('.pricegrid').replaceChildren(...labels.flatMap((label,k)=>selectedItem[k+2]==null?[]:[ui('span','',(label==='Pie'?'Whole pie':label)+' '+price(selectedItem[k+2]))]));
  $('#dish-rules').textContent=i===0&&selectedItem[2]==null?'Available as a whole pie. Choose your options on Square.':i===0?'Order whole pies online. Slices are available in person while they last.':i===1?'For a whole pan, call at least 24 hours ahead. Individual squares are sold at the shop.':i===3?note+(title.endsWith('*')?' '+$('#allergy').textContent:''):selectedItem[7]?'Confirm today’s availability on Square.':'Order at the counter. Call the shop to check availability.';

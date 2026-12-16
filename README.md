@@ -4,7 +4,7 @@ Static HTML, CSS and vanilla JavaScript for the Sacramento shop. Open `index.htm
 
 ## Pages
 
-- `home/` redirects to the root homepage, which retains the eight-pie gallery, taped labels, quick menu, location information and Instagram photos.
+- `home/` redirects to the root homepage, which retains the eight-pie gallery, taped labels, quick menu, location information, Accolades and Instagram photos.
 - `menu/` has all 45 items, category links, a slice and whole pie switch, item details and a print layout. The complete menu remains readable with JavaScript off.
 - `order/` has the ordering FAQ and 31 links to the Sacramento Square item screens. Menu dialogs for counter-only items point to the shop. Square currently lists the Sausage alla Vodka pie at $48, and the counter menu lists $45. Update these together in the homepage data and the ordering page template when the shop changes either price.
 - `catering/` estimates pizza and salad quantities. The calculation rounds up to eight-slice pies with a five-pie minimum. Optional salads are estimated at six people and $78 a tray. The planner can split quantities between two flavors, add salad and specify pickup or delivery. Copying a plan copies text locally. Customers must submit a request on the existing catering site.
@@ -16,7 +16,7 @@ Static HTML, CSS and vanilla JavaScript for the Sacramento shop. Open `index.htm
 
 ## Update content
 
-1. Edit `index.html` for shared navigation, footer, main menu data and menu photographs. The `menu-data` JSON block contains category names, notes, price labels and rows. Each pizza row holds the name, description, slice and pie prices, tape key and two photo IDs. The eighth field, when present, is the verified Square product URL. The `image-data` block maps those IDs to local assets.
+1. Edit `index.html` for shared navigation, footer, main menu data and menu photographs. The `menu-data` JSON block contains category names, notes, price labels and rows. Each pizza row holds the name, description, slice and pie prices, tape key and two photo IDs. The eighth field holds the Square product URL or null for counter items. The optional ninth field holds a menu badge with an `id` for links from Accolades and a `label` for the dish. Use a string such as `AQ` for a quoted price. The `image-data` block maps those IDs to local assets.
 2. Edit `scripts/build.mjs` for the other page templates, merchandise, photos and external destinations. Change the calculator rules in `pages.js` when changing catering portions or minimums. Check hours, prices and seasonal items wherever they appear.
 3. Run `node scripts/build.mjs` from the repository root with a recent Node.js release. Commit the resulting HTML alongside your source changes. This refreshes the interior pages, including the text menu, from the same data.
 4. Edit the shared appearance and behavior in `style.css` and `shop.js`. Interior pages also use `pages.css` and `pages.js`.

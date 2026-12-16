@@ -61,7 +61,7 @@ function page(route,title,description,content) {
 <meta property="og:description" content="${escape(description)}">
 <meta property="og:image" content="https://teovesselarchive.github.io/psb/assets/social.jpg">
 ${icon}
-<link rel="stylesheet" href="${up}style.css?v=3">
+<link rel="stylesheet" href="${up}style.css?v=4">
 <link rel="stylesheet" href="${up}pages.css?v=3">
 </head>
 <body class="inside ${section}-page" id="top">
@@ -74,7 +74,7 @@ ${content}
 ${checks}
 ${common(foot)}
 ${route==='menu'?modal+'\n'+menuData:''}
-<script src="${up}shop.js?v=3"></script>
+<script src="${up}shop.js?v=4"></script>
 <script src="${up}pages.js?v=3"></script>
 </body>
 </html>`;
@@ -93,14 +93,14 @@ const menuLinks = menu.map(([name],i)=>`<a class="heavy" href="#${ids[i]}">${nam
 function items(i) {
  const [title,note,labels,rows] = menu[i];
  const grid = i===0;
- const cards = rows.map(([name,info,p1,p2,key,id,slice],j)=>{
+ const cards = rows.map(([name,info,p1,p2,key,id,slice,,credit],j)=>{
   const pic = grid && id ? `<span class="pizza-art"><img class="round" loading="${j<4?'eager':'lazy'}" width="500" height="500" src="${images[id]}" data-pie="${images[id]}" data-slice="${images[slice]}" alt=""><img class="name-tape" loading="lazy" src="${images['t-'+key]}" alt=""></span>`:'';
-  return `<li><article class="dish">
+  return `<li><article class="dish"${credit?` id="${escape(credit.id)}"`:''}>
 ${pic}
 <h3 class="heavy">${escape(name)}${key==='al-pastor'?'<span class="special">Special</span>':''}</h3>
 <div class="numbers heavy">${labels.map((l,k)=>(k?p2:p1)==null?'':`<span class="${k?'whole':'single'}">${l==='Price'?'':l+' '}${money(k?p2:p1)}</span>`).join('')}</div>
-${info?`<p>${escape(info)}</p>`:''}
-<button type="button" class="dish-expand" data-group="${i}" data-item="${j}" aria-label="View details for ${escape(name)}" aria-haspopup="dialog" hidden><span aria-hidden="true">+</span></button>
+${credit?`<span class="tv-credit" id="credit-${i}-${j}">${escape(credit.label)}</span>\n`:''}${info?`<p>${escape(info)}</p>`:''}
+<button type="button" class="dish-expand" data-group="${i}" data-item="${j}" aria-label="View details for ${escape(name)}"${credit?` aria-describedby="credit-${i}-${j}"`:''} aria-haspopup="dialog" hidden><span aria-hidden="true">+</span></button>
 </article></li>`;
  });
  const art = i===6 ? '<span class="soda-cutouts" aria-hidden="true"><img loading="lazy" alt="" src="assets/grape.webp"><img loading="lazy" alt="" src="assets/gatorade.webp"><img loading="lazy" alt="" src="assets/squirt.webp"></span>' : '';
@@ -126,7 +126,7 @@ page('menu','Pizza Menu in Sacramento','Explore our sourdough pizzas by the pie 
  </div></div>`);
 
 const txtMenu = menu.map(([name,note,labels,rows],i)=>`<section id="text-${ids[i]}"><h3 class="cooper">${name}</h3><p>${escape(note)}</p>
-<dl>${rows.map(([dish,desc,a,b])=>`<dt class="heavy">${escape(dish)}</dt><dd>${labels.map((label,index)=>(index?b:a)==null?'':(label==='Price'?'':label==='Pie'?'Whole pie ':label+' ')+money(index?b:a)).filter(Boolean).join(' · ')}${desc?'<br>'+escape(desc):''}</dd>`).join('\n')}</dl>
+<dl>${rows.map(([dish,desc,a,b],j)=>`<dt class="heavy">${escape(dish)}</dt><dd>${labels.map((label,index)=>(index?b:a)==null?'':(label==='Price'?'':label==='Pie'?'Whole pie ':label+' ')+money(index?b:a)).filter(Boolean).join(' · ')}${desc?'<br>'+escape(desc):''}${rows[j][8]?'<br>'+escape(rows[j][8].label):''}</dd>`).join('\n')}</dl>
 ${i===3?'<p class="footnote">'+caesarNote+'</p>':''}</section>`).join('\n');
 
 page('accessibility','Accessibility and Text Menu','Get help with an order, contact the Sacramento shop and read the complete Pizza Supreme Being menu in plain text.',
@@ -299,7 +299,7 @@ const onlineGroups = [0,5,3,6].map(i=>{
  return `<section class="online-group" id="order-${ids[i]}"><h3 class="cooper">${i===0?'Whole pies':name}</h3>
  ${rows.filter(r=>r[7]).map(row=>{
  const amount=row[4]==='sausage-alla-vodka'?48:row[labels.length+1];
- return `<a href="${escape(row[7])}"><span>${escape(row[0])}</span><b>${money(amount)} ↗</b></a>`
+ return `<a href="${escape(row[7])}"><span>${escape(row[0])}${row[8]?'<small class="tv-credit">'+escape(row[8].label)+'</small>':''}</span><b>${money(amount)} ↗</b></a>`
  }).join('')}
  ${i===6?`<div class="jump-links"><a href="${aisle('beer')}">Beer ↗</a><a href="${aisle('wine')}">Wine ↗</a></div>`:''}</section>`;
 });
