@@ -41,7 +41,10 @@ const icon = extract(/<link rel="icon".*?>/);
 const modal = extract(/<dialog[\s\S]+?<\/dialog>/);
 const tones = extract(/<svg class="tape-tones"[\s\S]+?<\/svg>/);
 const menuData = extract(/<script type="application\/json" id="menu-data">[\s\S]*?id="image-data">[\s\S]*?<\/script>/);
-const ids = menu.map(([category])=>category.toLowerCase());
+const ids = menu.map(([name])=>name.toLowerCase().replaceAll(' ','-'));
+const sections = parent => menu.map((group,i)=>i).filter(i=>menu[i][4]?.parent===parent);
+const mainSections = sections();
+const dishTitle = (i,name) => menu[i][4]?.item?.replace('{flavor}',name) || name;
 
 function page(route,title,description,content) {
  const [section] = route.split('/');
@@ -64,7 +67,7 @@ function page(route,title,description,content) {
 <meta property="og:image" content="https://teovesselarchive.github.io/psb/assets/social.jpg">
 ${icon}
 <link rel="stylesheet" href="${up}style.css?v=5">
-<link rel="stylesheet" href="${up}pages.css?v=4">
+<link rel="stylesheet" href="${up}pages.css?v=5">
 </head>
 <body class="inside ${section}-page" id="top">
 ${route==='menu'?tones:''}
@@ -76,7 +79,7 @@ ${content}
 ${checks}
 ${common(foot)}
 ${route==='menu'?modal+'\n'+menuData:''}
-<script src="${up}shop.js?v=5"></script>
+<script src="${up}shop.js?v=6"></script>
 <script src="${up}pages.js?v=3"></script>
 </body>
 </html>`;
@@ -91,36 +94,53 @@ function heading(title,sub,aside=''){
  return `<section class="page-top texture"><div class="wrap"><div>${ink(title)}${sub}</div>${aside}</div></section>${checks}`;
 }
 
-const menuLinks = menu.map(([name],i)=>`<a class="heavy" href="#${ids[i]}">${name}</a>`).join('');
-function items(i) {
- const [title,note,labels,rows] = menu[i];
- const grid = i===0;
+const menuLinks = mainSections.map(i=>`<a class="heavy" href="#${ids[i]}">${escape(menu[i][0])}</a>`).join('');
+function dishCards(i) {
+ const [, ,labels,rows,options={}] = menu[i];
+ const grid = ids[i]==='pizza';
+ const tag = options.parent?'h4':'h3';
  const cards = rows.map(([name,info,p1,p2,key,id,slice,,credit],j)=>{
   const anchor = credit?.id || key;
+  const special = key==='al-pastor' || name===options.special;
+  const choices = options.choices?.[key];
   const pic = grid && id ? `<span class="pizza-art"><img class="round" loading="${j<4?'eager':'lazy'}" width="500" height="500" src="${images[id]}" data-pie="${images[id]}" data-slice="${images[slice]}" alt=""><img class="name-tape" loading="lazy" src="${images['t-'+key]}" alt=""></span>`:'';
   return `<li><article class="dish"${anchor?` id="${escape(anchor)}"`:''}>
 ${pic}
-<h3 class="heavy">${escape(name)}${key==='al-pastor'?'<span class="special">Special</span>':''}</h3>
+<${tag} class="heavy">${escape(name)}${special?'<span class="special">Special</span>':''}</${tag}>
 <div class="numbers heavy">${labels.map((l,k)=>(k?p2:p1)==null?'':`<span class="${k?'whole':'single'}">${l==='Price'?'':l+' '}${money(k?p2:p1)}</span>`).join('')}</div>
 ${credit?`<span class="dish-credit" id="credit-${i}-${j}">${escape(credit.label)}</span>\n`:''}${info?`<p>${escape(info)}</p>`:''}
-<button type="button" class="dish-expand" data-group="${i}" data-item="${j}" aria-label="View details for ${escape(name)}"${credit?` aria-describedby="credit-${i}-${j}"`:''} aria-haspopup="dialog" hidden><span aria-hidden="true">+</span></button>
+${choices?`<ul class="dip-options" aria-label="Dipping sauces">${choices.map(dip=>`<li>${escape(dip)}</li>`).join('')}</ul>\n`:''}<button type="button" class="dish-expand" data-group="${i}" data-item="${j}" aria-label="View details for ${escape(dishTitle(i,name))}"${credit?` aria-describedby="credit-${i}-${j}"`:''} aria-haspopup="dialog" hidden><span aria-hidden="true">+</span></button>
 </article></li>`;
  });
- const art = i===6 ? '<span class="soda-cutouts" aria-hidden="true"><img loading="lazy" alt="" src="assets/grape.webp"><img loading="lazy" alt="" src="assets/gatorade.webp"><img loading="lazy" alt="" src="assets/squirt.webp"></span>' : '';
+ if(!cards.length) return '';
  const splitAt=grid?rows.findIndex(row=>row[2]==null):-1;
- return `<section class="menu-section" id="${ids[i]}" aria-labelledby="${ids[i]}-title">
-<div class="group-intro"><div><h2 id="${ids[i]}-title">${title}</h2><p>${escape(note)}</p></div>
-${grid?'<div class="size-picker" role="group" aria-label="Pizza photos" hidden><button type="button" aria-pressed="true">Whole pies</button><button type="button" aria-pressed="false">Slices</button></div>':i===1?btn('tel:+19169175559','Call for a Pan'):art}</div>
-<ul class="${grid?'pizza-grid':'food-list'}">${(splitAt<0?cards:cards.slice(0,splitAt)).join('\n')}</ul>
-${splitAt<0?'':`<h3 class="extras-title heavy">Whole pies only</h3><ul class="food-list">${cards.slice(splitAt).join('\n')}</ul>`}
-${i===6?`<div class="jump-links"><a href="${aisle('beer')}">Today’s beer ↗</a><a href="${aisle('wine')}">Today’s wine ↗</a></div>`:''}
-${i===3?`<p class="footnote" id="allergy">${caesarNote}</p>`:''}
+ return `<ul class="${grid?'pizza-grid':'food-list'}">${(splitAt<0?cards:cards.slice(0,splitAt)).join('\n')}</ul>
+${splitAt<0?'':`<h3 class="extras-title heavy">Whole pies only</h3><ul class="food-list">${cards.slice(splitAt).join('\n')}</ul>`}`;
+}
+
+function items(i) {
+ const [title,note]=menu[i], id=ids[i], children=sections(title);
+ const sides={
+  pizza:'<div class="size-picker" role="group" aria-label="Pizza photos" hidden><button type="button" aria-pressed="true">Whole pies</button><button type="button" aria-pressed="false">Slices</button></div>',
+  squares:btn('tel:+19169175559','Call for a Pan'),
+  drinks:'<span class="soda-cutouts" aria-hidden="true"><img loading="lazy" alt="" src="assets/grape.webp"><img loading="lazy" alt="" src="assets/gatorade.webp"><img loading="lazy" alt="" src="assets/squirt.webp"></span>'
+ };
+ const wingArt=`<div class="wing-art" aria-hidden="true">${stars}<img src="${images[30]}" width="660" height="660" loading="lazy" alt=""><span class="heavy">Flats + Drums</span></div>`;
+ return `<section class="menu-section" id="${id}" aria-labelledby="${id}-title">
+<div class="group-intro"><div><h2 id="${id}-title">${escape(title)}</h2><p>${escape(note)}</p></div>
+${sides[id]||''}</div>
+${id==='wings'?wingArt:''}${dishCards(i)}
+${children.length?`<div class="menu-subsections">${children.map(k=>`<section id="${ids[k]}" aria-labelledby="${ids[k]}-title">
+<h3 class="cooper" id="${ids[k]}-title">${escape(menu[k][0])}</h3>
+${dishCards(k)}</section>`).join('\n')}</div>`:''}
+${id==='drinks'?`<div class="jump-links"><a href="${aisle('beer')}">Today’s beer ↗</a><a href="${aisle('wine')}">Today’s wine ↗</a></div>`:''}
+${id==='salads'?`<p class="footnote" id="allergy">${caesarNote}</p>`:''}
 </section>`;
 }
 
 const fullMenu = `<div class="menu-paper">
  <nav class="menu-jump" aria-label="Menu categories"><div class="wrap">${menuLinks}</div></nav>
- <div class="wrap all-food">${menu.map((g,i)=>items(i)).join('\n')}
+ <div class="wrap all-food">${mainSections.map(items).join('\n')}
  <div class="center-links">${btn(order,'Order Online')}${btn(local('catering'),'Catering','white')}<a href="#top" class="inline heavy">Back to top ↑</a></div>
  </div></div>`;
 const menuTools = '<div class="jump-links"><a href="accessibility/index.html#text-menu">Text menu</a><button type="button" class="print" hidden>Print menu</button></div>';
@@ -144,9 +164,22 @@ page('menu','Pizza Menu in Sacramento','Explore our sourdough pizzas by the pie 
  ${menuTools}`,
  `<div class="menu-art" aria-hidden="true">${stars}<img class="big-pie" src="assets/heatwave.webp" alt=""><img class="menu-label" src="assets/tape-heatwave.webp" alt=""></div>`)+fullMenu);
 
-const txtMenu = menu.map(([name,note,labels,rows],i)=>`<section id="text-${ids[i]}"><h3 class="cooper">${name}</h3><p>${escape(note)}</p>
-<dl>${rows.map(([dish,desc,a,b],j)=>`<dt class="heavy">${escape(dish)}</dt><dd>${labels.map((label,index)=>(index?b:a)==null?'':(label==='Price'?'':label==='Pie'?'Whole pie ':label+' ')+money(index?b:a)).filter(Boolean).join(' · ')}${desc?'<br>'+escape(desc):''}${rows[j][8]?'<br>'+escape(rows[j][8].label):''}</dd>`).join('\n')}</dl>
-${i===3?'<p class="footnote">'+caesarNote+'</p>':''}</section>`).join('\n');
+function textItems(i) {
+ const [, ,labels,rows,options={}] = menu[i];
+ if (!rows.length) return '';
+ return `<dl>${rows.map(([dish,desc,a,b,key,,,,credit])=>{
+  const prices=labels.map((label,index)=>(index?b:a)==null?'':(label==='Price'?'':label==='Pie'?'Whole pie ':label+' ')+money(index?b:a)).filter(Boolean).join(' · ');
+  const details=[desc,options.special===dish?'Special':'',credit?.label,...(options.choices?.[key]||[])].filter(Boolean);
+  return `<dt class="heavy">${escape(dish)}</dt><dd>${prices}${details.map(x=>'<br>'+escape(x)).join('')}</dd>`;
+ }).join('\n')}</dl>`;
+}
+const txtMenu = mainSections.map(i=>{
+ const [name,note]=menu[i];
+ return `<section id="text-${ids[i]}"><h3 class="cooper">${escape(name)}</h3><p>${escape(note)}</p>
+${textItems(i)}
+${sections(name).map(k=>`<h4 class="cooper" id="text-${ids[k]}">${escape(menu[k][0])}</h4>${textItems(k)}`).join('\n')}
+${ids[i]==='salads'?'<p class="footnote">'+caesarNote+'</p>':''}</section>`;
+}).join('\n');
 
 page('accessibility','Accessibility and Text Menu','Get help with an order, contact the Sacramento shop and read the complete Pizza Supreme Being menu in plain text.',
  `<section class="access-top texture"><div class="wrap reading">
@@ -313,14 +346,21 @@ page('cart','Merch Cart','Review your saved merch, check your shipping cart or p
  <script type="application/json" id="cart-data">${JSON.stringify(products.map(p=>({...p,ship:shop+'/'+productPath(p),url:'../'+local(productPath(p))})))}</script>
  </div></div>`);
 
-const onlineGroups = [0,5,3,6].map(i=>{
- const [name,,labels,rows]=menu[i];
- return `<section class="online-group" id="order-${ids[i]}"><h3 class="cooper">${i===0?'Whole pies':name}</h3>
+// Square offers one product selector per drink, even when there are multiple flavors.
+const onlineGroups = ['pizza','dips','salads','drinks'].map(id=>{
+ const [name,,labels,rows]=menu[ids.indexOf(id)];
+ const flavors=sections(name).filter(k=>menu[k][4].url);
+ return `<section class="online-group" id="order-${id}"><h3 class="cooper">${id==='pizza'?'Whole pies':name}</h3>
  ${rows.filter(r=>r[7]).map(row=>{
  const amount=row[4]==='sausage-alla-vodka'?48:row[labels.length+1];
  return `<a href="${escape(row[7])}"><span>${escape(row[0])}${row[8]?'<small class="dish-credit">'+escape(row[8].label)+'</small>':''}</span><b>${money(amount)} ↗</b></a>`
  }).join('')}
- ${i===6?`<div class="jump-links"><a href="${aisle('beer')}">Beer ↗</a><a href="${aisle('wine')}">Wine ↗</a></div>`:''}</section>`;
+ ${flavors.map(k=>{
+   const [drink,,,variants,options]=menu[k];
+   return `<section class="online-flavors"><h4 class="heavy"><a href="${escape(options.url)}">${escape(drink)} <span>${money(variants[0][2])} ↗</span></a></h4>
+   <ul>${variants.map(row=>`<li>${escape(row[0])}</li>`).join('')}</ul><small>Choose your flavor on Square.</small></section>`;
+ }).join('')}
+ ${id==='drinks'?`<div class="jump-links"><a href="${aisle('beer')}">Beer ↗</a><a href="${aisle('wine')}">Wine ↗</a></div>`:''}</section>`;
 });
 const orderQA=[
  ['How does pickup work?','Pick a time on Square and check it before paying. If we need to move your pickup, we’ll contact you about a new time or a refund. Once the order is ready at the agreed time, we can’t refund it.'],

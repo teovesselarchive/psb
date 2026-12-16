@@ -82,6 +82,41 @@
 .footnote{font-size:.95rem;max-width:75ch;margin-top:20px}
 .all-food .center-links{margin-top:0}
 
+/* Flavors stay visible and share the same detail controls as the rest of the menu. */
+.menu-subsections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 6%}
+.food-list+.menu-subsections{margin-top:32px}
+.menu-subsections>section,#text-menu h4{scroll-margin-top:calc(var(--jump,0px) + 20px)}
+.menu-subsections h3{font-size:clamp(2rem,3.1vw,3rem);margin:0 0 20px;line-height:1.1}
+.menu-subsections .food-list,#wings .food-list{display:block}
+.menu-subsections .dish h4{margin:0;line-height:1.15;font-size:clamp(1.14rem,1.55vw,1.42rem);letter-spacing:-.025em}
+.menu-subsections .numbers{justify-content:flex-end}
+.menu-subsections .numbers span{white-space:nowrap}
+#text-menu h4{font-size:1.6rem;margin:28px 0 0}
+.dip-options,.online-flavors ul{display:flex;flex-wrap:wrap;column-gap:18px;row-gap:8px}
+.dip-options{grid-column:1/-1;font-size:1rem}
+.food-list .dip-options li,.online-flavors li{border:none;display:flex;align-items:center;gap:6px}
+.dip-options li:before,.online-flavors li:before{content:"";width:8px;height:8px;background:var(--green);border:1px solid;transform:rotate(-8deg)}
+.online-flavors{padding:17px 0;border-bottom:var(--rule)}
+.online-flavors h4{margin:0;font-size:clamp(1.04rem,1.45vw,1.25rem)}
+.online-flavors a{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.online-flavors a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.online-flavors a span{font-size:1rem;white-space:nowrap}
+.online-flavors ul{margin:12px 0 7px;font-size:1rem}
+.online-flavors small{font-size:.925rem}
+
+#wings{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,39fr);column-gap:6%;align-items:center}
+#wings .group-intro{grid-area:1/1;align-self:end}
+#wings .food-list{grid-area:2/1;align-self:start}
+#wings .group-intro p{max-width:49ch}
+#wings .special{white-space:nowrap;vertical-align:.12em}
+.wing-art{grid-area:1/2/3/3;position:relative;width:95%;max-width:466px;justify-self:center;aspect-ratio:1;isolation:isolate}
+.wing-art img{width:100%;height:auto;filter:drop-shadow(3px 6px 0 var(--black));transform:rotate(7deg)}
+.wing-art .spark.s1{left:2%;top:11%}
+.wing-art .spark.s2{top:5%;left:13%;background:var(--blue)}
+.wing-art .spark.s3{top:20%;right:2%;width:6%}
+.wing-art .heavy{position:absolute;left:0;bottom:8%;text-align:center;font-size:clamp(.9rem,1.8vw,1.65rem);letter-spacing:-.04em;line-height:1;padding:4% 7%;background:var(--green);transform:rotate(-8deg);text-transform:uppercase;clip-path:polygon(1% 0,51% 2%,100% 0,99% 49%,100% 97%,72% 100%,0 98%,1% 69%,0 36%)}
+.wing-art .heavy:after{position:absolute;content:"";inset:0;background:var(--grain);mix-blend-mode:multiply;opacity:.2}
+
 /* Catering */
 .pie-pile{position:relative;aspect-ratio:1.18}
 .pie-pile>img{position:absolute;width:67%;filter:drop-shadow(3px 6px var(--black))}
@@ -420,3 +455,34 @@
  .order-page .jump-links{gap:15px}
 }
 @media print{.soda-cutouts,.menu-section .jump-links{display:none}.extras-title{margin:6pt 0}}
+
+@media(max-width:850px){
+ .menu-subsections{column-gap:4%}
+ #wings{grid-template-columns:minmax(0,59fr) minmax(0,37fr);column-gap:4%}
+}
+@media(max-width:700px){
+ .menu-subsections{grid-template-columns:minmax(0,1fr);gap:32px}
+ .menu-subsections h3{margin-bottom:14px}
+ .menu-subsections .dish h4{font-size:clamp(1.08rem,4.2vw,1.28rem)}
+ #wings{grid-template-columns:minmax(0,1fr) 32%;gap:18px 4%;align-items:center}
+ #wings .group-intro{align-self:center;margin:0}
+ #wings .food-list{grid-column:1/-1}
+ .wing-art{grid-area:1/2;width:108%;max-width:164px;justify-self:end}
+ .wing-art img{filter:drop-shadow(2px 3px 0 var(--black))}
+ .wing-art .heavy{font-size:clamp(.61rem,2.3vw,.84rem);bottom:0;left:-5%}
+ #wings .special{font-size:.69rem}
+}
+@media(max-width:400px){
+ #soft-serve .dish{grid-template-columns:1fr}
+ #soft-serve .numbers{justify-content:flex-start}
+ #wings .special{display:table;margin:6px 0 0}
+}
+@media print{
+ #wings,.menu-subsections{display:block}
+ .wing-art{display:none}
+ .menu-subsections>section h3,#text-menu h4{font-size:14pt;break-after:avoid;margin:9pt 0 4pt}
+ .menu-subsections .dish h4,.dip-options{font-size:11pt}
+ .food-list+.menu-subsections{margin-top:0}
+ .dip-options li:before{display:none}
+ #wings .group-intro{margin-bottom:6pt}
+}

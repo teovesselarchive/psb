@@ -33,26 +33,38 @@ function showPhoto(mode){
  const photo=assets[mode?selectedItem[6]:selectedItem[5]];
  $('.dishshot').classList.toggle('portrait',selectedItem[4]==='zio');
  $('.dishshot').hidden=!photo;
- if(photo){$('.dishshot img').src=photo;$('.dishshot img').alt=selectedItem[0]+(mode?' slice':'')}
+ if(photo){$('.dishshot img').src=photo;$('.dishshot img').alt=selectedItem[5]===30?'Chicken wings with celery and ranch':selectedItem[0]+(mode?' slice':'')}
  else $('.dishshot img').removeAttribute('src');
  $('.formats').hidden=!(selectedItem[6]&&assets[selectedItem[6]]);
  $$('.formats button').forEach((el,i)=>el.setAttribute('aria-pressed',String(mode===i)))
 }
 $$('.formats button').forEach((el,i)=>el.onclick=()=>showPhoto(i));
 function openDish(i,j,mode=0){
- const [,note,labels,rows]=menu[i];selectedItem=rows[j];
- const [title,description]=selectedItem;
+ const [section,note,labels,rows,options={}]=menu[i];
+ selectedItem=rows[j];
+ const [name,description,,,key,,,order,award]=selectedItem;
+ const title=options.item?.replace('{flavor}',name)||name;
+ const special=options.special===name;
+ const dips=options.choices?.[key];
+ const square=options.url||order;
  $('#dish-title').textContent=title;
  const credit=$('#dish-credit');
  if(credit){
-  credit.hidden=!selectedItem[8];
-  credit.textContent=selectedItem[8]?.label||'';
+  credit.hidden=!(award||special);
+  credit.textContent=award?.label||(special?'Special':'');
  }
- $('#dish-info').textContent=description;
+ const info=section==='Wings'?note:dips?description+' '+dips.join(' or ')+'.':description;
+ $('#dish-info').textContent=info;
+ $('#dish-info').hidden=!info;
  $('.pricegrid').replaceChildren(...labels.flatMap((label,k)=>selectedItem[k+2]==null?[]:[ui('span','',(label==='Pie'?'Whole pie':label)+' '+price(selectedItem[k+2]))]));
- $('#dish-rules').textContent=i===0&&selectedItem[2]==null?'Available as a whole pie. Choose your options on Square.':i===0?'Order whole pies online. Slices are available in person while they last.':i===1?'For a whole pan, call at least 24 hours ahead. Individual squares are sold at the shop.':i===3?note+(title.endsWith('*')?' '+$('#allergy').textContent:''):selectedItem[7]?'Confirm today’s availability on Square.':'Order at the counter. Call the shop to check availability.';
- $('#dish-cta').href=i===1?tel:selectedItem[7]||visitURL;
- $('#dish-cta').textContent=i===1?'Call the Shop':!selectedItem[7]?'Visit the Shop':title==='Half & Half'?'Choose Your Halves':i===0?'Order a Whole Pie':'Order on Square';
+ let rules=square?'Confirm today’s availability on Square.':'Order at the counter. Call the shop to check availability.';
+ if(section==='Pizza') rules=selectedItem[2]==null?'Available as a whole pie. Choose your options on Square.':'Order whole pies online. Slices are available in person while they last.';
+ if(section==='Squares') rules='For a whole pan, call at least 24 hours ahead. Individual squares are sold at the shop.';
+ if(section==='Salads') rules=note+(title.endsWith('*')?' '+$('#allergy').textContent:'');
+ if(options.url) rules='Choose '+name+' on Square before adding the drink to your order.';
+ $('#dish-rules').textContent=rules;
+ $('#dish-cta').href=section==='Squares'?tel:square||visitURL;
+ $('#dish-cta').textContent=section==='Squares'?'Call the Shop':!square?'Visit the Shop':options.url?'Choose Flavor on Square':title==='Half & Half'?'Choose Your Halves':section==='Pizza'?'Order a Whole Pie':'Order on Square';
  showPhoto(mode);dialog.showModal();dialog.scrollTop=0
 }
 if(dialog){
