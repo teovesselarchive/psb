@@ -70,9 +70,7 @@ header .wrap{height:100%;justify-content:space-between;gap:22px}
 .feature-nav{position:absolute;top:43%;left:-7.2%;right:-7.2%;justify-content:space-between;pointer-events:none}
 .circle{display:inline-grid;place-items:center;width:clamp(43px,3.85vw,62px);aspect-ratio:1;border-radius:100%;border:2px solid var(--black);box-shadow:2px 3px var(--black);background:#fff;pointer-events:auto;transition:.18s}
 .circle:hover{background:var(--green)}
-.feature-nav button{aspect-ratio:auto;width:auto;min-width:clamp(62px,6vw,84px);min-height:44px;padding:9px 12px;font:1000 clamp(.79rem,1.15vw,1.1rem)/1 var(--heavy);letter-spacing:-.02em;text-transform:uppercase;border-radius:60px}
-.feature-nav #prev{rotate:-5deg}
-.feature-nav #next{rotate:5deg}
+.circle svg{width:55%}
 .feature-nav button:focus-visible{background:var(--green)}
 .spark{position:absolute;width:8%;aspect-ratio:.82;background:var(--black);clip-path:polygon(50% 0,57% 35%,66% 43%,100% 50%,68% 57%,58% 65%,50% 100%,42% 65%,33% 57%,0 50%,33% 43%,42% 35%);transform:rotate(12deg);z-index:1}
 .spark.s1{top:5%;left:4%}
