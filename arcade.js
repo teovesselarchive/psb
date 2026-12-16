@@ -58,9 +58,7 @@ function capitolSky(){
       x+=w+3;
     }
   }
-  // Sacramento's downtown beam and a few birds.
-  shape('#b965ff88',null,0,757,182,737,0,778,0,766,182);
-  line('#dd9aff',9,761,169,756,0);line('#f8c7ff',3,761,169,756,0);
+  // Facing the west steps, the arena is behind the viewer.
   for(let i=0;i<3;i++){let x=321+i*26,y=[78,57,70][i];line('#392e67',2.6,x-8,y-4,x,y+1,x+8,y-5)}
 }
 // Scenery is cached. Keep the landmarks inside the moving phone crop (x=300..740).
@@ -79,14 +77,35 @@ function dusk(stage){
     for(let j=0;j<4;j++)oval(x+j*21,y-6-j%2*6,26,9+j%2*5,'#fff0d993');
     line('#fff4dc',2,x-40,y+2,x+119,y+2);line('#fff4dc99',2,x-9,y+9,x+80,y+9);
   }
-  // The purple beam and the riverfront skyline recede behind the trusses.
-  if(stage!==0)return;
-  shape('#b965ff88',null,0,302,153,282,0,325,0,311,153);
-  line('#dd9aff',9,306,152,303,0);line('#f8c7ff',3,306,152,303,0);
+}
+// Approximate view from River Walk north of the bridge (38.5815, -121.50965).
+// The lift span bears 132.5 degrees, the arena 98.3. Project that difference
+// into the wide panorama. Both the light and its reflection share this bearing.
+const beamX=Math.round(520+300*Math.tan((98.3-132.5)*PI/180));
+function riverfront(){
+  const x=beamX;
+  for(const [spread,color] of [[24,'#9949ff38'],[14,'#9a3dfc66'],[7,'#a121ff88']]){
+    shape(color,null,0,x-spread,0,x+spread,0,x+spread*.22,154,x-spread*.22,154)
+  }
+  line('#c573ff',8,x,155,x,0);line('#fff0ff',2.6,x,155,x,0);
   for(let i=0;i<3;i++){const x=418+i*30,y=[39,24,34][i];line('#51396b',2,x-7,y-3,x,y+1,x+7,y-4)}
   for(let j=0;j<2;j++){
+    if(j===1){
+      // Low, folded roofline in the distance behind the riverside buildings.
+      oval(x,149,32,22,'#ba56ff4d');oval(x,149,14,11,'#fcd4ff77');
+      shape('#7553a6','#6d4686',2,x-37,176,x-35,154,x-10,149,x+26,152,x+39,176);
+      shape('#bda3dc',null,0,x-35,154,x-10,149,x+26,152,x+6,158);
+      line('#ffdeff',2,x-11,150,x,150,x+7,151);
+      shape('#564581',null,0,x-33,155,x-14,157,x-7,170,x-32,170);
+      shape('#b794c3',null,0,x+6,158,x+26,152,x+29,157,x+13,164);
+      shape('#906cb8',null,0,x-3,165,x+6,158,x+13,164,x+24,172);
+      line('#ecc2fb',1.6,x-34,154,x+6,158,x+26,152);
+      for(let a=x-30;a<x-10;a+=4)line('#cb99dc',1,a,159,a+3,168)
+    }
     for(let i=0,x=0;x<560;i++){
-      const w=22+(i*37+j*19)%42,y=88+(i*47+j*53)%61+j*31+Math.max(0,x-275)*.23;
+      const w=22+(i*37+j*19)%42;
+      const arenaGap=x<beamX+22 && x+w>beamX-22;
+      const y=arenaGap?164+j*12:88+(i*47+j*53)%61+j*31+Math.max(0,x-275)*.23;
       const wall=j?'#6c5989':'#b482a4',side=j?'#503f70':'#925d90';
       box(x,y,w,236-y,wall);box(x+w*.72,y,w*.28,236-y,side);
       if(i%2===0)box(x+6,y-7,w*.45,8,wall);
@@ -101,6 +120,7 @@ function dusk(stage){
   }
 }
 function towerBridge(){
+  riverfront();
   const gold='#ffcc37',shade='#bf682d',edge='#643549',light='#fff494';
   box(0,234,1040,112,wash(234,346,'#ffbf92','#b2789d','#536fa6','#384976'));
   // Gold and plum reflections below the lift towers.
@@ -109,6 +129,10 @@ function towerBridge(){
     const glint=Math.abs(x-499)<43+14*Math.sin(y);
     const tower=Math.abs(x-610)<34||Math.abs(x-392)<22;
     box(x,y,4+(7*i)%34,1+i%3,glint?'#ffef9a':tower?'#ffac41':['#ffe1ad70','#7cc8ec8c','#31194f4d'][i%3]);
+  }
+  for(let i=0;i<19;i++){
+    const w=8+i*5%22;
+    box(beamX-w/2+Math.sin(i*1.6)*5,238+i*5.8,w,2.4,i%3?'#bf76ff':'#f9cdff')
   }
   const deck=x=>226-x*.034;
   const depth=x=>19+x*.03;
