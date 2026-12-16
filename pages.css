@@ -214,7 +214,7 @@
  .cover .split{padding-block:38px 63px;gap:35px}
  .cover p,.page-top p,.math>p,.jobs>p,.visit-info>div>p,.apply p,.product-copy p,.access-top p{font-size:1.06rem}
  .cover p{margin-block:10px 17px}.cover .pair{margin-top:20px}
- .hero .wrap,.page-top .wrap,.cover .split,.visit-info,.product-detail,.planning,.jobs,.apply .wrap,.trail{max-width:520px}
+ .inside .hero .wrap,.page-top .wrap,.cover .split,.visit-info,.product-detail,.planning,.jobs,.apply .wrap,.trail{max-width:520px}
  .cover .headline{font-size:clamp(3.6rem,16vw,5.5rem)}
  .cover .portrait-photo{width:82%;max-width:355px}
  .cover .pie-pile{width:86%;max-width:365px;margin:6px auto 0}

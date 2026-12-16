@@ -10,8 +10,8 @@
 <meta property="og:description" content="Explore our sourdough pizzas by the pie or slice, focaccia squares, wings, salads, soft serve and dips. See prices and order online.">
 <meta property="og:image" content="https://teovesselarchive.github.io/psb/assets/social.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23cdee00'/%3E%3Ctext x='49' y='74' font-family='Georgia' font-weight='900' font-size='70' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../style.css?v=4">
-<link rel="stylesheet" href="../pages.css?v=3">
+<link rel="stylesheet" href="../style.css?v=5">
+<link rel="stylesheet" href="../pages.css?v=4">
 </head>
 <body class="inside menu-page" id="top">
 <svg class="tape-tones" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs>
@@ -41,42 +41,43 @@
  <div class="wrap all-food"><section class="menu-section" id="pizza" aria-labelledby="pizza-title">
 <div class="group-intro"><div><h2 id="pizza-title">Pizza</h2><p>20″ sourdough pies, cut into eight big slices. Slices are first come, first served at the shop only.</p></div>
 <div class="size-picker" role="group" aria-label="Pizza photos" hidden><button type="button" aria-pressed="true">Whole pies</button><button type="button" aria-pressed="false">Slices</button></div></div>
-<ul class="pizza-grid"><li><article class="dish">
+<ul class="pizza-grid"><li><article class="dish" id="pepperoni">
 <span class="pizza-art"><img class="round" loading="eager" width="500" height="500" src="../assets/pepperoni.webp" data-pie="../assets/pepperoni.webp" data-slice="../assets/pepperoni-slice.webp" alt=""><img class="name-tape" loading="lazy" src="../assets/tape-pepperoni.webp" alt=""></span>
 <h3 class="heavy">Pepperoni</h3>
 <div class="numbers heavy"><span class="single">Slice $5.50</span><span class="whole">Pie $38</span></div>
 <p>Ezzo pepperoni, our three-cheese blend and tomato sauce.</p>
 <button type="button" class="dish-expand" data-group="0" data-item="0" aria-label="View details for Pepperoni" aria-haspopup="dialog" hidden><span aria-hidden="true">+</span></button>
 </article></li>
-<li><article class="dish">
+<li><article class="dish" id="cheese">
 <span class="pizza-art"><img class="round" loading="eager" width="500" height="500" src="../assets/cheese.webp" data-pie="../assets/cheese.webp" data-slice="../assets/cheese-slice.webp" alt=""><img class="name-tape" loading="lazy" src="../assets/tape-cheese.webp" alt=""></span>
 <h3 class="heavy">Cheese</h3>
 <div class="numbers heavy"><span class="single">Slice $4.50</span><span class="whole">Pie $30</span></div>
+<span class="dish-credit" id="credit-0-1">20th in the World · 2025</span>
 <p>Our three-cheese blend on a layer of tomato sauce.</p>
-<button type="button" class="dish-expand" data-group="0" data-item="1" aria-label="View details for Cheese" aria-haspopup="dialog" hidden><span aria-hidden="true">+</span></button>
+<button type="button" class="dish-expand" data-group="0" data-item="1" aria-label="View details for Cheese" aria-describedby="credit-0-1" aria-haspopup="dialog" hidden><span aria-hidden="true">+</span></button>
 </article></li>
-<li><article class="dish">
+<li><article class="dish" id="heatwave">
 <span class="pizza-art"><img class="round" loading="eager" width="500" height="500" src="../assets/heatwave.webp" data-pie="../assets/heatwave.webp" data-slice="../assets/heatwave-slice.webp" alt=""><img class="name-tape" loading="lazy" src="../assets/tape-heatwave.webp" alt=""></span>
 <h3 class="heavy">Heatwave</h3>
 <div class="numbers heavy"><span class="single">Slice $6</span><span class="whole">Pie $43</span></div>
 <p>Hot coppa, fresh jalapeños, tomato, three cheeses and a drizzle of house hot honey.</p>
 <button type="button" class="dish-expand" data-group="0" data-item="2" aria-label="View details for Heatwave" aria-haspopup="dialog" hidden><span aria-hidden="true">+</span></button>
 </article></li>
-<li><article class="dish">
+<li><article class="dish" id="hawaiian">
 <span class="pizza-art"><img class="round" loading="eager" width="500" height="500" src="../assets/hawaiian.webp" data-pie="../assets/hawaiian.webp" data-slice="../assets/hawaiian-slice.webp" alt=""><img class="name-tape" loading="lazy" src="../assets/tape-hawaiian.webp" alt=""></span>
 <h3 class="heavy">Hawaiian</h3>
 <div class="numbers heavy"><span class="single">Slice $5.50</span><span class="whole">Pie $39</span></div>
 <p>SPAM, fresh pineapple and jalapeños with tomato sauce and three cheeses.</p>
 <button type="button" class="dish-expand" data-group="0" data-item="3" aria-label="View details for Hawaiian" aria-haspopup="dialog" hidden><span aria-hidden="true">+</span></button>
 </article></li>
-<li><article class="dish">
+<li><article class="dish" id="gourmet-veggie">
 <span class="pizza-art"><img class="round" loading="lazy" width="500" height="500" src="../assets/gourmet-veggie.webp" data-pie="../assets/gourmet-veggie.webp" data-slice="../assets/gourmet-veggie-slice.webp" alt=""><img class="name-tape" loading="lazy" src="../assets/tape-gourmet-veggie.webp" alt=""></span>
 <h3 class="heavy">Gourmet Veggie</h3>
 <div class="numbers heavy"><span class="single">Slice $6</span><span class="whole">Pie $39</span></div>
 <p>Garlic cream, spinach, mushroom, tomato, artichokes, zucchini, red and green onions and three cheeses.</p>
 <button type="button" class="dish-expand" data-group="0" data-item="4" aria-label="View details for Gourmet Veggie" aria-haspopup="dialog" hidden><span aria-hidden="true">+</span></button>
 </article></li>
-<li><article class="dish">
+<li><article class="dish" id="sausage-alla-vodka">
 <span class="pizza-art"><img class="round" loading="lazy" width="500" height="500" src="../assets/sausage-alla-vodka.webp" data-pie="../assets/sausage-alla-vodka.webp" data-slice="../assets/sausage-alla-vodka-slice.webp" alt=""><img class="name-tape" loading="lazy" src="../assets/tape-sausage-alla-vodka.webp" alt=""></span>
 <h3 class="heavy">Sausage alla Vodka</h3>
 <div class="numbers heavy"><span class="single">Slice $7</span><span class="whole">Pie $45</span></div>
@@ -87,11 +88,11 @@
 <span class="pizza-art"><img class="round" loading="lazy" width="500" height="500" src="../assets/forest-floor-mushroom.webp" data-pie="../assets/forest-floor-mushroom.webp" data-slice="../assets/forest-floor-mushroom-slice.webp" alt=""><img class="name-tape" loading="lazy" src="../assets/tape-forest-floor-mushroom.webp" alt=""></span>
 <h3 class="heavy">Forest Floor Mushroom</h3>
 <div class="numbers heavy"><span class="single">Slice $7</span><span class="whole">Pie $45</span></div>
-<span class="tv-credit" id="credit-0-6">As seen on Diners, Drive-Ins and Dives</span>
+<span class="dish-credit" id="credit-0-6">As seen on Diners, Drive-Ins and Dives</span>
 <p>Mushrooms marinated in secret green sauce, garlic cream, three cheeses and Fancy Mix.</p>
 <button type="button" class="dish-expand" data-group="0" data-item="6" aria-label="View details for Forest Floor Mushroom" aria-describedby="credit-0-6" aria-haspopup="dialog" hidden><span aria-hidden="true">+</span></button>
 </article></li>
-<li><article class="dish">
+<li><article class="dish" id="al-pastor">
 <span class="pizza-art"><img class="round" loading="lazy" width="500" height="500" src="../assets/al-pastor.webp" data-pie="../assets/al-pastor.webp" data-slice="../assets/al-pastor-slice.webp" alt=""><img class="name-tape" loading="lazy" src="../assets/tape-al-pastor.webp" alt=""></span>
 <h3 class="heavy">Al Pastor<span class="special">Special</span></h3>
 <div class="numbers heavy"><span class="single">Slice $7</span><span class="whole">Pie $46</span></div>
@@ -136,11 +137,11 @@
 
 <h3 class="heavy">Lap Cheong Square</h3>
 <div class="numbers heavy"><span class="single">Slice $9</span></div>
-<span class="tv-credit" id="credit-1-1">As seen on Diners, Drive-Ins and Dives</span>
+<span class="dish-credit" id="credit-1-1">As seen on Diners, Drive-Ins and Dives</span>
 <p>Chinese sausage, cheddar, garlic cream, jalapeños and hot honey.</p>
 <button type="button" class="dish-expand" data-group="1" data-item="1" aria-label="View details for Lap Cheong Square" aria-describedby="credit-1-1" aria-haspopup="dialog" hidden><span aria-hidden="true">+</span></button>
 </article></li>
-<li><article class="dish">
+<li><article class="dish" id="zio">
 
 <h3 class="heavy">Zio Trio Square</h3>
 <div class="numbers heavy"><span class="single">Slice $9</span></div>
@@ -161,21 +162,21 @@
 <section class="menu-section" id="goodies" aria-labelledby="goodies-title">
 <div class="group-intro"><div><h2 id="goodies-title">Goodies</h2><p>Wings, hot sandwiches and a few things to pass around the table.</p></div>
 </div>
-<ul class="food-list"><li><article class="dish">
+<ul class="food-list"><li><article class="dish" id="wings">
 
 <h3 class="heavy">Chicken Wings</h3>
 <div class="numbers heavy"><span class="single">$15</span></div>
 <p>Six brined wings with celery and ranch. Buffalo, garlic parm, lemon pepper, spicy BBQ or Calabrian lemon cream.</p>
 <button type="button" class="dish-expand" data-group="2" data-item="0" aria-label="View details for Chicken Wings" aria-haspopup="dialog" hidden><span aria-hidden="true">+</span></button>
 </article></li>
-<li><article class="dish">
+<li><article class="dish" id="sticks">
 
 <h3 class="heavy">Mozzarella Sticks</h3>
 <div class="numbers heavy"><span class="single">$8</span></div>
 <p>Breaded in house and served with your pick of marinara or ranch.</p>
 <button type="button" class="dish-expand" data-group="2" data-item="1" aria-label="View details for Mozzarella Sticks" aria-haspopup="dialog" hidden><span aria-hidden="true">+</span></button>
 </article></li>
-<li><article class="dish">
+<li><article class="dish" id="fries">
 
 <h3 class="heavy">Lasagna Fries</h3>
 <div class="numbers heavy"><span class="single">$11</span></div>
@@ -196,7 +197,7 @@
 <p>Panko-crusted artichoke hearts with Fancy Mix and ranch.</p>
 <button type="button" class="dish-expand" data-group="2" data-item="4" aria-label="View details for Fried Artichokes" aria-haspopup="dialog" hidden><span aria-hidden="true">+</span></button>
 </article></li>
-<li><article class="dish">
+<li><article class="dish" id="parm">
 
 <h3 class="heavy">Chicken Parm</h3>
 <div class="numbers heavy"><span class="single">$15</span></div>
@@ -217,21 +218,21 @@
 <section class="menu-section" id="salads" aria-labelledby="salads-title">
 <div class="group-intro"><div><h2 id="salads-title">Salads</h2><p>Add a fried chicken cutlet to any salad for $6.</p></div>
 </div>
-<ul class="food-list"><li><article class="dish">
+<ul class="food-list"><li><article class="dish" id="wedge">
 
 <h3 class="heavy">Greek Wedge</h3>
 <div class="numbers heavy"><span class="single">$15</span></div>
 <p>Iceberg, feta, Kalamata olives, sun-dried tomatoes, red onion, herbs and ranchziki.</p>
 <button type="button" class="dish-expand" data-group="3" data-item="0" aria-label="View details for Greek Wedge" aria-haspopup="dialog" hidden><span aria-hidden="true">+</span></button>
 </article></li>
-<li><article class="dish">
+<li><article class="dish" id="caesar">
 
 <h3 class="heavy">Classic Caesar*</h3>
 <div class="numbers heavy"><span class="single">$14</span></div>
 <p>Red butter lettuce, house Caesar dressing, breadcrumbs, parmesan and anchovies.</p>
 <button type="button" class="dish-expand" data-group="3" data-item="1" aria-label="View details for Classic Caesar*" aria-haspopup="dialog" hidden><span aria-hidden="true">+</span></button>
 </article></li>
-<li><article class="dish">
+<li><article class="dish" id="grain">
 
 <h3 class="heavy">Winter Grain Salad</h3>
 <div class="numbers heavy"><span class="single">$16</span></div>
@@ -273,21 +274,21 @@
 <section class="menu-section" id="dips" aria-labelledby="dips-title">
 <div class="group-intro"><div><h2 id="dips-title">Dips</h2><p>For the crusts.</p></div>
 </div>
-<ul class="food-list"><li><article class="dish">
+<ul class="food-list"><li><article class="dish" id="ranch">
 
 <h3 class="heavy">Ranch</h3>
 <div class="numbers heavy"><span class="single">$1</span></div>
 
 <button type="button" class="dish-expand" data-group="5" data-item="0" aria-label="View details for Ranch" aria-haspopup="dialog" hidden><span aria-hidden="true">+</span></button>
 </article></li>
-<li><article class="dish">
+<li><article class="dish" id="marinara">
 
 <h3 class="heavy">Marinara</h3>
 <div class="numbers heavy"><span class="single">$1</span></div>
 
 <button type="button" class="dish-expand" data-group="5" data-item="1" aria-label="View details for Marinara" aria-haspopup="dialog" hidden><span aria-hidden="true">+</span></button>
 </article></li>
-<li><article class="dish">
+<li><article class="dish" id="green">
 
 <h3 class="heavy">Secret Green Sauce</h3>
 <div class="numbers heavy"><span class="single">$2</span></div>
@@ -408,15 +409,15 @@
 </main>
 <div class="checks custom" aria-hidden="true"></div>
 <footer><div class="wrap"><a aria-label="Pizza Supreme Being home" class="logo" href="../index.html"><img class="mark" src="../assets/psb.webp" alt=""></a>
-<nav class="footerlinks" aria-label="Footer"><a href="../order/index.html">Order Online</a><a aria-current="page" href="../menu/index.html">Menu</a><a href="../catering/index.html">Catering</a><a href="../visit/index.html">Visit Us</a><a href="../merch/index.html">Merch</a><a href="../careers/index.html">Careers</a><a href="../accessibility/index.html">Accessibility</a><a href="../cart/index.html">Merch Cart</a><a href="mailto:info@pizzasupremebeing.com">Email Us</a><a href="https://www.instagram.com/pizzasupremebeing/">Instagram</a></nav>
+<nav class="footerlinks" aria-label="Footer"><a href="../order/index.html">Order Online</a><a aria-current="page" href="../menu/index.html">Menu</a><a href="../catering/index.html">Catering</a><a href="../visit/index.html">Visit Us</a><a href="../merch/index.html">Merch</a><a href="../careers/index.html">Careers</a><a href="../index.html#accolades">Accolades</a><a href="../accessibility/index.html">Accessibility</a><a href="../cart/index.html">Merch Cart</a><a href="mailto:info@pizzasupremebeing.com">Email Us</a><a href="https://www.instagram.com/pizzasupremebeing/">Instagram</a></nav>
 <small>© 2026 Pizza Supreme Being</small></div></footer>
 <dialog id="item" aria-labelledby="dish-title">
 <button type="button" class="circle close" aria-label="Close details">×</button>
 <div class="dishshot" hidden><img alt=""><div class="formats" hidden><button type="button" data-mode="0">Whole pie</button><button type="button" data-mode="1">Slice</button></div></div>
-<div class="detail"><h2 id="dish-title"></h2><span class="tv-credit" id="dish-credit" hidden></span><p id="dish-info"></p><div class="pricegrid"></div><small id="dish-rules"></small><a href="../order/index.html" class="btn" id="dish-cta">Order Online</a></div></dialog>
-<script type="application/json" id="menu-data">[["Pizza","20″ sourdough pies, cut into eight big slices. Slices are first come, first served at the shop only.",["Slice","Pie"],[["Pepperoni","Ezzo pepperoni, our three-cheese blend and tomato sauce.",5.5,38,"pepperoni",1,11,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=11#7ID6QABG6BXZEAMC47BWC5CO"],["Cheese","Our three-cheese blend on a layer of tomato sauce.",4.5,30,"cheese",2,9,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=84#7ID6QABG6BXZEAMC47BWC5CO"],["Heatwave","Hot coppa, fresh jalapeños, tomato, three cheeses and a drizzle of house hot honey.",6,43,"heatwave",3,15,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=156#7ID6QABG6BXZEAMC47BWC5CO"],["Hawaiian","SPAM, fresh pineapple and jalapeños with tomato sauce and three cheeses.",5.5,39,"hawaiian",4,17,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=19#7ID6QABG6BXZEAMC47BWC5CO"],["Gourmet Veggie","Garlic cream, spinach, mushroom, tomato, artichokes, zucchini, red and green onions and three cheeses.",6,39,"gourmet-veggie",5,19,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=PNWC26GE5BX3QGNERSIX66WP#7ID6QABG6BXZEAMC47BWC5CO"],["Sausage alla Vodka","Italian sausage, vodka sauce, fresh mozzarella, three cheeses, pickled sweet peppers, parmesan and basil. $48 online.",7,45,"sausage-alla-vodka",7,23,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=KT7A7C4KCSCOZ3IVFY75FI7D#7ID6QABG6BXZEAMC47BWC5CO"],["Forest Floor Mushroom","Mushrooms marinated in secret green sauce, garlic cream, three cheeses and Fancy Mix.",7,45,"forest-floor-mushroom",6,21,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=327#7ID6QABG6BXZEAMC47BWC5CO",{"id":"forest-floor-mushroom","label":"As seen on Diners, Drive-Ins and Dives"}],["Al Pastor","Marinated pork, pineapple, Tapatío crema, cheddar, three cheeses, red onion, jalapeño, cilantro and salsa.",7,46,"al-pastor",8,25,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=FURWQVNEZMZPI3N7H2EWWZBE#NBU3I4PQ44DZN6JVUGNRLOP2"],["Vegan Cheese","Tomato sauce and house-made vegan ricotta.",null,32,null,null,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=29#7ID6QABG6BXZEAMC47BWC5CO"],["Vegan Pepperoni","Be-Hive vegan pepperoni, vegan ricotta and tomato sauce.",null,40,null,null,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=141#7ID6QABG6BXZEAMC47BWC5CO"],["Half & Half","Pick two halves. The price depends on the combination.",null,"AQ",null,null,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=35#7ID6QABG6BXZEAMC47BWC5CO"]]],["Squares","Thick focaccia with a charred cheese edge. For a whole pan, call the shop at least 24 hours ahead.",["Slice"],[["Pepperoni Square","Ezzo pepperoni and tomato sauce.",9],["Lap Cheong Square","Chinese sausage, cheddar, garlic cream, jalapeños and hot honey.",9,null,null,null,null,null,{"id":"lap-cheong-square","label":"As seen on Diners, Drive-Ins and Dives"}],["Zio Trio Square","Stripes of vodka sauce, basil pistou and marinara, finished with parmesan.",9,null,"zio","DgqHu2HvUBe"],["Clam Square","Marinated clams, garlic cream, poached garlic, three cheeses and parsley.",8]]],["Goodies","Wings, hot sandwiches and a few things to pass around the table.",["Price"],[["Chicken Wings","Six brined wings with celery and ranch. Buffalo, garlic parm, lemon pepper, spicy BBQ or Calabrian lemon cream.",15,null,"wings",30],["Mozzarella Sticks","Breaded in house and served with your pick of marinara or ranch.",8,null,"sticks",36],["Lasagna Fries","Beef bolognese, whipped ricotta and parmesan over fries.",11,null,"fries",35],["Being Style Fries","American cheese, caramelized onions and special sauce.",7.5],["Fried Artichokes","Panko-crusted artichoke hearts with Fancy Mix and ranch.",7],["Chicken Parm","Chicken cutlet, arrabbiata and fresh mozzarella on a toasted Kaiser roll.",15,null,"parm",39],["Vodka Chicken Parm","Kaiser roll, cutlet, vodka sauce, pesto mayo, fresh mozzarella and Parmigiano Reggiano.",16]]],["Salads","Add a fried chicken cutlet to any salad for $6.",["Price"],[["Greek Wedge","Iceberg, feta, Kalamata olives, sun-dried tomatoes, red onion, herbs and ranchziki.",15,null,"wedge",28,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=185#PSAY5RNSVTCA4ZXZSNSVLLYU"],["Classic Caesar*","Red butter lettuce, house Caesar dressing, breadcrumbs, parmesan and anchovies.",14,null,"caesar",27,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=219#PSAY5RNSVTCA4ZXZSNSVLLYU"],["Winter Grain Salad","Farro, arborio, spinach, radicchio, persimmon, radish, pickled peppers, pomegranate, pistachios, whipped crème fraîche and Meyer lemon dressing.",16,null,"grain",29,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=BZWXWLB7OO35X2GSXJBPUZVM#PSAY5RNSVTCA4ZXZSNSVLLYU"]]],["Sweets","Save a little room for soft serve.",["Price"],[["Soft Serve Cup","Vanilla, chocolate or a swirl of both.",5],["Soft Serve Cone","Vanilla, chocolate or a swirl of both.",6.5],["Milkshake","Chocolate, vanilla, Butterfinger or Oreo.",8]]],["Dips","For the crusts.",["Price"],[["Ranch","",1,null,"ranch",49,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=14#TBWT52RFRAXMONTTLIHHAJOU"],["Marinara","",1,null,"marinara",41,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=32#TBWT52RFRAXMONTTLIHHAJOU"],["Secret Green Sauce","",2,null,"green",45,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=381#TBWT52RFRAXMONTTLIHHAJOU"],["Pint of Ranch","16 oz of house ranch.",8,null,null,null,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=162#TBWT52RFRAXMONTTLIHHAJOU"],["Caesar Dressing","2 oz of house Caesar.",2.5,null,null,null,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=282#TBWT52RFRAXMONTTLIHHAJOU"],["Mike’s Hot Honey","Individual packet.",1.5,null,null,null,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=275#TBWT52RFRAXMONTTLIHHAJOU"]]],["Drinks","Cold cans and glass bottles. Check the ordering menu for the current beer and wine list.",["Price"],[["Crush","Orange or grape.",3.5,null,null,58,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=234#DM4Z2NR623WDV6SSKMOMUUBJ"],["OG Dr Pepper","",4,null,null,null,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=235#DM4Z2NR623WDV6SSKMOMUUBJ"],["Ed & Pete’s Lemonade","",3.5,null,null,null,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=236#DM4Z2NR623WDV6SSKMOMUUBJ"],["Mexican Coke","",4.5,null,null,null,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=183#DM4Z2NR623WDV6SSKMOMUUBJ"],["Mexican Squirt","",4,null,null,59,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=184#DM4Z2NR623WDV6SSKMOMUUBJ"],["Mineragua","",4.5,null,null,null,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=216#DM4Z2NR623WDV6SSKMOMUUBJ"],["Apple Juice","",2.5,null,null,null,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=354#DM4Z2NR623WDV6SSKMOMUUBJ"],["Coke Zero","Can.",2,null,null,null,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=240#GSRI55ZP5CHYM7DLKLRBKAYX"],["Arizona Iced Tea","",2,null,null,null,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=380#GSRI55ZP5CHYM7DLKLRBKAYX"],["Coke","Can.",2,null,null,null,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=241#GSRI55ZP5CHYM7DLKLRBKAYX"],["Gatorade","",2,null,null,60,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=2B572FLHFKMEGQ5MVOQPLCXQ#GSRI55ZP5CHYM7DLKLRBKAYX"]]]]</script>
+<div class="detail"><h2 id="dish-title"></h2><span class="dish-credit" id="dish-credit" hidden></span><p id="dish-info"></p><div class="pricegrid"></div><small id="dish-rules"></small><a href="../order/index.html" class="btn" id="dish-cta">Order Online</a></div></dialog>
+<script type="application/json" id="menu-data">[["Pizza","20″ sourdough pies, cut into eight big slices. Slices are first come, first served at the shop only.",["Slice","Pie"],[["Pepperoni","Ezzo pepperoni, our three-cheese blend and tomato sauce.",5.5,38,"pepperoni",1,11,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=11#7ID6QABG6BXZEAMC47BWC5CO"],["Cheese","Our three-cheese blend on a layer of tomato sauce.",4.5,30,"cheese",2,9,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=84#7ID6QABG6BXZEAMC47BWC5CO",{"id":"cheese","label":"20th in the World · 2025"}],["Heatwave","Hot coppa, fresh jalapeños, tomato, three cheeses and a drizzle of house hot honey.",6,43,"heatwave",3,15,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=156#7ID6QABG6BXZEAMC47BWC5CO"],["Hawaiian","SPAM, fresh pineapple and jalapeños with tomato sauce and three cheeses.",5.5,39,"hawaiian",4,17,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=19#7ID6QABG6BXZEAMC47BWC5CO"],["Gourmet Veggie","Garlic cream, spinach, mushroom, tomato, artichokes, zucchini, red and green onions and three cheeses.",6,39,"gourmet-veggie",5,19,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=PNWC26GE5BX3QGNERSIX66WP#7ID6QABG6BXZEAMC47BWC5CO"],["Sausage alla Vodka","Italian sausage, vodka sauce, fresh mozzarella, three cheeses, pickled sweet peppers, parmesan and basil. $48 online.",7,45,"sausage-alla-vodka",7,23,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=KT7A7C4KCSCOZ3IVFY75FI7D#7ID6QABG6BXZEAMC47BWC5CO"],["Forest Floor Mushroom","Mushrooms marinated in secret green sauce, garlic cream, three cheeses and Fancy Mix.",7,45,"forest-floor-mushroom",6,21,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=327#7ID6QABG6BXZEAMC47BWC5CO",{"id":"forest-floor-mushroom","label":"As seen on Diners, Drive-Ins and Dives"}],["Al Pastor","Marinated pork, pineapple, Tapatío crema, cheddar, three cheeses, red onion, jalapeño, cilantro and salsa.",7,46,"al-pastor",8,25,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=FURWQVNEZMZPI3N7H2EWWZBE#NBU3I4PQ44DZN6JVUGNRLOP2"],["Vegan Cheese","Tomato sauce and house-made vegan ricotta.",null,32,null,null,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=29#7ID6QABG6BXZEAMC47BWC5CO"],["Vegan Pepperoni","Be-Hive vegan pepperoni, vegan ricotta and tomato sauce.",null,40,null,null,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=141#7ID6QABG6BXZEAMC47BWC5CO"],["Half & Half","Pick two halves. The price depends on the combination.",null,"AQ",null,null,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=35#7ID6QABG6BXZEAMC47BWC5CO"]]],["Squares","Thick focaccia with a charred cheese edge. For a whole pan, call the shop at least 24 hours ahead.",["Slice"],[["Pepperoni Square","Ezzo pepperoni and tomato sauce.",9],["Lap Cheong Square","Chinese sausage, cheddar, garlic cream, jalapeños and hot honey.",9,null,null,null,null,null,{"id":"lap-cheong-square","label":"As seen on Diners, Drive-Ins and Dives"}],["Zio Trio Square","Stripes of vodka sauce, basil pistou and marinara, finished with parmesan.",9,null,"zio","DgqHu2HvUBe"],["Clam Square","Marinated clams, garlic cream, poached garlic, three cheeses and parsley.",8]]],["Goodies","Wings, hot sandwiches and a few things to pass around the table.",["Price"],[["Chicken Wings","Six brined wings with celery and ranch. Buffalo, garlic parm, lemon pepper, spicy BBQ or Calabrian lemon cream.",15,null,"wings",30],["Mozzarella Sticks","Breaded in house and served with your pick of marinara or ranch.",8,null,"sticks",36],["Lasagna Fries","Beef bolognese, whipped ricotta and parmesan over fries.",11,null,"fries",35],["Being Style Fries","American cheese, caramelized onions and special sauce.",7.5],["Fried Artichokes","Panko-crusted artichoke hearts with Fancy Mix and ranch.",7],["Chicken Parm","Chicken cutlet, arrabbiata and fresh mozzarella on a toasted Kaiser roll.",15,null,"parm",39],["Vodka Chicken Parm","Kaiser roll, cutlet, vodka sauce, pesto mayo, fresh mozzarella and Parmigiano Reggiano.",16]]],["Salads","Add a fried chicken cutlet to any salad for $6.",["Price"],[["Greek Wedge","Iceberg, feta, Kalamata olives, sun-dried tomatoes, red onion, herbs and ranchziki.",15,null,"wedge",28,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=185#PSAY5RNSVTCA4ZXZSNSVLLYU"],["Classic Caesar*","Red butter lettuce, house Caesar dressing, breadcrumbs, parmesan and anchovies.",14,null,"caesar",27,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=219#PSAY5RNSVTCA4ZXZSNSVLLYU"],["Winter Grain Salad","Farro, arborio, spinach, radicchio, persimmon, radish, pickled peppers, pomegranate, pistachios, whipped crème fraîche and Meyer lemon dressing.",16,null,"grain",29,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=BZWXWLB7OO35X2GSXJBPUZVM#PSAY5RNSVTCA4ZXZSNSVLLYU"]]],["Sweets","Save a little room for soft serve.",["Price"],[["Soft Serve Cup","Vanilla, chocolate or a swirl of both.",5],["Soft Serve Cone","Vanilla, chocolate or a swirl of both.",6.5],["Milkshake","Chocolate, vanilla, Butterfinger or Oreo.",8]]],["Dips","For the crusts.",["Price"],[["Ranch","",1,null,"ranch",49,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=14#TBWT52RFRAXMONTTLIHHAJOU"],["Marinara","",1,null,"marinara",41,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=32#TBWT52RFRAXMONTTLIHHAJOU"],["Secret Green Sauce","",2,null,"green",45,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=381#TBWT52RFRAXMONTTLIHHAJOU"],["Pint of Ranch","16 oz of house ranch.",8,null,null,null,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=162#TBWT52RFRAXMONTTLIHHAJOU"],["Caesar Dressing","2 oz of house Caesar.",2.5,null,null,null,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=282#TBWT52RFRAXMONTTLIHHAJOU"],["Mike’s Hot Honey","Individual packet.",1.5,null,null,null,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=275#TBWT52RFRAXMONTTLIHHAJOU"]]],["Drinks","Cold cans and glass bottles. Check the ordering menu for the current beer and wine list.",["Price"],[["Crush","Orange or grape.",3.5,null,null,58,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=234#DM4Z2NR623WDV6SSKMOMUUBJ"],["OG Dr Pepper","",4,null,null,null,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=235#DM4Z2NR623WDV6SSKMOMUUBJ"],["Ed & Pete’s Lemonade","",3.5,null,null,null,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=236#DM4Z2NR623WDV6SSKMOMUUBJ"],["Mexican Coke","",4.5,null,null,null,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=183#DM4Z2NR623WDV6SSKMOMUUBJ"],["Mexican Squirt","",4,null,null,59,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=184#DM4Z2NR623WDV6SSKMOMUUBJ"],["Mineragua","",4.5,null,null,null,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=216#DM4Z2NR623WDV6SSKMOMUUBJ"],["Apple Juice","",2.5,null,null,null,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=354#DM4Z2NR623WDV6SSKMOMUUBJ"],["Coke Zero","Can.",2,null,null,null,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=240#GSRI55ZP5CHYM7DLKLRBKAYX"],["Arizona Iced Tea","",2,null,null,null,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=380#GSRI55ZP5CHYM7DLKLRBKAYX"],["Coke","Can.",2,null,null,null,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=241#GSRI55ZP5CHYM7DLKLRBKAYX"],["Gatorade","",2,null,null,60,null,"https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM&item=2B572FLHFKMEGQ5MVOQPLCXQ#GSRI55ZP5CHYM7DLKLRBKAYX"]]]]</script>
 <script type="application/json" id="image-data">{"1":"../assets/pepperoni.webp","2":"../assets/cheese.webp","3":"../assets/heatwave.webp","4":"../assets/hawaiian.webp","5":"../assets/gourmet-veggie.webp","6":"../assets/forest-floor-mushroom.webp","7":"../assets/sausage-alla-vodka.webp","8":"../assets/al-pastor.webp","9":"../assets/cheese-slice.webp","11":"../assets/pepperoni-slice.webp","12":"../assets/pepperoni-tray.webp","15":"../assets/heatwave-slice.webp","17":"../assets/hawaiian-slice.webp","19":"../assets/gourmet-veggie-slice.webp","21":"../assets/forest-floor-mushroom-slice.webp","23":"../assets/sausage-alla-vodka-slice.webp","25":"../assets/al-pastor-slice.webp","27":"../assets/caesar.webp","28":"../assets/wedge.webp","29":"../assets/grain.webp","30":"../assets/wings.webp","35":"../assets/fries.webp","36":"../assets/sticks.webp","39":"../assets/parm.webp","41":"../assets/marinara.webp","45":"../assets/green.webp","49":"../assets/ranch.webp","58":"../assets/grape.webp","59":"../assets/squirt.webp","60":"../assets/gatorade.webp","t-pepperoni":"../assets/tape-pepperoni.webp","t-cheese":"../assets/tape-cheese.webp","t-heatwave":"../assets/tape-heatwave.webp","t-hawaiian":"../assets/tape-hawaiian.webp","t-gourmet-veggie":"../assets/tape-gourmet-veggie.webp","t-sausage-alla-vodka":"../assets/tape-sausage-alla-vodka.webp","t-forest-floor-mushroom":"../assets/tape-forest-floor-mushroom.webp","t-al-pastor":"../assets/tape-al-pastor.webp","frame":"../assets/checker-frame.webp","border":"../assets/checker-strip.webp","cat":"../assets/laser-cat.webp","DgqHu2HvUBe":"../assets/instagram-DgqHu2HvUBe.webp","DgnIQYespGs":"../assets/instagram-DgnIQYespGs.webp","Dgg5bmHAx1p":"../assets/instagram-Dgg5bmHAx1p.webp","DgbW9CYBi0v":"../assets/instagram-DgbW9CYBi0v.webp","store":"../assets/instagram-store.webp"}</script>
-<script src="../shop.js?v=4"></script>
+<script src="../shop.js?v=5"></script>
 <script src="../pages.js?v=3"></script>
 </body>
 </html>

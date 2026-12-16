@@ -2,7 +2,6 @@
 const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q));
 const menu=JSON.parse($('#menu-data')?.textContent || '[]');
 const assets=JSON.parse($('#image-data')?.textContent || '{}');
-const orderURL=$('header .btn').getAttribute('href');
 const visitURL=$('header a[href$="visit/index.html"]').getAttribute('href');
 const tel='tel:+19169175559', feature=$('.feature'), dialog=$('#item'), heroFallback=$('#pie')?.getAttribute('src');
 const price=n=>n==null?'—':typeof n==='string'?n:'$'+(Number.isInteger(n)?n:n.toFixed(2));
@@ -29,37 +28,7 @@ document.addEventListener('focusin',e=>{if(!e.target.closest('header'))nav(false
 document.addEventListener('click',e=>{if(!e.target.closest('header')||e.target.closest('header a'))nav(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('header').classList.contains('open')){nav(false);$('.nav-button').focus()}});
 matchMedia('(min-width:851px)').addEventListener('change',()=>nav(false));
-let catIndex=0,slide=0,available=[],selectedItem,category=0;
-const cats=$('.subnav');
-if(cats) menu.forEach((group,i)=>{const b=ui('button','',group[0]);b.type='button';b.setAttribute('aria-controls','items');b.onclick=()=>renderCategory(i);cats.append(b)});
-function renderCategory(i){
- catIndex=i;const [section,note,labels,rows]=menu[i];
- Array.from(cats.children).forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
- $('#menu-note').textContent=note;$('#allergy').hidden=i!==3;
- const list=$('#items');list.replaceChildren();list.classList.toggle('twoprice',labels.length===2);
- const size=Math.ceil(rows.length/2);
- for(let start=0;start<rows.length;start+=size){
-  let group=ui('div','menu-group'),head=ui('div','menu-head');
-  head.setAttribute('aria-hidden','true');
-  [section,...labels].forEach(t=>head.append(ui('span','',t)));group.append(head);
-  rows.slice(start,start+size).forEach((item,index)=>{
-   const [name,info,p1,p2]=item,b=ui('button','menu-row');
-   b.type='button';b.setAttribute('aria-haspopup','dialog');b.onclick=()=>openDish(i,start+index);
-   const namebox=ui('span','namebox');namebox.append(ui('span','menu-title',name));
-   if(name==='Al Pastor')namebox.append(ui('span','special','SPECIAL'));
-   let plus=ui('span','more','+');plus.setAttribute('aria-hidden','true');namebox.append(plus);b.append(namebox);
-   labels.forEach((label,k)=>{const val=ui('b','',price(item[k+2]));val.prepend(ui('span','sr',label+' '));b.append(val)});
-   if(item[8])b.append(ui('span','tv-credit',item[8].label));
-   if(info)b.append(ui('span','description',info));
-   group.append(b)
-  });
-  list.append(group)
- }
- const atShop=i===2||i===4;
- const cta=$('#buy');
- cta.href=i===1?tel:atShop?visitURL:orderURL;
- cta.textContent=i===1?'Call for a Whole Pan':atShop?'Visit the Shop':'Order Online'
-}
+let slide=0,available=[],selectedItem;
 function showPhoto(mode){
  const photo=assets[mode?selectedItem[6]:selectedItem[5]];
  $('.dishshot').classList.toggle('portrait',selectedItem[4]==='zio');
@@ -71,7 +40,7 @@ function showPhoto(mode){
 }
 $$('.formats button').forEach((el,i)=>el.onclick=()=>showPhoto(i));
 function openDish(i,j,mode=0){
- category=i;const [section,note,labels,rows]=menu[i];selectedItem=rows[j];
+ const [,note,labels,rows]=menu[i];selectedItem=rows[j];
  const [title,description]=selectedItem;
  $('#dish-title').textContent=title;
  const credit=$('#dish-credit');
@@ -220,6 +189,5 @@ function mount(){
  for(let [post,alt] of posts){const a=ui('a'),pic=ui('img');a.href='https://www.instagram.com/pizzasupremebeing/p/'+post+'/';pic.alt=alt+' on Instagram';pic.loading='lazy';pic.src=assets[post];a.append(pic);grid.append(a)}
  grid.hidden=!posts.length;
 }
-renderCategory(0);
 mount();
 }
