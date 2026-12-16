@@ -256,7 +256,7 @@ page('visit','Visit Us at 14th and O','Directions, shop hours and the phone numb
  <p><strong>Daily, 11 AM – 9:30 PM</strong><br>We close early if we sell out of dough.</p>
  <div class="pair">${btn(map,'Get Directions')}${btn('tel:+19169175559','(916) 917-5559','white')}</div>
  </div>
- ${framed('storefront','The sidewalk tables and front window at Pizza Supreme Being',sign('sacramento','Sacramento, CA'))}
+ ${framed('instagram-store','Wings and dipping sauce outside Pizza Supreme Being’s front window on 14th Street',sign('sacramento','Sacramento, CA'))}
  </div></section>${checks}
  <div class="white-page"><section class="wrap visit-info"><div>
  <h2>At the shop</h2><p>Grab a slice and a cold beer. Split some wings. Save room for a swirl of soft serve.</p>
@@ -287,7 +287,7 @@ page('careers','Careers in Sacramento','Learn about kitchen and counter jobs at 
  <div><h2>Say hello</h2><p>Email your résumé and three references to <a href="${apply}">work@pizzasupremebeing.com</a>. Let us know which role you’re interested in.</p></div>
  ${btn(apply,'Apply by Email','white')}</div></section>`);
 
-const photos = ['sliz-charm','sliz','jersey','psb-cap','jersey-back','jersey-detail'].map(key=>'assets/'+key+'.webp');
+const photos = ['sliz-charm','sliz','jersey','dad-hat','jersey-back','jersey-detail'].map(key=>'assets/'+key+'.webp');
 const products = [
  {name:'SLIZ Bag Charm Plush',slug:'sliz-bag-charm-plush',price:35,photos:[[0,'SLIZ bag charm plush']],copy:'A little slice with a big attitude. Clip SLIZ to your bag and take a piece of PSB with you.'},
  {name:'SLIZ Pizza Plushie',slug:'sliz-pizza-plushie',price:45,photos:[[1,'SLIZ pizza plushie']],copy:'Meet the softest slice in the shop. SLIZ looks tough, but this one’s a big softie.'},
