@@ -28,7 +28,11 @@ for (const path of readdirSync(root,{recursive:true}).filter(p=>p.endsWith('.htm
   assert.deepEqual(matches(html,/<link rel="canonical" href="([^"]+)"/g),[url],path);
   assert.ok(html.includes('property="og:url" content="'+url+'"'));
   assert.equal(matches(html,/<h1\b/g).length,1,path);
-  assert.doesNotMatch(html,/&(?:amp;)?item=|(?:cart|order)\/index\.html|<form\b|id="cart-data"|id="copy-plan"|www\.pizzasupremebeing\.com\/(?:merch\/p\/|catering#)/);
+  assert.doesNotMatch(html,/&(?:amp;)?item=|(?:cart|order)\/index\.html|<form\b|id="cart-data"|id="copy-plan"/,path);
+  for (const a of matches(html,/<a\b([^>]*>[\s\S]*?)<\/a>/g)) {
+    const label=a.split('>').slice(1).join('>').replace(/<[^>]*>/g,'').trim();
+    if (/^(?:order\b|shop on square)/i.test(label)) assert.ok(a.includes('href="'+order+'"'),path+' '+label);
+  }
   const title=html.match(/<title>([^<]+)</)[1],desc=html.match(/name="description" content="([^"]+)"/)[1];
   assert.ok(!titles.has(title)&&!descriptions.has(desc),path);
   titles.add(title); descriptions.add(desc);
