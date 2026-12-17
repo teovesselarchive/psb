@@ -535,11 +535,15 @@ footer .design-credit{font-size:.93rem;display:inline-flex;align-items:center;ga
 .drink-list .dish{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:var(--rule);padding:11px 0;scroll-margin-top:calc(var(--jump,0px) + 22px)}
 .drink-list .dish h3,.drink-list .dish span{margin:0;font-size:1rem;line-height:1.25}
 .drink-list small{font:normal .92rem Arial}
-#drinks .menu-subsections{margin-top:20px;gap:16px 6%}
-#drinks .menu-subsections h3{display:inline;font-size:1.45rem;margin:0}
+#drinks .menu-subsections{margin-top:14px;gap:18px 6%;border-top:var(--rule);padding-top:20px}
+#drinks .menu-subsections>section{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+#drinks .menu-subsections h3{font-size:clamp(1.45rem,2vw,1.75rem);margin:0}
 #drinks .flavor-list{display:contents}
-#drinks .flavor-list .heavy{float:right;font-size:1rem}
-#drinks .dip-options{margin-top:7px;gap:5px 14px;font-size:.96rem}
+#drinks .flavor-list .heavy{font-size:1.08rem;line-height:1.35;background:var(--green);color:var(--black);padding:1px 7px}
+#drinks .dip-options{flex-basis:100%;margin:0;gap:0 .32em;font:normal clamp(1.1rem,1.4vw,1.22rem)/1.55 Arial,sans-serif}
+#drinks .flavor{display:block}
+#drinks .flavor::before{content:none}
+#drinks .flavor:not(:last-child)::after{content:","}
 #drinks .jump-links{margin-top:22px}
 #drinks .soda-cutouts{width:145px}
 #drinks .soda-cutouts img{height:90px}
