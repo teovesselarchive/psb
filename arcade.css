@@ -91,3 +91,33 @@
 .roll-motion input:focus-visible{outline:2px solid white;outline-offset:2px}
 .roll-motion input:disabled{opacity:1}
 @media(orientation:landscape) and (max-height:530px){.roll-motion label{min-height:34px}}
+
+/* A single coin turn, followed by an untimed choice before the game. */
+#roll-intro{min-height:100%;display:grid;place-items:center;padding:72px 20px 44px;position:relative}
+#roll-exit{position:absolute;top:max(14px,env(safe-area-inset-top));right:5%;font:900 32px/1 Arial;z-index:2}
+#roll-coin .psb-loader{font-size:min(52vw,45dvh,248px)}
+#roll-coin .psb-token{animation-duration:1.35s;animation-iteration-count:1}
+#roll-warning{background:#fff9e8;text-align:center;width:min(100%,500px);border:3px solid;border-radius:22px;box-shadow:6px 7px;padding:0 clamp(16px,5vw,38px) 15px}
+#roll-warning .roll-kicker{display:inline-block;transform:translateY(-50%) rotate(-4deg)}
+#roll-warning-title{font-size:clamp(2.1rem,8vw,3.4rem);text-wrap:balance;line-height:1;margin:0 0 16px;outline:none!important;box-shadow:none!important}
+#roll-warning p{font:normal clamp(1rem,2.6vw,1.12rem)/1.42 Arial;text-wrap:pretty}
+#roll-choice{margin-top:18px;border-top:2px dashed;padding-top:7px}
+#roll-choice label{display:inline-flex;align-items:center;gap:9px;cursor:pointer;min-height:44px;font:900 1rem var(--heavy);text-transform:uppercase}
+#roll-choice input{margin:0;accent-color:var(--ink);width:22px;height:22px}
+#roll-warning #roll-limit{font-size:.93rem;margin:0 auto 21px;max-width:38ch}
+#roll-enter{width:100%;font-size:clamp(.85rem,3.8vw,1rem);padding-inline:10px}
+#roll-skip{min-height:44px;margin-top:9px;text-decoration:underline;text-underline-offset:4px;font-weight:bold}
+@keyframes roll-arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.reduce-motion) :is(#roll-warning,.roll-frame){animation:roll-arrive .28s ease-out}
+}
+@media(max-height:540px) and (min-width:660px){
+ #roll-intro{padding:34px 70px 20px}
+ #roll-warning{width:min(100%,760px);display:grid;grid-template-columns:1fr 1fr;column-gap:22px;padding:14px 20px;position:relative;align-items:center}
+ #roll-warning .roll-kicker{position:absolute;top:0;left:10%}
+ #roll-warning-title{grid-area:1/1/3/2;font-size:2rem;margin:12px 0 5px}
+ #roll-warning-copy{grid-area:3/1/5/2}
+ #roll-choice{border:none;margin:0;padding:0}
+ #roll-limit{margin-bottom:10px!important}
+ #roll-exit{right:12px}
+}

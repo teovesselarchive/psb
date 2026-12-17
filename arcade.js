@@ -790,14 +790,50 @@ function activate(){
 function hold(){
   if(state==='playing'&&game.open)setState('paused')
 }
+// The arcade borrows the shop token, without triggering the network wait indicator.
+const intro=$('intro'),coin=$('coin'),warning=$('warning'),frameUI=game.querySelector('.roll-frame');
+const setting=$('motion'),label=setting.closest('label'),motionRow=label.parentElement;
+let introTimer;
 function open(){
   if(game.open)return;
+  frameUI.hidden=true;
+  intro.hidden=false;
+  warning.hidden=true;
+  coin.hidden=false;
+  $('choice').append(label);
+  setting.setAttribute('aria-describedby','roll-limit');
+  const token=!calm() && globalThis.psbWait?.createToken?.();
+  coin.replaceChildren(token || '');
   game.showModal();game.scrollTop=0;
+  function showWarning(){
+    if(!game.open||intro.hidden)return;
+    coin.hidden=true;
+    coin.replaceChildren();
+    warning.hidden=false;
+    $('warning-title').focus({preventScroll:true});
+  }
+  if(token)introTimer=setTimeout(showWarning,1450);
+  else showWarning();
+}
+$('enter').onclick=()=>{
+  if(!game.open||warning.hidden||intro.hidden)return;
+  intro.hidden=true;
+  motionRow.append(label);
+  setting.setAttribute('aria-describedby','roll-effect');
+  frameUI.hidden=false;
+  game.scrollTop=0;
   run=makeRun();particles=[];resize();setState('ready');
   if(audio&&!muted)audio.resume()
-}
+};
+$('exit').onclick=close;
+$('skip').onclick=()=>{
+  close();
+  document.getElementById('menu').focus({preventScroll:true});
+  location.hash='menu';
+};
 function close(){
   if(!game.open)return;
+  clearTimeout(introTimer);coin.replaceChildren();
   stopLoop();previousScene=null;scene=null;sceneIndex=-1;game.close();
   if(location.hash==='#arcade')history.replaceState(null,'',location.pathname+location.search)
 }
@@ -808,7 +844,7 @@ canvas.addEventListener('pointerdown',e=>{
   if(state==='playing'&&e.isPrimary&&e.button===0){e.preventDefault();activate()}
 });
 game.addEventListener('keydown',e=>{
-  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(!intro.hidden||e.altKey||e.ctrlKey||e.metaKey)return;
   if(e.code==='KeyP'){
     e.preventDefault();if(!e.repeat){if(state==='paused')activate();else hold()}
   }else if(e.key==='ArrowUp'||(e.code==='Space'&&(e.target===action||e.target===game))){

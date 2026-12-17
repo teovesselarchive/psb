@@ -50,6 +50,7 @@
   }
   // Detached carousel photos only count when the visitor requests that slide.
   globalThis.psbWait = wait;
+  wait.createToken = createToken;
 
   // Ignore offscreen lazy images and completed requests, including broken images.
   const frames = '.feature,.ident,.pizza-art,.product-shot,.dishshot,.portrait-photo,.photo,.post-grid a,.menu-art,.wing-art,.merch-art,.order-art,.pie-pile,.soda-cutouts,.tv-screen';
