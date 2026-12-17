@@ -64,3 +64,34 @@ for (const a of angles) {
     image.src = a.href;
   };
 }
+
+function partyPlan(guests, slices, salad) {
+  if (!Number.isSafeInteger(guests) || guests < 1 || guests > Number.MAX_SAFE_INTEGER/100) return null;
+  const pies = Math.max(5,Math.ceil(guests * slices / 8));
+  const trays = salad ? Math.ceil(guests / 6) : 0;
+  const lines = [guests + (guests === 1 ? ' guest' : ' guests') + ' · ' + slices + ' slices each'];
+  if (trays) lines.push(trays + (trays === 1 ? ' salad tray' : ' salad trays') + ' · $' + (trays*78).toLocaleString('en-US') + ' for salad');
+  const minimum = guests * slices <= 32;
+  return {total:pies+' pies · '+(pies*8)+' slices',lines,minimum};
+}
+if ($('.calculator')) {
+ const guests=$('#guests'), result=$('#estimate');
+ function updateEstimate(){
+  const n=guests.valueAsNumber;
+  const plan=partyPlan(n,Number($('input[name="hunger"]:checked').value),$('#salad').checked);
+  $('#subtract').disabled=!(n>1);
+  if(!plan){result.textContent='Enter a whole number of guests, starting at 1.';return}
+  result.replaceChildren(ui('strong','',plan.total),...plan.lines.map(line=>ui('span','',line)));
+  if(plan.minimum)result.append(ui('small','','Includes the five-pie minimum.'));
+ }
+ for(const [id,step] of [['add',1],['subtract',-1]]){
+  $('#'+id).onclick=()=>{
+   guests.value=Math.max(1,Math.floor(guests.valueAsNumber||0)+step);
+   updateEstimate();
+  };
+ }
+ $('.calculator').addEventListener('input',updateEstimate);
+ window.addEventListener('pageshow',updateEstimate);
+ $('.calculator').hidden=false;
+ updateEstimate();
+}

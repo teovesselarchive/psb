@@ -71,7 +71,10 @@ function openDish(i,j,mode=0){
  if(section==='Salads') rules=note+(title.endsWith('*')?' '+$('#allergy').textContent:'');
  $('#dish-rules').textContent=rules;
  // Browsing a dish never starts an order. Square owns every selection and the cart.
- $('#dish-cta').href=online?orderURL:visitURL;
+ const link=$('#dish-cta');
+ link.href=online?orderURL:visitURL;
+ link.target=online?'_blank':'_self';
+ link.title=online?'Open Square in a new tab':'Visit the shop';
  $('#dish-cta').textContent=online?'Order Now':'Visit the Shop';
  showPhoto(mode);dialog.showModal();dialog.scrollTop=0
 }

@@ -39,9 +39,10 @@ const dishTitle = (i,name) => menu[i][4]?.item?.replace('{flavor}',name) || name
 
 // Match internal links to the clean URLs in the canonical tags and sitemap.
 const publish = html => seo.version(html)
- .replace(/<a\b[^>]*href="https:\/\/www\.instagram\.com\/[^"]*"[^>]*>/g,tag=>{
+ .replace(/<a\b[^>]*href="https:\/\/(?:www\.instagram\.com|curbyourpickup\.square\.site)\/[^"]*"[^>]*>/g,tag=>{
    const clean = tag.replace(/\s(?:target|rel|title)="[^"]*"/g,'');
-   return clean.slice(0,-1)+' target="_blank" rel="noopener noreferrer" title="Open Instagram in a new tab">';
+   const provider=tag.includes('instagram.com')?'Instagram':'Square';
+   return clean.slice(0,-1)+' target="_blank" rel="noopener noreferrer" title="Open '+provider+' in a new tab">';
  })
  .replace(/href="((?:[\w.-]+\/)*)index\.html(?=["#])/g,(_,path)=>'href="'+(path||'./'));
 const seo = createSEO({root,menu,images,ids,sections,dishTitle,square,instagram,map,escape});
@@ -243,17 +244,25 @@ page('accessibility','Accessibility and Text Menu','Get help with an order, cont
 page('catering','Pizza Catering in Sacramento','Feed a group with 20-inch sourdough pizzas from Pizza Supreme Being in Sacramento. Catering starts at five pies. See servings, salad trays and pickup options.',
  `<section class="cover texture"><div class="wrap split">
  <div>${ink('Catering')}<p>Catering starts at five pies. Each 20″ sourdough pizza comes in eight big slices. Figure about four people to a pie.</p>
- <div class="pair">${btn(square,'Order Now')}</div></div>
+ <div class="pair">${btn(square,'Order Now')}${btn('#plan','Pizza Math','white')}</div></div>
  <div class="pie-pile" aria-hidden="true">${stars}<img src="assets/cheese-540.webp" alt=""><img src="assets/gourmet-veggie-540.webp" alt=""><img src="assets/pepperoni-540.webp" alt="">${sign('party','Pizza party?')}</div>
  </div></section>${checks}
- <div class="white-page"><section class="wrap planning" aria-labelledby="plan-title">
- <div class="math"><h2 id="plan-title">Party math</h2>
- <p>Five pies give you 40 slices. That’s two each for a crew of 20. Got a few crust fiends on the guest list? Allow three slices each.</p>
+ <div class="white-page"><section class="wrap planning" id="plan" aria-labelledby="plan-title">
+ <div class="math"><h2 id="plan-title">Pizza Math</h2>
+ <p>Two slices each for a light bite. Three for a hungry crowd.</p>
+ <div class="calculator" hidden>
+ <label for="guests" class="heavy">How many people?</label>
+ <div class="stepper"><button type="button" aria-label="One fewer guest" id="subtract">−</button><input type="number" id="guests" value="24" inputmode="numeric" min="1" required><button type="button" aria-label="One more guest" id="add">+</button></div>
+ <fieldset><legend class="heavy">Slices per person</legend>
+ <div class="portions"><label><input type="radio" name="hunger" value="2" checked>2 slices</label><label><input type="radio" name="hunger" value="3">3 slices</label></div></fieldset>
+ <label class="salad"><input id="salad" type="checkbox">Include salad trays</label>
+ </div>
  <p>Caesar, wedge or seasonal grain salad costs $78 per tray. A tray feeds about six people.</p>
  <a class="inline heavy" href="menu/index.html#pizza">See the pizza menu</a>
  </div>
- <div class="ticket">${slizSticker}<h3 class="heavy">14th &amp; O</h3>
- <p>Picking up in Sacramento? Find us at 1425 14th St, Suite C. Check available pies and pickup times on Square.</p>
+ <div class="ticket">${slizSticker}<h3 class="heavy">For the crew</h3>
+ <div id="estimate" role="status" aria-atomic="true">Five pies feed about 20 guests at two slices each.</div>
+ <p>Five-pie catering minimum. Check availability and place your order on Square.</p>
  ${btn(square,'Order Now')}
  </div></section></div>`);
 
