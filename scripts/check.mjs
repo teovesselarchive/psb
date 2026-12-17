@@ -1,0 +1,84 @@
+// Check the generated HTML without a browser, dependencies or network access.
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync,readdirSync} from 'node:fs';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const root=fileURLToPath(new URL('../',import.meta.url));
+const read=path=>readFileSync(join(root,path),'utf8');
+const matches=(str,re)=>Array.from(str.matchAll(re),m=>m[1]);
+const xml=read('sitemap.xml');
+const entries=matches(xml,/<loc>([^<]+)<\/loc>/g);
+const base=entries[0];
+const order=read('index.html').match(/data-square href="([^"]+)"/)[1];
+assert.match(order,/^https:\/\/curbyourpickup\.square\.site\/s\/order\?location=[A-Z0-9]+$/);
+assert.ok(read('robots.txt').includes('Sitemap: '+base+'sitemap.xml'));
+const titles=new Set(),descriptions=new Set(),links=[],seen=new Set();
+const localFile=url=>url.pathname.slice(new URL(base).pathname.length)+(url.pathname.endsWith('/')?'index.html':'');
+let orderLinks=0,menuItems=0;
+for (const path of readdirSync(root,{recursive:true}).filter(p=>p.endsWith('.html')&&!p.startsWith('.git/'))) {
+  const html=read(path);
+  if (['404.html','cart/index.html','order/index.html','home/index.html'].includes(path)) {
+    assert.match(html,/noindex,follow/);
+    if (/^(order|cart)\//.test(path)) assert.ok(html.includes('content="0;url='+order+'"'));
+    continue;
+  }
+  const url=base+path.replace(/index\.html$/,'');
+  seen.add(url);
+  assert.deepEqual(matches(html,/<link rel="canonical" href="([^"]+)"/g),[url],path);
+  assert.ok(html.includes('property="og:url" content="'+url+'"'));
+  assert.equal(matches(html,/<h1\b/g).length,1,path);
+  assert.doesNotMatch(html,/&(?:amp;)?item=|(?:cart|order)\/index\.html|<form\b|id="cart-data"|id="copy-plan"|www\.pizzasupremebeing\.com\/(?:merch\/p\/|catering#)/);
+  const title=html.match(/<title>([^<]+)</)[1],desc=html.match(/name="description" content="([^"]+)"/)[1];
+  assert.ok(!titles.has(title)&&!descriptions.has(desc),path);
+  titles.add(title); descriptions.add(desc);
+  const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph'];
+  const restaurant=graph.find(e=>e['@type']==='Restaurant');
+  assert.equal(restaurant.potentialAction.target,order);
+  assert.equal(restaurant.menu,base+'menu/');
+  assert.equal(restaurant.address.addressLocality,'Sacramento');
+  const ids=matches(html,/\sid="([^"]+)"/g);
+  assert.equal(new Set(ids).size,ids.length,'Duplicate ID in '+path);
+  const refs=matches(html,/\s(?:href|src|data-pie|data-slice)="([^"]+)"/g);
+  for (const set of matches(html,/srcset="([^"]+)"/g)) refs.push(...set.split(',').map(s=>s.trim().split(' ')[0]));
+  for (const ref of refs) {
+    const target=new URL(ref,url);
+    if (target.hostname.endsWith('.square.site')) {
+      assert.equal(target.href,order,path);
+      orderLinks++;
+    }
+    if (target.origin===new URL(base).origin) {
+      assert.ok(target.href.startsWith(base),'Link outside deployment '+target);
+      const dest=localFile(target);
+      assert.ok(existsSync(join(root,dest)),path+' -> '+dest);
+      if (target.hash) assert.ok(read(dest).includes('id="'+target.hash.slice(1)+'"'),path+' -> '+target.hash);
+      if (dest.endsWith('.html')) links.push([url,target.href.split('#')[0]]);
+    }
+  }
+  assert.ok(html.includes('data-square href="'+order+'"'));
+  if (path==='menu/index.html') {
+    const raw=JSON.parse(html.match(/id="menu-data">(.+?)<\/script>/)[1]);
+    const rows=raw.flatMap(([,,labels,rows])=>rows.map(row=>({row,labels})));
+    const flatten=section=>[...(section.hasMenuItem||[]),...(section.hasMenuSection||[]).flatMap(flatten)];
+    const items=flatten(graph.find(e=>e['@type']==='Menu'));
+    assert.equal(items.length,rows.length);
+    assert.equal(items.length,matches(read('index.html'),/<article class="dish"/g).length);
+    assert.equal(items.length,matches(read('accessibility/index.html'),/<dt class="heavy"/g).length);
+    items.forEach((item,i)=>{
+      const {row,labels}=rows[i];
+      const prices=row.slice(2,2+labels.length).filter(Number.isFinite);
+      const offers=item.offers||[];
+      assert.deepEqual(offers.filter(o=>o.url!==order).map(o=>o.price),prices,item.name);
+      assert.ok(offers.every(o=>o.price>0 && o.priceCurrency==='USD'));
+      assert.ok(html.includes('<article class="dish" id="'+new URL(item.url).hash.slice(1)+'"'),item.name);
+    });
+    menuItems=items.length;
+  }
+}
+assert.deepEqual([...seen].sort(),entries.slice().sort());
+const reachable=new Set([base]);
+for (let n=0;n<entries.length;n++) for (const [from,to] of links) if (reachable.has(from)) reachable.add(to);
+assert.deepEqual(reachable,seen);
+const images=new Set(matches(xml,/<image:loc>([^<]+)<\/image:loc>/g));
+for (const src of images) assert.ok(src.startsWith(base)&&existsSync(join(root,localFile(new URL(src)))),src);
+console.log('Verified',seen.size,'public pages,',menuItems,'menu items,',images.size,'sitemap images and',orderLinks,'direct Square links.');

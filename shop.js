@@ -2,8 +2,15 @@
 const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q));
 const menu=JSON.parse($('#menu-data')?.textContent || '[]');
 const assets=JSON.parse($('#image-data')?.textContent || '{}');
-const visitURL=$('header a[href$="visit/index.html"]').getAttribute('href');
-const tel='tel:+19169175559', feature=$('.feature'), dialog=$('#item'), heroFallback=$('#pie')?.getAttribute('src');
+// Keep a downloaded copy navigable when opened without a web server.
+if (location.protocol==='file:') {
+ for (const link of $$('a[href$="/"]')) {
+  if (link.protocol==='file:') link.href+='index.html';
+ }
+}
+const visitURL=$('header a[href$="visit/"],header a[href$="visit/index.html"]').getAttribute('href');
+const orderURL=$('#dish-cta')?.getAttribute('href');
+const feature=$('.feature'), dialog=$('#item'), heroFallback=$('#pie')?.getAttribute('src');
 const price=n=>n==null?'—':typeof n==='string'?n:'$'+(Number.isInteger(n)?n:n.toFixed(2));
 const ui=(tag,cl,content)=>{const el=document.createElement(tag);if(cl)el.className=cl;if(content!==undefined)el.textContent=content;return el};
 document.documentElement.classList.add('js');
@@ -42,11 +49,11 @@ $$('.formats button').forEach((el,i)=>el.onclick=()=>showPhoto(i));
 function openDish(i,j,mode=0){
  const [section,note,labels,rows,options={}]=menu[i];
  selectedItem=rows[j];
- const [name,description,,,key,,,order,award]=selectedItem;
+ const [name,description,,,key,,,orderable,award]=selectedItem;
  const title=options.item?.replace('{flavor}',name)||name;
  const special=options.special===name;
  const dips=options.choices?.[key];
- const square=options.url||order;
+ const online=options.online||orderable;
  $('#dish-title').textContent=title;
  const credit=$('#dish-credit');
  if(credit){
@@ -58,14 +65,14 @@ function openDish(i,j,mode=0){
  $('#dish-info').textContent=info;
  $('#dish-info').hidden=!info;
  $('.pricegrid').replaceChildren(...labels.flatMap((label,k)=>selectedItem[k+2]==null?[]:[ui('span','',(label==='Pie'?'Whole pie':label)+' '+price(selectedItem[k+2]))]));
- let rules=square?'Confirm today’s availability on Square.':'Order at the counter. Call the shop to check availability.';
- if(section==='Pizza') rules=selectedItem[2]==null?'Available as a whole pie. Choose your options on Square.':'Order whole pies online. Slices are available in person while they last.';
- if(section==='Squares') rules='For a whole pan, call at least 24 hours ahead. Individual squares are sold at the shop.';
+ let rules=online?'Confirm today’s availability on Square.':'Order at the counter. Call the shop to check availability.';
+ if(section==='Pizza') rules=selectedItem[2]==null?'Available as a whole pie.':'Order whole pies online. Slices are available in person while they last.';
+ if(section==='Squares') rules='For a whole pan, call (916) 917-5559 at least 24 hours ahead. Individual squares are sold at the shop.';
  if(section==='Salads') rules=note+(title.endsWith('*')?' '+$('#allergy').textContent:'');
- if(options.url) rules='Choose '+name+' on Square before adding the drink to your order.';
  $('#dish-rules').textContent=rules;
- $('#dish-cta').href=section==='Squares'?tel:square||visitURL;
- $('#dish-cta').textContent=section==='Squares'?'Call the Shop':!square?'Visit the Shop':options.url?'Choose Flavor on Square':title==='Half & Half'?'Choose Your Halves':section==='Pizza'?'Order a Whole Pie':'Order on Square';
+ // Browsing a dish never starts an order. Square owns every selection and the cart.
+ $('#dish-cta').href=online?orderURL:visitURL;
+ $('#dish-cta').textContent=online?'Order on Square':'Visit the Shop';
  showPhoto(mode);dialog.showModal();dialog.scrollTop=0
 }
 if(dialog){
@@ -84,6 +91,10 @@ async function loadImage(src, alt) {
   const img = new Image();
   img.alt = alt;
   img.draggable = false;
+  if (alt && $('#pie').sizes) {
+    img.sizes = $('#pie').sizes;
+    img.srcset = src.replace('.webp','-540.webp')+' 540w, '+src+' 1190w';
+  }
   if (img.decode) {
     img.src = src;
     await img.decode();
@@ -200,9 +211,6 @@ function mount(){
  if(assets.party){img.src=assets.party;p.classList.remove('noimage')}
  else if(assets[4]){p.classList.add('noimage');img.src=assets[4];img.alt='Hawaiian sourdough pizza'}
  else if(img.complete&&!img.naturalWidth)img.onerror();
- const posts=[['DgqHu2HvUBe','Zio Trio square'],['DgnIQYespGs','Wings at the shop'],['Dgg5bmHAx1p','A slice at PSB']].filter(([k])=>assets[k]);let grid=$('.post-grid');grid.replaceChildren();
- for(let [post,alt] of posts){const a=ui('a'),pic=ui('img');a.href='https://www.instagram.com/pizzasupremebeing/p/'+post+'/';pic.alt=alt+' on Instagram';pic.loading='lazy';pic.src=assets[post];a.append(pic);grid.append(a)}
- grid.hidden=!posts.length;
 }
 mount();
 }

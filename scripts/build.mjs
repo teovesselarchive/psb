@@ -4,26 +4,17 @@ import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {dirname, join} from 'node:path';
 
+import {createSEO} from './seo.mjs';
+
+const square = 'https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM';
 const root = fileURLToPath(new URL('../',import.meta.url));
-const home = readFileSync(join(root,'index.html'),'utf8');
+const home = readFileSync(join(root,'index.html'),'utf8')
+ // The root page is also the shared template. Normalize its public directory links before reuse.
+ .replace(/href="((?:[\w-]+\/)+)(?=["#])/g,'href="$1index.html')
+ .replace(/data-square href="[^"]*"/g,'data-square href="'+square+'"');
 const extract = pattern => home.match(pattern)[0];
 const data = id => JSON.parse(home.split('id="'+id+'">')[1].split('</script>')[0]);
 const menu = data('menu-data'), images = data('image-data');
-const order = 'order/index.html';
-const square = 'https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM';
-const areas = {
-  "pies": "7ID6QABG6BXZEAMC47BWC5CO",
-  "special": "NBU3I4PQ44DZN6JVUGNRLOP2",
-  "dips": "TBWT52RFRAXMONTTLIHHAJOU",
-  "salads": "PSAY5RNSVTCA4ZXZSNSVLLYU",
-  "can": "GSRI55ZP5CHYM7DLKLRBKAYX",
-  "glass": "DM4Z2NR623WDV6SSKMOMUUBJ",
-  "merch": "SQXGVKJKTK4RDNCBTGRYRBWZ",
-  "wine": "OMLLY233SEWKYMSOIZOPAOLC",
-  "beer": "6OTRDYTOCWCK4LPIPMHRNIIB"
-};
-const aisle = id => square+'#'+areas[id];
-const shop = 'https://www.pizzasupremebeing.com';
 const instagram = 'https://www.instagram.com/pizzasupremebeing/';
 const map = extract(/https:\/\/www.google.com\/maps\/[^"]+/);
 const caesarNote = "* Consuming raw or undercooked meats, eggs or mayonnaise may increase your risk of foodborne illness.";
@@ -38,7 +29,6 @@ const sign = (id,label) => `<span class="sign sign-${id}"><img src="assets/ink-$
 const ink = (label,cl='') => `<h1 class="headline cooper${cl ? ' '+cl : ''}">${label}</h1>`;
 const nav = extract(/<header>[\s\S]+?<\/header>/);
 const foot = extract(/<footer>[\s\S]+?<\/footer>/);
-const icon = extract(/<link rel="icon".*?>/);
 const modal = extract(/<dialog[\s\S]+?<\/dialog>/);
 const tones = extract(/<svg class="tape-tones"[\s\S]+?<\/svg>/);
 const menuData = extract(/<script type="application\/json" id="menu-data">[\s\S]*?id="image-data">[\s\S]*?<\/script>/);
@@ -47,7 +37,11 @@ const sections = parent => menu.map((group,i)=>i).filter(i=>menu[i][4]?.parent==
 const mainSections = sections();
 const dishTitle = (i,name) => menu[i][4]?.item?.replace('{flavor}',name) || name;
 
-function page(route,title,description,content) {
+// Match internal links to the clean URLs in the canonical tags and sitemap.
+const publish = html => seo.version(html).replace(/href="((?:[\w.-]+\/)*)index\.html(?=["#])/g,(_,path)=>'href="'+(path||'./'));
+const seo = createSEO({root,menu,images,ids,sections,dishTitle,square,instagram,map,escape});
+
+function page(route,title,description,content,product) {
  const [section] = route.split('/');
  const up = '../'.repeat(route.split('/').length);
  const here = section === route ? 'page':'location';
@@ -61,12 +55,7 @@ function page(route,title,description,content) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#74bcf6">
-<title>${escape(title)} | Pizza Supreme Being</title>
-<meta name="description" content="${escape(description)}">
-<meta property="og:title" content="${escape(title)} | Pizza Supreme Being">
-<meta property="og:description" content="${escape(description)}">
-<meta property="og:image" content="https://teovesselarchive.github.io/psb/assets/social.jpg?v=sliz">
-${icon}
+${seo.head(route,title,description,product)}
 <link rel="stylesheet" href="${up}style.css?v=11">
 <link rel="stylesheet" href="${up}pages.css?v=11">
 <script defer src="${up}loading.js?v=1"></script>
@@ -89,8 +78,9 @@ ${route==='menu'?modal+'\n'+menuData:''}
  const dest = join(root,local(route));
  mkdirSync(dirname(dest),{recursive:true});
  const html = rendered.replace(/href="((?:(?:merch|menu|visit|catering|careers|accessibility|order|cart|home)\/(?:(?:p\/)?[^/]+\/)?)?index\.html)/g,'href="'+up+'$1')
-  .replaceAll('"assets/','"'+up+'assets/');
- writeFileSync(dest,html.replace(/[ \t]+$/gm,'')+'\n');
+  .replaceAll('"assets/','"'+up+'assets/')
+  .replaceAll(', assets/',', '+up+'assets/');
+ writeFileSync(dest,publish(html).replace(/[ \t]+$/gm,'')+'\n');
 }
 
 function heading(title,sub,aside=''){
@@ -103,11 +93,11 @@ function dishCards(i) {
  const grid = ids[i]==='pizza';
  const tag = options.parent?'h4':'h3';
  const cards = rows.map(([name,info,p1,p2,key,id,slice,,credit],j)=>{
-  const anchor = credit?.id || key;
+  const anchor = seo.anchor(i,j);
   const special = key==='al-pastor' || name===options.special;
   const choices = options.choices?.[key];
-  const pic = grid && id ? `<span class="pizza-art"><img class="round" loading="${j<4?'eager':'lazy'}" width="500" height="500" src="${images[id]}" data-pie="${images[id]}" data-slice="${images[slice]}" alt=""><img class="name-tape" loading="lazy" src="${images['t-'+key]}" alt=""></span>`:'';
-  return `<li><article class="dish"${anchor?` id="${escape(anchor)}"`:''}>
+  const pic = grid && id ? `<span class="pizza-art"><img class="round" loading="${j<4?'eager':'lazy'}" width="500" height="500" src="${images[id]}" srcset="${images[id].replace('.webp','-540.webp')} 540w, ${images[id]} 1190w" sizes="(max-width: 340px) 85vw, (max-width: 850px) 44vw, (max-width: 1050px) 30vw, 265px" data-name="${escape(name)}" data-pie="${images[id]}" data-slice="${images[slice]}" alt="${escape(name)} sourdough pizza"><img class="name-tape" loading="lazy" src="${images['t-'+key]}" alt=""></span>`:'';
+  return `<li><article class="dish" id="${escape(anchor)}">
 ${pic}
 <${tag} class="heavy">${escape(name)}${special?'<span class="special">Special</span>':''}</${tag}>
 <div class="numbers heavy">${labels.map((l,k)=>(k?p2:p1)==null?'':`<span class="${k?'whole':'single'}">${l==='Price'?'':l+' '}${money(k?p2:p1)}</span>`).join('')}</div>
@@ -136,15 +126,15 @@ ${id==='wings'?wingArt:''}${dishCards(i)}
 ${children.length?`<div class="menu-subsections">${children.map(k=>`<section id="${ids[k]}" aria-labelledby="${ids[k]}-title">
 <h3 class="cooper" id="${ids[k]}-title">${escape(menu[k][0])}</h3>
 ${dishCards(k)}</section>`).join('\n')}</div>`:''}
-${id==='drinks'?`<div class="jump-links"><a href="${aisle('beer')}">Today’s beer</a><a href="${aisle('wine')}">Today’s wine</a></div>`:''}
+${id==='drinks'?`<div class="jump-links"><a href="${square}">Beer &amp; wine on Square</a></div>`:''}
 ${id==='salads'?`<p class="footnote" id="allergy">${caesarNote}</p>`:''}
 </section>`;
 }
 
-const fullMenu = `<div class="menu-paper">
+const fullMenu = `<div id="food-menu" class="menu-paper">
  <nav class="menu-jump" aria-label="Menu categories"><div class="wrap">${menuLinks}</div></nav>
  <div class="wrap all-food">${mainSections.map(items).join('\n')}
- <div class="center-links">${btn(order,'Order Online')}${btn(local('catering'),'Catering','white')}<a href="#top" class="inline heavy">Back to top</a></div>
+ <div class="center-links">${btn(square,'Order on Square')}${btn(local('catering'),'Catering','white')}<a href="#top" class="inline heavy">Back to top</a></div>
  </div></div>`;
 
 // Rebuild both views from the same dish rows. Keep the hero images first in the load queue.
@@ -171,11 +161,15 @@ const homeMenu = `<!-- full-menu -->
 ${fullMenu.replaceAll('loading="eager"','loading="lazy"')}
 </section>
 <!-- /full-menu -->`;
-writeFileSync(join(root,'index.html'),home.replace(menuRegion,()=>homeMenu));
+const front = home.replace(menuRegion,()=>homeMenu).replace(/<!-- seo -->[\s\S]*?<!-- \/seo -->/,()=>
+ `<!-- seo -->
+${seo.head('', 'Pizza Supreme Being | Sourdough Pizza in Sacramento, CA', 'Grab a slice at 14th & O in downtown Sacramento or order a 20-inch sourdough pizza for pickup. See focaccia squares, wings, catering, prices and shop hours.')}
+<!-- /seo -->`);
+writeFileSync(join(root,'index.html'),publish(front));
 
-page('menu','Pizza Menu in Sacramento','Explore our sourdough pizzas by the pie or slice, focaccia squares, wings, salads, soft serve and dips. See prices and order online.',
- heading('The Menu',`<p>Whole pies online. Slices at the counter. When the dough goes, so do we.</p>`,
- `<div class="menu-art" aria-hidden="true">${stars}<img class="big-pie" src="assets/heatwave.webp" alt=""><img class="menu-label" src="assets/tape-heatwave.webp" alt=""></div>`)+fullMenu);
+page('menu','Sacramento Pizza Menu & Prices','See slice and whole pie prices at Pizza Supreme Being in Sacramento. Browse sourdough pizzas, focaccia squares, wings, salads, dips, shakes and drinks.',
+ heading('The Menu',`<p>Whole pies online. Slices at 14th &amp; O in Sacramento. When the dough goes, so do we.</p>`,
+ `<div class="menu-art" aria-hidden="true">${stars}<img class="big-pie" src="assets/heatwave-540.webp" alt=""><img class="menu-label" src="assets/tape-heatwave.webp" alt=""></div>`)+fullMenu);
 
 function textItems(i) {
  const [, ,labels,rows,options={}] = menu[i];
@@ -212,49 +206,31 @@ page('accessibility','Accessibility and Text Menu','Get help with an order, cont
  <h2>Accessibility statement</h2>
  <p>We want everyone to be able to browse the menu, plan a visit and order pizza. Our goal for this site is to meet the <a class="inline" href="https://www.w3.org/TR/WCAG22/">Web Content Accessibility Guidelines (WCAG) 2.2, Level AA</a>.</p>
  <p>Use Tab to move between controls and Escape to close a dialog. You can print the menu using your browser’s Print command.</p>
- <p>Checkout and catering requests open on separate sites. If you get stuck anywhere, <a class="inline" href="mailto:info@pizzasupremebeing.com?subject=Website%20accessibility">email us about an accessibility issue</a> or call the shop. Please tell us which page you were on, what you were trying to do and how we can help.</p>
+ <p>Online ordering and checkout take place on <a class="inline" href="${square}">Square</a>. If you get stuck anywhere, <a class="inline" href="mailto:info@pizzasupremebeing.com?subject=Website%20accessibility">email us about an accessibility issue</a> or call the shop. Please tell us which page you were on, what you were trying to do and how we can help.</p>
  </div></section>
  ${checks}
  <div class="white-page"><div id="text-menu" tabindex="-1" class="wrap reading">
  <div class="heading-line"><h2>Text menu</h2></div>
  <nav class="jump-links" aria-label="Text menu sections">${menuLinks.replaceAll('href="#','href="#text-')}</nav>
  ${txtMenu}
- <div class="center-links">${btn(order,'Order Online')}<a class="inline heavy" href="#text-menu">Back to menu</a></div>
+ <div class="center-links">${btn(square,'Order on Square')}<a class="inline heavy" href="#text-menu">Back to menu</a></div>
  </div></div>`);
 
-const cateringURL=shop+'/catering#block-67688c353774c94dc59e';
-page('catering','Pizza Catering in Sacramento','Plan a party with 20-inch sourdough pizzas and salads. Estimate quantities for your group and request catering from Pizza Supreme Being.',
+page('catering','Pizza Catering in Sacramento','Feed a group with 20-inch sourdough pizzas from Pizza Supreme Being in Sacramento. Catering starts at five pies. See servings, salad trays and pickup options.',
  `<section class="cover texture"><div class="wrap split">
- <div>${ink('Catering')}<p>Five pies gets the party started. Each 20″ sourdough pizza comes in eight big slices. Figure about four people to a pie.</p>
- <div class="pair">${btn('#plan','Plan Your Order')}${btn('#request','Request Catering','white')}</div></div>
- <div class="pie-pile" aria-hidden="true">${stars}<img src="assets/cheese.webp" alt=""><img src="assets/gourmet-veggie.webp" alt=""><img src="assets/pepperoni.webp" alt="">${sign('party','Pizza party?')}</div>
+ <div>${ink('Catering')}<p>Catering starts at five pies. Each 20″ sourdough pizza comes in eight big slices. Figure about four people to a pie.</p>
+ <div class="pair">${btn(square,'Order on Square')}</div></div>
+ <div class="pie-pile" aria-hidden="true">${stars}<img src="assets/cheese-540.webp" alt=""><img src="assets/gourmet-veggie-540.webp" alt=""><img src="assets/pepperoni-540.webp" alt="">${sign('party','Pizza party?')}</div>
  </div></section>${checks}
- <div class="white-page"><section class="wrap planning" id="plan" aria-labelledby="plan-title">
+ <div class="white-page"><section class="wrap planning" aria-labelledby="plan-title">
  <div class="math"><h2 id="plan-title">Party math</h2>
- <p>Two slices per person is a good place to start. Got a few crust fiends on the guest list? Bump it up to three.</p>
- <div class="calculator" hidden>
- <label for="guests" class="heavy">How many people?</label>
- <div class="stepper"><button type="button" aria-label="One fewer guest" id="subtract">−</button><input inputmode="numeric" type="number" min="1" step="1" required id="guests" aria-describedby="estimate" value="24"><button type="button" aria-label="One more guest" id="add">+</button></div>
- <fieldset><legend class="heavy">Slices per person</legend>
- <div class="switches"><label><input type="radio" name="hunger" value="2" checked>2 slices</label><label><input type="radio" name="hunger" value="3">3 slices</label></div></fieldset>
- <fieldset class="delivery-type"><legend class="heavy">How will you get it?</legend>
- <div class="switches"><label><input type="radio" name="fulfillment" value="Pickup" checked>Pickup</label><label><input type="radio" name="fulfillment" value="Delivery">Delivery</label></div>
- <small>Delivery requires a $500 minimum catering order.</small></fieldset>
- <details class="mix"><summary>Choose your pies</summary>
- <p>Pick one flavor or split the order between two. If there’s an extra pie, it goes to your first pick.</p>
- ${[1,2].map(num=>`<label class="heavy" for="flavor${num}">${num===1?'First pick':'Second pick'}</label><select id="flavor${num}"><option value="">${num===1?'Decide later':'Just one flavor'}</option>${menu[0][3].filter(row=>row[2]!=null).map(row=>`<option value="${escape(row[0])}">${escape(row[0])}</option>`).join('')}</select>`).join('')}
- </details>
- <label class="salad"><input type="checkbox" id="salad"> Add salad for the group</label>
- <label id="salad-type" hidden>Salad choice<select id="variety"><option>Caesar</option><option>Wedge</option><option>Seasonal grain</option></select></label>
- </div>
+ <p>Five pies give you 40 slices. That’s two each for a crew of 20. Got a few crust fiends on the guest list? Allow three slices each.</p>
  <p>Caesar, wedge or seasonal grain salad costs $78 per tray. A tray feeds about six people.</p>
- <a class="inline heavy" href="menu/index.html#pizza">Check out the pies</a>
+ <a class="inline heavy" href="menu/index.html#pizza">See the pizza menu</a>
  </div>
- <div class="ticket" id="request">${slizSticker}<h3 class="heavy">Your pizza plan</h3>
- <div id="estimate" aria-live="polite" aria-atomic="true"><p>20 people, 5 pies, 40 slices.</p></div>
- <button type="button" id="copy-plan" hidden>Copy plan</button><span role="status" id="copied"></span>
- <p class="request-note">Copy your plan into the Message field on our form. Add your contact info, address, event date and Pacific time. We’ll send a quote within 48 hours.</p>
- ${btn(cateringURL,'Open Request Form')}<small class="helper">Please send catering questions through the form so the shop phone stays free.</small>
+ <div class="ticket">${slizSticker}<h3 class="heavy">14th &amp; O</h3>
+ <p>Picking up in Sacramento? Find us at 1425 14th St, Suite C. Check available pies and pickup times on Square.</p>
+ ${btn(square,'Order on Square')}
  </div></section></div>`);
 
 function framed(src,alt,label,link) {
@@ -262,12 +238,12 @@ function framed(src,alt,label,link) {
 }
 const contact = '<a class="heavy inline" href="tel:+19169175559">(916) 917-5559</a>';
 const questions = [
- ['Can I order a slice ahead?',`Slices are first come, first served at the counter. Want to order ahead? <a href="${order}">Order a whole pie online</a>.`],
+ ['Can I order a slice ahead?',`Slices are first come, first served at the counter. Want to order ahead? <a href="${square}">Order a whole pie online</a>.`],
  ['How do I get a whole square pie?',`Call ${contact} at least 24 hours in advance for a whole focaccia pan. For a single square, come by the shop.`],
  ['What happens if you sell out?',`When the dough runs out, we close up for the day. If you’re coming from across town late, give the shop a call before heading over.`],
- ['Feeding a group?',`Five pies or more? <a href="catering/index.html#plan">Plan your order</a> and use our catering form for requests.`]
+ ['Feeding a group?',`Each pie feeds about four people. See <a href="catering/index.html">catering details</a> for groups of 20 or more, or <a href="${square}">order on Square</a>.`]
 ];
-page('visit','Visit Us at 14th and O','Directions, shop hours and the phone number for Pizza Supreme Being in downtown Sacramento. Stop by for a slice at 14th and O.',
+page('visit','Hours & Directions | Downtown Sacramento','Directions, shop hours and the phone number for Pizza Supreme Being in downtown Sacramento. Stop by for a slice at 14th and O.',
  `<section class="cover texture"><div class="wrap split">
  <div>${ink('14th &amp; O')}
  <address>1425 14th St, Suite C<br>Sacramento, CA 95814</address>
@@ -291,7 +267,7 @@ const jobs = [
  ['Cashier & food runner','Talk people through today’s slices, take orders at the counter and get hot pies to the right hands.']
 ];
 const apply = 'mailto:work@pizzasupremebeing.com?subject='+encodeURIComponent('Pizza Supreme Being job application');
-page('careers','Careers in Sacramento','Learn about kitchen and counter jobs at Pizza Supreme Being and email a résumé with three references to the team.',
+page('careers','Pizza Shop Jobs in Sacramento','Learn about kitchen and counter jobs at Pizza Supreme Being and email a résumé with three references to the team.',
  `<section class="cover texture"><div class="wrap split"><div>
  ${ink('Careers')}<p>We’re an independent pizza shop at 14th &amp; O. If you like working with your hands, learning from the person next to you and eating pizza, we’d love to hear from you.</p>
  ${btn('#apply','How to Apply')}</div>
@@ -312,23 +288,27 @@ const products = [
  {name:'City of Trees Cropped Jersey',slug:'psb-city-of-trees-jersey',price:60,photos:[[2,'Front of the City of Trees jersey'],[4,'Back of the City of Trees jersey'],[5,'City of Trees jersey size chart']],copy:'A loose, boxy soccer jersey with a cropped hem, raglan sleeves and Sacramento camo. Number 14 is for the block we call home.',note:'Select your size in the shop. All jersey sales are final.'},
  {name:'PSB Dad Hat',slug:'psb-dad-hat',price:35,photos:[[3,'Black PSB dad hat with red embroidery']],copy:'Black cap, red embroidery and a relaxed fit. Dial it in with the adjustable metal buckle at the back.'}
 ];
-const pickupIDs = ['MGUKVFJRMBMO4WMOWK7N6MVV','X6KSGWGWZ6TRGSPHKK4IWMW2','6UVFBTPRGM6UBASVP7ABID7C','PCHYPPDPHFDL47245RNOE5UH'];
 products.forEach((p,i)=>{
  p.type=['plushie','plushie','jersey','hats'][i];
- p.pickup=square+'&item='+pickupIDs[i]+'#'+areas.merch;
  p.photo=photos[p.photos[0][0]];
+ p.alt=p.photos[0][1];
 });
 const productPath = p => 'merch/p/'+p.slug;
-const cart = '<a class="cart-link heavy" href="cart/index.html">Merch cart <span data-count></span></a>';
+const shelfCopy = {
+ merch:'Browse Pizza Supreme Being merch from Sacramento, including the City of Trees jersey, PSB dad hat and SLIZ pizza plushies. Check availability on Square.',
+ 'merch/plushie':'Meet the SLIZ pizza plushie and bag charm from Pizza Supreme Being in Sacramento. See photos and prices for both sizes.',
+ 'merch/jersey':'See the Sacramento City of Trees jersey from Pizza Supreme Being, with a boxy cropped fit, camo print and number 14 on the back.',
+ 'merch/hats':'See the black Pizza Supreme Being dad hat with red embroidery, a relaxed fit and an adjustable buckle. Check availability on Square.'
+};
 const gallery = (items) => `<ul class="products">${items.map(p=>`
-<li><a href="${local(productPath(p))}"><div class="product-shot"><img class="shop-img" src="${photos[p.photos[0][0]]}" alt=""><span class="price-tag" data-price="${p.price}">${money(p.price)}</span></div>
+<li><a href="${local(productPath(p))}"><div class="product-shot"><img class="shop-img" src="${p.photo}" alt="${escape(p.alt)}"><span class="price-tag" data-price="${p.price}">${money(p.price)}</span></div>
 <div class="product-name heavy">${p.name}</div></a></li>`).join('')}</ul>`;
 const shelves = [['merch','All merch'],['merch/plushie','Plushies'],['merch/jersey','Jersey'],['merch/hats','Hats']];
 for (const [route,label] of shelves){
  const visible = route==='merch'?products:products.filter(p=>route==='merch/'+p.type);
  const bar = shelves.map(([slug,text])=>`<a class="heavy" ${route===slug?'aria-current="page" ':''}href="${local(slug)}">${text}</a>`).join('');
- page(route,route==='merch'?'Merch':label+' • Merch','Shop PSB hats, jerseys and plushies for pickup in Sacramento or shipping from the merch store.',
- heading(route==='merch'?'Merch':label,`<div class="jump-links">${cart}</div>`, `<div class="merch-art" aria-hidden="true">${stars}${slizSticker}${sign('shop','Pizza forever')}</div>`)+
+ page(route,route==='merch'?'Merch':label+' • Merch',shelfCopy[route],
+ heading(route==='merch'?'Merch':label,`<div class="jump-links"><a href="${square}">Shop on Square</a></div>`, `<div class="merch-art" aria-hidden="true">${stars}${slizSticker}${sign('shop','Pizza forever')}</div>`)+
  `<div class="white-page racks"><div class="wrap">
  <nav class="shelves" aria-label="Merch categories">${bar}</nav>
  ${visible.length===1?`<div class="single-shelf">${gallery(visible)}<div><h2>${visible[0].name}</h2><p>${visible[0].copy}</p>${btn(local(productPath(visible[0])),route==='merch/jersey'?'Details & sizing':'View hat')}</div></div>`:gallery(visible)}
@@ -347,7 +327,7 @@ const jerseyGuide = `<details class="size-guide"><summary class="heavy">Jersey m
 for (const p of products){
  const [lead,alt]=p.photos[0];
  page(productPath(p),p.name,p.copy,
- `<div class="wrap trail"><a class="heavy inline" href="merch/index.html">All merch</a>${cart}</div>
+ `<div class="wrap trail"><a class="heavy inline" href="merch/index.html">All merch</a></div>
  <section class="wrap product-detail"><div>
  <div class="product-shot detail-shot"><img class="shop-img" id="main-img" src="${photos[lead]}" alt="${alt}"></div>
  ${p.photos.length>1?`<div class="angles" aria-label="Product views" role="group">${p.photos.map(([id,label],n)=>`<a href="${photos[id]}" data-label="${label}" aria-current="${n===0?'true':'false'}">${['Front','Back','Size chart'][n]}</a>`).join('')}</div>`:''}
@@ -355,72 +335,24 @@ for (const p of products){
  <h1 class="cooper">${p.name}</h1><p class="product-price" data-price="${p.price}">${money(p.price)}</p>
  <p>${p.copy}</p>${p.note?'<p>'+p.note+'</p>':''}
  ${p.type==='jersey'?`<a class="inline heavy" href="${photos[5]}" target="_blank" rel="noopener">Open full size chart</a>${jerseyGuide}`:''}
- <div class="buy-options">
- ${btn(escape(p.pickup),'Pick up with pizza')}
- ${btn(shop+'/'+productPath(p),'Ship to me','white')}</div>
- <small>Pick up through Square or order shipping from the PSB merch store. Choose your final options and check out there.</small>
- <form class="save-item" data-slug="${p.slug}" hidden>
- ${p.type==='jersey'?'<label>Size<select name="size"><option>S</option><option>M</option><option>L</option><option>XL</option></select></label>':''}
- <label>Qty<input type="number" name="quantity" value="1" required min="1" max="99" inputmode="numeric"></label>
- <button class="heavy" type="submit">Save to list +</button>
- <span role="status"></span></form></div></section>
+ <div class="buy-options">${btn(square,'Shop on Square')}</div>
+ </div></section>
  ${checks}
- <section class="white-page related"><div class="wrap"><h2>More merch</h2>${gallery(products.filter(item=>item!==p))}</div></section>`);
+ <section class="white-page related"><div class="wrap"><h2>More merch</h2>${gallery(products.filter(item=>item!==p))}</div></section>`,p);
 }
 
-page('cart','Merch Cart','Review your saved merch, check your shipping cart or pick up PSB gear with a pizza in Sacramento.',
- `<section class="cover texture basket-top"><div class="wrap">
- ${ink('Merch cart')}<p>Shopping for pickup or shipping? Each store has its own cart.</p>
- <div class="pair">${btn(shop+'/cart','Open shipping cart') }${btn(aisle('merch'),'Shop pickup on Square','white')}</div>
- </div></section>${checks}
- <div class="white-page"><div class="wrap saved">
- <section id="saved-list" hidden><h2>Your list</h2>
- <p>Keep your picks here while you shop. Open each item below and add it in the store to check out. Your list stays on this device.</p>
- <div class="saved-rows"></div><p class="heavy sum" aria-live="polite"></p></section>
- <div class="heading-line"><h2>Shop the collection</h2><a href="merch/index.html" class="inline heavy">All merch</a></div>
- ${gallery(products)}
- <script type="application/json" id="cart-data">${JSON.stringify(products.map(p=>({...p,ship:shop+'/'+productPath(p),url:'../'+local(productPath(p))})))}</script>
- </div></div>`);
-
-// Square offers one product selector per drink, even when there are multiple flavors.
-const onlineGroups = ['pizza','dips','salads','drinks'].map(id=>{
- const [name,,labels,rows]=menu[ids.indexOf(id)];
- const flavors=sections(name).filter(k=>menu[k][4].url);
- return `<section class="online-group" id="order-${id}"><h3 class="cooper">${id==='pizza'?'Whole pies':name}</h3>
- ${rows.filter(r=>r[7]).map(row=>{
- const amount=row[4]==='sausage-alla-vodka'?48:row[labels.length+1];
- return `<a href="${escape(row[7])}"><span>${escape(row[0])}${row[8]?'<small class="dish-credit">'+escape(row[8].label)+'</small>':''}</span><b>${money(amount)}</b></a>`
- }).join('')}
- ${flavors.map(k=>{
-   const [drink,,,variants,options]=menu[k];
-   return `<section class="online-flavors"><h4 class="heavy"><a href="${escape(options.url)}">${escape(drink)} <span>${money(variants[0][2])}</span></a></h4>
-   <ul>${variants.map(row=>`<li>${escape(row[0])}</li>`).join('')}</ul><small>Choose your flavor on Square.</small></section>`;
- }).join('')}
- ${id==='drinks'?`<div class="jump-links"><a href="${aisle('beer')}">Beer</a><a href="${aisle('wine')}">Wine</a></div>`:''}</section>`;
-});
-const orderQA=[
- ['How does pickup work?','Pick a time on Square and check it before paying. If we need to move your pickup, we’ll contact you about a new time or a refund. Once the order is ready at the agreed time, we can’t refund it.'],
- ['Who delivers my order?','Square assigns an independent courier. The courier sets the fees and takes responsibility for handling and timing once the order leaves our shop. We recommend pickup. Delivery orders can’t be refunded, including late or missed deliveries.'],
- ['Can I change my order?','We can’t change a paid order. Review your pies, add-ons, pickup or delivery details and time before checkout.'],
- ['Can I order slices or squares?',`Come by the <a href="visit/index.html">slice counter</a> for individual slices and squares. For a whole focaccia pan, call ${contact} at least 24 hours ahead.`],
- ['Ordering for a crowd?',`Our <a href="catering/index.html">catering planner</a> starts at five pies. Send the crew your plan for a quote.`]
-];
-page('order','Order Pizza Online','Choose your whole pie, sides, salad or drink. See pickup and delivery information for Pizza Supreme Being in Sacramento.',
- `<section class="cover texture order-cover"><div class="wrap split"><div>
- ${ink('Order pizza')}<p>Pick up at 14th &amp; O or choose delivery on Square. Just want a slice? Come say hi at the counter.</p>
- <div class="pair">${btn(square,'Start an order')}${btn('#online','Pick a pie','white')}</div>
- <div class="jump-links"><a href="#ordering-faq">Pickup &amp; delivery FAQ</a></div></div>
- <div class="order-art" aria-hidden="true">${stars}<img src="assets/pepperoni-tray.webp" alt=""><img src="assets/grape.webp" alt=""></div>
- </div></section>${checks}
- <div class="white-page"><div class="wrap online" id="online"><h2>Order by item</h2>
- <p>Choose an item to customize it on Square. Online prices are shown below. The shop has a <a class="inline heavy" href="menu/index.html">bigger menu</a> at the counter.</p>
- <nav class="jump-links" aria-label="Order categories"><a href="#order-pizza">Pies</a><a href="#order-dips">Dips</a><a href="#order-salads">Salads</a><a href="#order-drinks">Drinks</a><a href="merch/index.html">Merch</a></nav>
- <div class="online-list">${onlineGroups.join('')}</div>
- <div class="center-links">${btn(square,'Open Square menu')}</div></div></div>
- <section class="wrap visit-info ordering" id="ordering-faq"><div><h2>Before you order</h2>
- <p>Check your time and location before you pay. For the shortest trip from oven to table, pick up at the shop.</p>
- <a href="https://curbyourpickup.square.site/" class="inline heavy">Full ordering policies</a></div>
- <div class="questions">${orderQA.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`);
-const alias=join(root,'home','index.html');
-mkdirSync(dirname(alias),{recursive:true});
-writeFileSync(alias,'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=../index.html"><title>Pizza Supreme Being</title></head><body><main><h1><a href="../index.html">Pizza Supreme Being</a></h1></main></body></html>\n');
+// Old bookmarks go directly to the same storefront the buttons use.
+for (const [path,target,label] of [
+ ['order',square,'Order on Square'],['cart',square,'Shop on Square'],['home','../','Pizza Supreme Being']
+]){
+ const dest=join(root,local(path));
+ mkdirSync(dirname(dest),{recursive:true});
+ writeFileSync(dest,`<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta http-equiv="refresh" content="0;url=${target}">
+<title>${label}</title></head>
+<body><main><h1><a href="${target}">${label}</a></h1></main></body></html>
+`);
+}
+seo.writeFiles();

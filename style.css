@@ -219,7 +219,7 @@ footer .wrap{flex-direction:column}.footerlinks{justify-content:center;gap:14px 
 @media(min-width:701px) and (max-width:840px){.actions .btn{font-size:.86rem;padding-inline:14px}.actions{gap:12px}.split .btn{padding-inline:18px}}
 @media(min-width:1100px) and (max-height:790px){.hero-grid{width:87%;max-width:1200px;padding-block:44px 51px}}
 
-.wordmark{height:auto}.altmark .mark{width:82%}.feature-photo img{width:112%;height:112%;left:-6%;top:-6%;max-width:none}.logo .mark{width:100%}.note .extra{display:inline-flex}@media(max-width:850px){.note .extra{display:none}}
+.wordmark{height:auto}.altmark .mark{width:82%}.feature-photo img{width:112%;height:112%;left:-6%;top:-6%;max-width:none}.logo .mark{width:100%;height:auto}.note .extra{display:inline-flex}@media(max-width:850px){.note .extra{display:none}}
 .links [aria-current=page]{background:linear-gradient(transparent 54%,var(--green) 54%)}
 .visit :is(.inline,.address){text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:2px;border:none}
 .visit :is(.inline,.address):is(:hover,:focus-visible){background:var(--green)}

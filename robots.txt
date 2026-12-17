@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://teovesselarchive.github.io/psb/sitemap.xml
