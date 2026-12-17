@@ -95,7 +95,7 @@
 /* A single PSB wave, followed by an untimed choice before the game. */
 #roll-intro{min-height:100%;display:grid;place-items:center;padding:72px 20px 44px;position:relative}
 #roll-exit{position:absolute;top:max(14px,env(safe-area-inset-top));right:5%;font:900 32px/1 Arial;z-index:2}
-#roll-coin .psb-loader{width:min(77vw,80dvh,465px)}
+#roll-coin .psb-loader{width:min(70vw,68dvh,360px)}
 #roll-warning{background:#fff9e8;text-align:center;width:min(100%,500px);border:3px solid;border-radius:22px;box-shadow:6px 7px;padding:0 clamp(16px,5vw,38px) 15px}
 #roll-warning .roll-kicker{display:inline-block;transform:translateY(-50%) rotate(-4deg)}
 #roll-warning-title{font-size:clamp(2.1rem,8vw,3.4rem);text-wrap:balance;line-height:1;margin:0 0 16px;outline:none!important;box-shadow:none!important}

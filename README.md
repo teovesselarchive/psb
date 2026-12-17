@@ -4,7 +4,7 @@ Static HTML, CSS and vanilla JavaScript for the Sacramento shop. Open `index.htm
 
 ## Loading indicator
 
-When a visible photo, a requested pizza slide or a page navigation takes more than 800 ms, `loading.js` draws the extruded PSB wordmark on canvas. The three letters tilt and bounce in sequence without an extra asset request. Reduced motion keeps the indicator still and skips the arcade animation. Navigation never waits for an animation.
+When a visible photo, a requested pizza slide or a page navigation takes more than 800 ms, `loading.js` uses the transparent alternate Sacramento logo as a 3D mask. The artwork tilts and floats without a solid backing or an extra asset request. Reduced motion keeps the indicator still and skips the arcade animation. Navigation never waits for an animation.
 
 ## Pages
 
