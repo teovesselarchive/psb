@@ -304,7 +304,7 @@ page('careers','Pizza Shop Jobs in Sacramento','Learn about kitchen and counter 
  `<section class="cover texture"><div class="wrap split"><div>
  ${ink('Careers')}<p>We built this independent pizza shop from scratch at 14th &amp; O in Sacramento. If you share our DIY spirit and like working with your hands, we’d love to meet you.</p>
  ${btn('#apply','How to Apply')}</div>
- ${framed('instagram-Dgg5bmHAx1p','Al Pastor slice on a blue tray',sign('crew','Join the crew'))}
+ ${framed('pizza-at-the-oven','A freshly baked pizza coming out of the oven at Pizza Supreme Being',sign('crew','Join the crew'))}
  </div></section>${checks}
  <div class="white-page"><section class="wrap jobs"><h2>Jobs at PSB</h2>
  <div class="role-list">${jobs.map(([name,desc])=>`<article><h3 class="heavy">${name}</h3><p>${desc}</p></article>`).join('')}</div>

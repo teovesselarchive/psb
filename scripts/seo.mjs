@@ -83,7 +83,7 @@ export function createSEO({root,menu,images,ids,sections,dishTitle,square,instag
   const art = {
     menu:['heatwave','Heatwave sourdough pizza with hot coppa and fresh jalapeños'],
     visit:['instagram-store','Wings outside Pizza Supreme Being on 14th Street in Sacramento'],
-    careers:['instagram-Dgg5bmHAx1p','A slice of Al Pastor pizza on a blue tray'],
+    careers:['pizza-at-the-oven','A freshly baked pizza coming out of the oven at Pizza Supreme Being'],
     catering:['pepperoni','A whole pepperoni pizza from Pizza Supreme Being'],
     merch:['sliz','SLIZ pizza plushie'],
     'merch/plushie':['sliz-charm','SLIZ bag charm'],
