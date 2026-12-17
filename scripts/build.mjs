@@ -38,7 +38,12 @@ const mainSections = sections();
 const dishTitle = (i,name) => menu[i][4]?.item?.replace('{flavor}',name) || name;
 
 // Match internal links to the clean URLs in the canonical tags and sitemap.
-const publish = html => seo.version(html).replace(/href="((?:[\w.-]+\/)*)index\.html(?=["#])/g,(_,path)=>'href="'+(path||'./'));
+const publish = html => seo.version(html)
+ .replace(/<a\b[^>]*href="https:\/\/www\.instagram\.com\/[^"]*"[^>]*>/g,tag=>{
+   const clean = tag.replace(/\s(?:target|rel|title)="[^"]*"/g,'');
+   return clean.slice(0,-1)+' target="_blank" rel="noopener noreferrer" title="Open Instagram in a new tab">';
+ })
+ .replace(/href="((?:[\w.-]+\/)*)index\.html(?=["#])/g,(_,path)=>'href="'+(path||'./'));
 const seo = createSEO({root,menu,images,ids,sections,dishTitle,square,instagram,map,escape});
 
 function page(route,title,description,content,product) {

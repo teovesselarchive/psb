@@ -30,6 +30,9 @@ for (const path of readdirSync(root,{recursive:true}).filter(p=>p.endsWith('.htm
   assert.equal(matches(html,/<h1\b/g).length,1,path);
   assert.doesNotMatch(html,/&(?:amp;)?item=|(?:cart|order)\/index\.html|<form\b|id="cart-data"|id="copy-plan"/,path);
   for (const a of matches(html,/<a\b([^>]*>[\s\S]*?)<\/a>/g)) {
+    if (a.includes('href="https://www.instagram.com/')) {
+      assert.ok(a.includes('target="_blank"') && a.includes('rel="noopener noreferrer"'),path);
+    }
     const label=a.split('>').slice(1).join('>').replace(/<[^>]*>/g,'').trim();
     if (/^(?:order\b|shop on square)/i.test(label)) assert.ok(a.includes('href="'+order+'"'),path+' '+label);
   }
