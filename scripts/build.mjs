@@ -139,7 +139,7 @@ ${id==='salads'?`<p class="footnote" id="allergy">${caesarNote}</p>`:''}
 const fullMenu = `<div id="food-menu" class="menu-paper">
  <nav class="menu-jump" aria-label="Menu categories"><div class="wrap">${menuLinks}</div></nav>
  <div class="wrap all-food">${mainSections.map(items).join('\n')}
- <div class="center-links">${btn(square,'Order on Square')}${btn(local('catering'),'Catering','white')}<a href="#top" class="inline heavy">Back to top</a></div>
+ <div class="center-links">${btn(square,'Order Now')}${btn(local('catering'),'Catering','white')}<a href="#top" class="inline heavy">Back to top</a></div>
  </div></div>`;
 
 // Rebuild both views from the same dish rows. Keep the hero images first in the load queue.
@@ -218,13 +218,13 @@ page('accessibility','Accessibility and Text Menu','Get help with an order, cont
  <div class="heading-line"><h2>Text menu</h2></div>
  <nav class="jump-links" aria-label="Text menu sections">${menuLinks.replaceAll('href="#','href="#text-')}</nav>
  ${txtMenu}
- <div class="center-links">${btn(square,'Order on Square')}<a class="inline heavy" href="#text-menu">Back to menu</a></div>
+ <div class="center-links">${btn(square,'Order Now')}<a class="inline heavy" href="#text-menu">Back to menu</a></div>
  </div></div>`);
 
 page('catering','Pizza Catering in Sacramento','Feed a group with 20-inch sourdough pizzas from Pizza Supreme Being in Sacramento. Catering starts at five pies. See servings, salad trays and pickup options.',
  `<section class="cover texture"><div class="wrap split">
  <div>${ink('Catering')}<p>Catering starts at five pies. Each 20″ sourdough pizza comes in eight big slices. Figure about four people to a pie.</p>
- <div class="pair">${btn(square,'Order on Square')}</div></div>
+ <div class="pair">${btn(square,'Order Now')}</div></div>
  <div class="pie-pile" aria-hidden="true">${stars}<img src="assets/cheese-540.webp" alt=""><img src="assets/gourmet-veggie-540.webp" alt=""><img src="assets/pepperoni-540.webp" alt="">${sign('party','Pizza party?')}</div>
  </div></section>${checks}
  <div class="white-page"><section class="wrap planning" aria-labelledby="plan-title">
@@ -235,7 +235,7 @@ page('catering','Pizza Catering in Sacramento','Feed a group with 20-inch sourdo
  </div>
  <div class="ticket">${slizSticker}<h3 class="heavy">14th &amp; O</h3>
  <p>Picking up in Sacramento? Find us at 1425 14th St, Suite C. Check available pies and pickup times on Square.</p>
- ${btn(square,'Order on Square')}
+ ${btn(square,'Order Now')}
  </div></section></div>`);
 
 function framed(src,alt,label,link) {
@@ -392,7 +392,7 @@ policy('terms','Terms & Conditions','Website terms for Pizza Supreme Being in Sa
 
 // Old bookmarks go directly to the same storefront the buttons use.
 for (const [path,target,label] of [
- ['order',square,'Order on Square'],['cart',square,'Shop on Square'],['home','../','Pizza Supreme Being']
+ ['order',square,'Order Now'],['cart',square,'Shop on Square'],['home','../','Pizza Supreme Being']
 ]){
  const dest=join(root,local(path));
  mkdirSync(dirname(dest),{recursive:true});
