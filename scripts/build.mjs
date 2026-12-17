@@ -77,7 +77,7 @@ ${route==='menu'?modal+'\n'+menuData:''}
 </html>`;
  const dest = join(root,local(route));
  mkdirSync(dirname(dest),{recursive:true});
- const html = rendered.replace(/href="((?:(?:merch|menu|visit|catering|careers|accessibility|order|cart|home)\/(?:(?:p\/)?[^/]+\/)?)?index\.html)/g,'href="'+up+'$1')
+ const html = rendered.replace(/href="((?:(?:merch|menu|visit|catering|careers|accessibility|privacy|terms|order|cart|home)\/(?:(?:p\/)?[^/]+\/)?)?index\.html)/g,'href="'+up+'$1')
   .replaceAll('"assets/','"'+up+'assets/')
   .replaceAll(', assets/',', '+up+'assets/');
  writeFileSync(dest,publish(html).replace(/[ \t]+$/gm,'')+'\n');
@@ -198,7 +198,7 @@ page('accessibility','Accessibility and Text Menu','Get help with an order, cont
    <label>Underline links<input type="checkbox" data-pref="underline"></label>
    <label>Reduce motion<input type="checkbox" data-pref="motion" aria-describedby="motion-info"></label>
   </fieldset>
-  <p id="motion-info">Reduce motion turns off decorative animations. In River City Roll, the scenery stays still and the course moves more slowly.</p>
+  <p id="motion-info">Reduce motion turns off decorative animations. In River City Roll, the scenery stops scrolling and the course moves more slowly. Jumps and obstacles still move. You can also turn on Reduce motion before starting a run.</p>
  </div>
  <h2>Need a hand?</h2>
  <p>Call the shop for help reading the menu or placing an order. We’re at 1425 14th St, Suite C, Sacramento, open daily from 11 AM to 9:30 PM or until we sell out of dough.</p>
@@ -340,6 +340,50 @@ for (const p of products){
  ${checks}
  <section class="white-page related"><div class="wrap"><h2>More merch</h2>${gallery(products.filter(item=>item!==p))}</div></section>`,p);
 }
+
+function policy(route,title,description,body) {
+ page(route,title,description,`<article class="policy">
+ <div class="texture"><div class="wrap reading">${ink(escape(title))}
+ <p>Effective <time datetime="2026-12-16">December 16, 2026</time></p></div></div>
+ ${checks}
+ <div class="white-page"><div class="wrap reading">
+ ${body}
+ <h2>Changes and questions</h2>
+ <p>We’ll post updates here and change the effective date. For material changes, we’ll also post a notice on this site.</p>
+ <p>Contact Pizza Supreme Being at <a href="mailto:info@pizzasupremebeing.com">info@pizzasupremebeing.com</a> or ${contact}. You can also write to us at 1425 14th St, Suite C, Sacramento, CA 95814.</p>
+ </div></div></article>`);
+}
+
+policy('privacy','Privacy Policy','How Pizza Supreme Being handles website visits, Square orders, messages, display settings and River City Roll scores, and how to contact us about privacy.',`
+ <p>This policy covers Pizza Supreme Being’s website, including the menu and River City Roll, and explains what happens when you contact our Sacramento shop or follow a link to order.</p>
+ <h2>Browsing the site</h2>
+ <p>You can browse and play without an account. Our host, GitHub Pages, logs visitors’ IP addresses for security. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a> for details.</p>
+ <p>Our site code doesn’t set advertising cookies, load analytics or track you across websites. We don’t sell or share browsing data from this site for targeted advertising. The site behaves the same when your browser sends a Do Not Track signal.</p>
+ <h2>What stays on your device</h2>
+ <p>We use browser storage to remember your contrast, link and motion settings and your best River City Roll score. The game doesn’t send your score to us or publish a leaderboard. These entries can remain until you clear site data in your browser. Clearing it also resets your preferences and high score.</p>
+ <h2>Messages and applications</h2>
+ <p>If you email or call, we use the contact details and information you give us to answer your question or help with an order. If you apply for a job, we use your résumé and references to evaluate your application. Please get permission before sending someone’s contact details.</p>
+ <h2>Ordering through Square</h2>
+ <p>Order buttons open Square. You enter your selections and payment information there. Square processes your payment and may provide us with your name, contact information, order details, pickup time, delivery address and payment status so we can fulfill your order and help with issues.</p>
+ <p>Square and delivery providers handle information under their own policies. Read <a href="https://squareup.com/us/en/legal/general/privacy-no-account">Square’s customer privacy notice</a>. Other links, such as Instagram and Google Maps, also take you to sites with their own privacy practices.</p>
+ <h2>Access, retention and your choices</h2>
+ <p>Shop personnel and providers that support hosting, communications, payments or delivery may handle information for those purposes. We may also disclose information when required by law. How long we need records depends on the request, order, hiring process and applicable recordkeeping obligations.</p>
+ <p>To ask about information we hold, or request access, correction or deletion, contact us below. We may need to verify your identity. Some records may need to be kept by law. Please leave full card numbers and passwords out of your message.</p>`);
+
+policy('terms','Terms & Conditions','Website terms for Pizza Supreme Being in Sacramento, including menu availability, Square checkout, order support and the optional River City Roll arcade game.',`
+ <p>These terms cover your use of Pizza Supreme Being’s website and our optional arcade game. Please use the site lawfully and leave it available for everyone else.</p>
+ <h2>Menu and availability</h2>
+ <p>Our menu, prices, specials and hours can change. We may close early when the dough runs out. Counter prices can differ from online prices. “AQ” means we quote the price based on your selections. Catering portions are estimates.</p>
+ <p>Tell the shop about any food allergies before ordering. Menu descriptions may omit ingredients, and items prepared in a shared kitchen can come into contact with allergens. Call ${contact} if you have questions.</p>
+ <h2>Orders and payment</h2>
+ <p>Browsing our menu or catering page doesn’t place an order, reserve a pickup time or book an event. Online orders go through <a href="${square}">Square</a>. Check the items, total, applicable taxes and fees, location and timing there before paying. Look for your order confirmation.</p>
+ <p>For help with an order, contact the shop promptly with your order number. Changes, cancellation and refund options depend on the order, the terms shown at checkout and applicable law. For delivery issues, also check the support information on your receipt.</p>
+ <h2>River City Roll</h2>
+ <p>The game is free and optional. Scores are for bragging rights only. There’s no prize, discount or cash value.</p>
+ <p>The game includes fast scrolling and jumping. Choose Reduce motion before playing to slow the course and stop the scenery scrolling. Obstacles and jumps still move. Pause or close the game if you feel uncomfortable. You can use the entire menu and order without playing.</p>
+ <h2>Content and outside services</h2>
+ <p>The site’s artwork, photos, logos and game belong to Pizza Supreme Being or their respective owners. Please ask before using them commercially unless the law already permits your use. Don’t interfere with the website or attempt to access anyone else’s information.</p>
+ <p>External services have their own terms and policies. See our <a href="privacy/index.html">Privacy Policy</a> for details about site data and <a href="accessibility/index.html">Accessibility</a> for display settings and help. These terms don’t limit rights you have under applicable law.</p>`);
 
 // Old bookmarks go directly to the same storefront the buttons use.
 for (const [path,target,label] of [

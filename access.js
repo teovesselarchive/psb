@@ -1,4 +1,4 @@
-// Apply saved preferences on every page. The controls live on the Accessibility page.
+// Apply saved preferences on every page. The arcade and Accessibility page share the motion setting.
 (() => {
   const root = document.documentElement;
   const settings = document.querySelector('.access-inner');
@@ -11,7 +11,7 @@
       const system = key === 'motion' && motion.matches;
       const active = system || prefs[key] === true;
       root.classList.toggle(key === 'motion' ? 'reduce-motion' : 'more-' + key, active);
-      const box = settings?.querySelector('[data-pref="' + key + '"]');
+      const box = document.querySelector('[data-pref="' + key + '"]');
       if (box) {
         box.disabled = system;
         box.checked = active;

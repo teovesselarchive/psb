@@ -513,3 +513,14 @@ footer .design-credit{font-size:.93rem;display:inline-flex;align-items:center;ga
 .design-credit strong{border-bottom:1.5px solid;line-height:1.15}
 .design-credit:hover strong{background:var(--green)}
 @media(max-width:700px){footer .colophon{width:100%;flex-direction:column;flex-basis:auto}}
+
+.policies{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;font-size:.9rem}
+.policies a{display:inline-flex;align-items:center;min-height:32px;text-decoration:underline;text-underline-offset:3px}
+.policies a:hover{background:var(--green)}
+.policy .headline{font-size:clamp(2.55rem,8.4vw,6.3rem)}
+.policy .reading{max-width:810px}
+.policy h2{font-size:clamp(1.72rem,4.3vw,2.55rem);margin:1.4em 0 .4em}
+.policy p{max-width:67ch;font-size:1.1rem;line-height:1.6;margin-top:1em}
+.policy a{text-decoration:underline;text-underline-offset:3px}
+.policy .texture{padding-block:clamp(48px,7vw,94px)}
+@media print{.policy h1,.policy h2{color:black!important;text-shadow:none;break-after:avoid}}

@@ -1,6 +1,6 @@
 # Pizza Supreme Being
 
-Static HTML, CSS and vanilla JavaScript for the Sacramento shop. Open `index.html` or serve the root directory. The 14 public pages, legacy redirects and a custom error page are checked in. There are no runtime dependencies, package installs or build steps for hosting. Relative links work at the domain root, under a GitHub project path and in local file previews with JavaScript enabled.
+Static HTML, CSS and vanilla JavaScript for the Sacramento shop. Open `index.html` or serve the root directory. The 16 public pages, legacy redirects and a custom error page are checked in. There are no runtime dependencies, package installs or build steps for hosting. Relative links work at the domain root, under a GitHub project path and in local file previews with JavaScript enabled.
 
 ## Loading indicator
 
@@ -23,7 +23,7 @@ Open the homepage at `#arcade`, tap Big Sliz by the featured pie, or use Play No
 
 A standard round lasts 48 seconds. You get three lives, 50 points per obstacle cleared and 100 points per slice. Every fifth consecutive slice is worth 250. Finishing adds 500 points per remaining life. High scores stay in the current browser. There are no prizes or redemptions.
 
-The scene and physics run locally in `arcade.js` while the dialog is open. Optional sound includes a low jump cue. Changing tabs pauses a run. Reduced motion slows the course, holds the scenery still and omits decorative motion. The controls and scoreboard are HTML. The canvas game still relies on timing and sight.
+The scene and physics run locally in `arcade.js` while the dialog is open. Optional sound includes a low jump cue. Changing tabs pauses a run. The game includes a motion notice and a Reduce motion checkbox linked to the site setting. Reduced motion slows the course, holds the scenery still and omits decorative motion. The controls and scoreboard are HTML. The canvas game still relies on timing and sight.
 
 ## Update content
 
@@ -37,6 +37,7 @@ The scene and physics run locally in `arcade.js` while the dialog is open. Optio
 - Check seasonal items, current pricing, opening hours, merch availability and catering rules with the shop.
 - Check Square pickup times and the options for large orders directly with the shop. Do not add item IDs, category fragments, a local cart or a second order form.
 - All product photographs, food, shop and Instagram photos and branding are hosted in `assets/`. Use candid shop and product photos, including ones with people in the background. Avoid individual employee spotlights, portraits and staff names. The eight original pizza labels are scans of the shop’s handwritten tape. Preserve those scans. The `sign()` helper uses custom paths in `scripts/lettering.mjs`. The build renders these as `assets/ink-*.svg` and `pages.css` layers them over the tape texture. New prices fall back to text until new lettering is drawn. The brand tagline stays in SignPainter. The SVG filters at the top of the homepage and menu calibrate the eight tape scans in sRGB. The carousel preloads adjacent photos and labels, then commits each pair together.
+- Review privacy and terms when hosting, data collection, ordering or game behavior changes. Both pages are generated from scripts/build.mjs.
 - The default public root is `https://teovesselarchive.github.io/psb/`. For a domain cutover, run `PSB_SITE_URL=https://www.pizzasupremebeing.com/ node scripts/build.mjs` with the confirmed destination and keep that setting for future builds. Use `node scripts/check.mjs` to verify the generated site. Publish the generated files together so canonicals, sharing images, structured data, error page and the page/image sitemap all use the same origin.
 - Serve `robots.txt` at the new host root. A project under a GitHub Pages subdirectory has no control over the host’s root robots file. Verify the domain in Google Search Console, submit `/sitemap.xml` and inspect the homepage, menu, catering and visit URLs. Confirm old links and redirect aliases at the production host. Test on a phone.
 

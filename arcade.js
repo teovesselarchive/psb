@@ -805,7 +805,7 @@ $('close').onclick=close;
 pause.onclick=hold;
 action.onclick=activate;
 canvas.addEventListener('pointerdown',e=>{
-  if(e.isPrimary&&e.button===0){e.preventDefault();activate()}
+  if(state==='playing'&&e.isPrimary&&e.button===0){e.preventDefault();activate()}
 });
 game.addEventListener('keydown',e=>{
   if(e.altKey||e.ctrlKey||e.metaKey)return;
@@ -822,7 +822,7 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden){hold();audio?.suspend()}else if(game.open&&!muted)audio?.resume()
 });
 window.addEventListener('resize',resize);
-document.addEventListener('psb-motion',resize);
+document.addEventListener('psb-motion',()=>{if(calm())particles=[];resize()});
 motion.addEventListener('change',resize);
 sprite.addEventListener('load',()=>{if(game.open)draw()});
 for(const entry of document.querySelectorAll('[data-arcade]')){

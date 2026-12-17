@@ -102,4 +102,12 @@
     <loc>https://teovesselarchive.github.io/psb/merch/p/psb-dad-hat/</loc>
     <image:image><image:loc>https://teovesselarchive.github.io/psb/assets/dad-hat.webp</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://teovesselarchive.github.io/psb/privacy/</loc>
+    <image:image><image:loc>https://teovesselarchive.github.io/psb/assets/social.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://teovesselarchive.github.io/psb/terms/</loc>
+    <image:image><image:loc>https://teovesselarchive.github.io/psb/assets/social.jpg</image:loc></image:image>
+  </url>
 </urlset>
