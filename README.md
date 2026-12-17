@@ -4,7 +4,7 @@ Static HTML, CSS and vanilla JavaScript for the Sacramento shop. Open `index.htm
 
 ## Loading indicator
 
-When a visible photo, a requested pizza slide or a page navigation takes more than 800 ms, `loading.js` displays a nonblocking 3D token. Both faces use a small embedded copy of `assets/psb-sacramento-stamp.webp`. The edge is made of 48 CSS panels. The token stays still when reduced motion is enabled. Navigation never waits for an animation to finish.
+When a visible photo, a requested pizza slide or a page navigation takes more than 800 ms, `loading.js` draws the extruded PSB wordmark on canvas. The three letters tilt and bounce in sequence without an extra asset request. Reduced motion keeps the indicator still and skips the arcade animation. Navigation never waits for an animation.
 
 ## Pages
 

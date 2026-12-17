@@ -292,30 +292,10 @@ footer .wrap{justify-content:center}
  .pizza-grid .dish-credit{font-size:.67rem}
 }
 
-/* A double-sided PSB token. Keep it out of the layout and let taps pass through. */
+/* The three-dimensional mark fits over the pending media without moving it. */
 .dishshot,.soda-cutouts{position:relative}
-.psb-loader{display:block;position:absolute;left:50%;top:50%;z-index:7;font-size:clamp(75px,8vw,108px);width:1em;height:1em;transform:translate(-50%,-50%) rotate(-8deg);pointer-events:none;user-select:none}
-body>.psb-loader,dialog>.psb-loader{position:fixed;z-index:60;font-size:clamp(104px,12vw,152px)}
-.psb-loader::before{content:"";position:absolute;bottom:0;left:22%;width:56%;height:6%;background:#17122435;filter:blur(3px);border-radius:50%}
-.psb-perspective,.psb-token{display:block;position:absolute;inset:0}
-.psb-perspective{perspective:4em;transform:scaleY(.8)}
-.psb-token{transform-style:preserve-3d;animation:psb-turn 2.1s linear infinite}
-.psb-token::before,.psb-token::after{
- content:"";position:absolute;inset:0;border-radius:50%;box-sizing:border-box;
- border:.022em solid #12100e;box-shadow:inset 0 .02em #fff8,inset 0 -.02em #0002;
- background:var(--stamp) center/121% 151% no-repeat,linear-gradient(148deg,#fff8,transparent 42%,#1111),#cdee00;
- backface-visibility:hidden;transform:translateZ(.06em)
-}
-.psb-token::after{background-color:#74bcf6;transform:rotateY(180deg) translateZ(.06em)}
-.psb-token>i{
- position:absolute;left:46.5%;top:44%;width:7%;height:12%;
- transform:rotateZ(var(--angle)) translateY(-.497em) rotateX(90deg);
- background:linear-gradient(#101010 14%,#f9ffe3 14% 26%,#91a200 26% 80%,#101010 80%);
- box-shadow:inset .012em 0 #0a0a0966;backface-visibility:hidden
-}
-@keyframes psb-turn{
- from{transform:rotateX(-10deg) rotateY(0)}
- to{transform:rotateX(-10deg) rotateY(360deg)}
-}
-@media(prefers-reduced-motion:reduce){.psb-token{animation:none}}
+.psb-loader{position:absolute;left:50%;top:50%;z-index:7;display:grid;place-items:center;width:min(75%,180px);aspect-ratio:100/56;transform:translate(-50%,-50%);pointer-events:none;user-select:none;font:900 2rem var(--cooper)}
+.psb-loader canvas{display:block;width:100%;height:100%}
+.psb-loader::before{content:"";position:absolute;bottom:6%;left:16%;width:68%;height:5%;background:#13142842;filter:blur(4px);border-radius:50%}
+body>.psb-loader,dialog>.psb-loader{position:fixed;z-index:60;width:min(65vw,265px)}
 @media print{.psb-loader{display:none}}

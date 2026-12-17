@@ -790,7 +790,7 @@ function activate(){
 function hold(){
   if(state==='playing'&&game.open)setState('paused')
 }
-// The arcade borrows the shop token, without triggering the network wait indicator.
+// The arcade uses the animated PSB wordmark, without triggering the network wait indicator.
 const intro=$('intro'),coin=$('coin'),warning=$('warning'),frameUI=game.querySelector('.roll-frame');
 const setting=$('motion'),label=setting.closest('label'),motionRow=label.parentElement;
 let introTimer;
