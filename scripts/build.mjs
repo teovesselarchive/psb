@@ -295,24 +295,33 @@ page('visit','Hours & Directions | Downtown Sacramento','Directions, shop hours 
  </div><div class="center-links"><a class="heavy inline" href="${instagram}">@pizzasupremebeing</a></div></div>`);
 
 const jobs = [
- ['Baker & pizza maker','Start with the dough. Bake bread, stretch pies and run the oven through the rush.'],
- ['Dishwasher & prep','Help get ingredients ready for service and keep clean pans, plates and tools moving through the kitchen.'],
- ['Cashier & food runner','Talk people through today’s slices, take orders at the counter and get hot pies to the right hands.']
+ ['Baker & pizza maker','Mix and portion the dough, bake the bread and stretch the pies. During service, you’ll run the oven and keep an eye on every crust.'],
+ ['Dishwasher & prep','Prep ingredients, wash dishes and keep the kitchen clean. Make sure the crew has clean pans and equipment ready for the next order.'],
+ ['Cashier & food runner','Welcome people in, walk them through the slices at the counter and take orders. Get each pie to the right table while it’s hot.']
 ];
 const apply = 'mailto:work@pizzasupremebeing.com?subject='+encodeURIComponent('Pizza Supreme Being job application');
 page('careers','Pizza Shop Jobs in Sacramento','Learn about kitchen and counter jobs at Pizza Supreme Being and email a résumé with three references to the team.',
  `<section class="cover texture"><div class="wrap split"><div>
- ${ink('Careers')}<p>We’re an independent pizza shop at 14th &amp; O. If you like working with your hands, learning from the person next to you and eating pizza, we’d love to hear from you.</p>
+ ${ink('Careers')}<p>We built this independent pizza shop from scratch at 14th &amp; O in Sacramento. If you share our DIY spirit and like working with your hands, we’d love to meet you.</p>
  ${btn('#apply','How to Apply')}</div>
  ${framed('instagram-Dgg5bmHAx1p','Al Pastor slice on a blue tray',sign('crew','Join the crew'))}
  </div></section>${checks}
- <div class="white-page"><section class="wrap jobs"><h2>Inside PSB</h2>
- <p>We offer flexible schedules, a 401(k) and a chance to learn every day. And yes, there’s pizza.</p>
+ <div class="white-page"><section class="wrap jobs"><h2>Jobs at PSB</h2>
  <div class="role-list">${jobs.map(([name,desc])=>`<article><h3 class="heavy">${name}</h3><p>${desc}</p></article>`).join('')}</div>
  </section></div>
+ <section class="texture access-top"><div class="wrap jobs">
+ <h2>Why work with us?</h2>
+ <p>Whether you’re stretching your first pie or you’ve spent years at the oven, you’ll learn hands-on with a small crew that looks out for each other.</p>
+ <p>We offer flexible schedules, a 401(k) and, of course, pizza.</p>
+ </div></section>
  <section class="apply" id="apply"><div class="wrap">
- <div><h2>Say hello</h2><p>Email your résumé and three references to <a href="${apply}">work@pizzasupremebeing.com</a>. Let us know which role you’re interested in.</p></div>
- ${btn(apply,'Apply by Email','white')}</div></section>`);
+ <div><h2>How to apply</h2><p>Email your <strong>résumé and three references</strong> to <a href="${apply}">work@pizzasupremebeing.com</a>. Let us know which role you’re interested in.</p></div>
+ ${btn(apply,'Apply by Email','white')}</div></section>
+ <section class="white-page"><div class="wrap jobs">
+ <h2>Shop hours</h2>
+ <p>Open daily from 11 AM to 9:30 PM. We close early if we run out of dough.</p>
+ <div class="jump-links">${contact}<a href="visit/index.html">Visit us at 14th &amp; O</a></div>
+ </div></section>`);
 
 const photos = ['sliz-charm','sliz','jersey','dad-hat','jersey-back','jersey-detail'].map(key=>'assets/'+key+'.webp');
 const products = [
