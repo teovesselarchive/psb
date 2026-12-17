@@ -40,6 +40,16 @@ for (const path of readdirSync(root,{recursive:true}).filter(p=>p.endsWith('.htm
   assert.ok(!titles.has(title)&&!descriptions.has(desc),path);
   titles.add(title); descriptions.add(desc);
   const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph'];
+  const page=graph.find(node=>node['@id']===url+'#webpage');
+  assert.equal(page.url,url);
+  assert.ok(html.includes('property="og:image" content="'+page.primaryImageOfPage.url+'"'));
+  for(const part of page.hasPart||[]) assert.ok(html.includes('id="'+new URL(part.url).hash.slice(1)+'"'),path);
+  for(const crumb of page.breadcrumb?.itemListElement||[]) assert.ok(entries.includes(crumb.item),crumb.item);
+  for(const img of matches(html,/<img\b([^>]*)>/g)) {
+    assert.match(img,/\balt="/,path);
+    assert.ok(!(img.includes('loading="lazy"') && img.includes('fetchpriority="high"')),path);
+    if(img.includes('class="round"')) assert.match(img,/-360.webp 360w, [^"]+-540.webp 540w"/,path);
+  }
   const restaurant=graph.find(e=>e['@type']==='Restaurant');
   assert.equal(restaurant.potentialAction.target,order);
   assert.equal(restaurant.menu,base+'menu/');

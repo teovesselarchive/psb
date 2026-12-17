@@ -38,6 +38,7 @@ export function createSEO({root,menu,images,ids,sections,dishTitle,square,instag
     },
     priceRange:'$'+Math.min(...piePrices)+'–$'+Math.max(...piePrices)+' per whole pie',
     hasMenu:menuRef,menu:menuURL,
+    currenciesAccepted:'USD',
     potentialAction:{'@type':'OrderAction',target:square,name:'Order on Square'}
   };
   const site = {'@type':'WebSite',...website,name:brand,url:base.href,publisher:business,inLanguage:'en-US'};
@@ -50,7 +51,7 @@ export function createSEO({root,menu,images,ids,sections,dishTitle,square,instag
   const menuImages = new Set();
   function menuSection(i) {
     const [name,note,labels,rows,options={}] = menu[i];
-    const block = {'@type':'MenuSection',name,url:menuURL+'#'+ids[i],description:note||undefined};
+    const block = {'@type':'MenuSection','@id':menuURL+'#'+ids[i],name,url:menuURL+'#'+ids[i],description:note||undefined};
     if (rows.length) block.hasMenuItem = rows.map((row,j)=>{
       const [dish,desc,,,key,whole,slice] = row;
       const title = dishTitle(i,dish).replace(/\*$/,'');
@@ -58,7 +59,7 @@ export function createSEO({root,menu,images,ids,sections,dishTitle,square,instag
       const photos = [whole,slice].filter(Boolean).map(id=>abs(images[id]));
       photos.forEach(src=>menuImages.add(src));
       const item = {
-        '@type':'MenuItem',name:title,url,
+        '@type':'MenuItem','@id':url,name:title,url,
         description:[desc,options.choices?.[key]?.join(' or '),options.special===dish?'Special':'',row[8]?.label].filter(Boolean).join(' ')||undefined,
         image:photos.length ? photos : undefined
       };
@@ -79,7 +80,7 @@ export function createSEO({root,menu,images,ids,sections,dishTitle,square,instag
     if (children.length) block.hasMenuSection=children.map(menuSection);
     return block;
   }
-  const foodMenu = {'@type':'Menu',...menuRef,name:brand+' Menu',url:menuURL,inLanguage:'en-US',hasMenuSection:sections().map(menuSection)};
+  const foodMenu = {'@type':'Menu',...menuRef,name:brand+' Menu',url:menuURL,provider:business,inLanguage:'en-US',hasMenuSection:sections().map(menuSection)};
   const art = {
     menu:['heatwave','Heatwave sourdough pizza with hot coppa and fresh jalapeños'],
     visit:['instagram-store','Wings outside Pizza Supreme Being on 14th Street in Sacramento'],
@@ -109,12 +110,19 @@ export function createSEO({root,menu,images,ids,sections,dishTitle,square,instag
     const page = {
       '@type':product?'ItemPage':route==='menu'||route.startsWith('merch')?'CollectionPage':route==='visit'?'ContactPage':'WebPage',
       '@id':url+'#webpage',url,name:title,description,inLanguage:'en-US',
-      isPartOf:website,about:business,primaryImageOfPage:{'@type':'ImageObject',url:image}
+      isPartOf:website,about:business,primaryImageOfPage:{'@type':'ImageObject',url:image,caption:alt}
     };
     const graph=[site,restaurant,page];
+    if(route!=='menu') graph.push({'@type':'Menu',...menuRef,name:brand+' Menu',url:menuURL});
+    if(route==='careers') {
+      page.hasPart=[['roles','Pizza shop jobs in Sacramento'],['apply','How to apply']].map(([id,name])=>({
+        '@type':'WebPageElement',name,url:url+'#'+id
+      }));
+    }
     if (route) {
       const crumbs=[crumb(brand,base.href)];
       if (route.startsWith('merch/')) crumbs.push(crumb('Merch',abs('merch/')));
+      if(product) crumbs.push(crumb(({plushie:'Plushies',jersey:'Jersey',hats:'Hats'})[product.type],abs('merch/'+product.type+'/')));
       crumbs.push(crumb(label,url));
       page.breadcrumb={'@type':'BreadcrumbList',itemListElement:crumbs.map((data,i)=>({'@type':'ListItem',position:i+1,...data}))};
     }
@@ -128,7 +136,7 @@ export function createSEO({root,menu,images,ids,sections,dishTitle,square,instag
       areaServed:{'@type':'City',name:'Sacramento'}
     };
     if (product) page.mainEntity={
-      '@type':'Product',name:product.name,description:product.copy,image,url,
+      '@type':'Product',name:product.name,description:product.copy,image:product.gallery.map(abs),url,
       brand:{'@type':'Brand',name:brand},
       offers:{'@type':'Offer',price:product.price,priceCurrency:'USD',seller:business,url:square}
     };
@@ -147,6 +155,7 @@ export function createSEO({root,menu,images,ids,sections,dishTitle,square,instag
 <meta property="og:title" content="${escape(title)}">
 <meta property="og:description" content="${escape(description)}">
 <meta property="og:image" content="${image}">
+<meta property="og:image:type" content="${image.endsWith('.jpg')?'image/jpeg':'image/webp'}">
 <meta property="og:image:alt" content="${escape(alt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${escape(title)}">

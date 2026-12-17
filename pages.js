@@ -3,6 +3,7 @@
 
 if ($('.pizza-grid')) {
   let slice = 0;
+  const candidates = new Map($$('.round').map(img=>[img,img.srcset]));
   const picker = $('.size-picker');
   picker.hidden = false;
   const modes = $$('.size-picker button');
@@ -14,7 +15,7 @@ if ($('.pizza-grid')) {
       for (const image of $$('.round')) {
         const { pie, slice, name } = image.dataset;
         if (mode) image.removeAttribute('srcset');
-        else image.srcset = pie.replace('.webp','-540.webp')+' 540w, '+pie+' 1190w';
+        else image.srcset = candidates.get(image);
         image.src = mode ? slice : pie;
         image.alt = name + (mode ? ' pizza slice' : ' sourdough pizza');
       }
@@ -28,20 +29,26 @@ if ($('.pizza-grid')) {
   const links = $$('.menu-jump a');
   const sections = links.map(link => $(link.hash));
   const sticky = $('.menu-jump');
+  let active=-1, scheduled=false;
   function updateSection() {
+    scheduled=false;
     const cutoff = $('header').offsetHeight + sticky.offsetHeight + 85;
     let current = 0;
     sections.forEach((section, i) => {
       if (section.getBoundingClientRect().top <= cutoff) current = i;
     });
     if (window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2) current = links.length-1;
+    if(current===active)return;
+    active=current;
     links.forEach((a,i) => {
       if (current === i) a.setAttribute('aria-current','location');
       else a.removeAttribute('aria-current');
     });
   }
   updateSection();
-  window.addEventListener('scroll',updateSection,{passive:true});
+  window.addEventListener('scroll',()=>{
+    if(!scheduled){scheduled=true;requestAnimationFrame(updateSection)}
+  },{passive:true});
   window.addEventListener('resize',updateSection);
 }
 

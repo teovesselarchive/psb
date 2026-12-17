@@ -14,14 +14,6 @@ const feature=$('.feature'), dialog=$('#item'), heroFallback=$('#pie')?.getAttri
 const price=n=>n==null?'—':typeof n==='string'?n:'$'+(Number.isInteger(n)?n:n.toFixed(2));
 const ui=(tag,cl,content)=>{const el=document.createElement(tag);if(cl)el.className=cl;if(content!==undefined)el.textContent=content;return el};
 document.documentElement.classList.add('js');
-const grain=document.createElement('canvas');grain.width=grain.height=150;
-const ctx=grain.getContext('2d');
-if(ctx){
-const pix=ctx.createImageData(150,150);
-for(let i=0;i<pix.data.length;i+=4){let shade=Math.floor(Math.random()*256);pix.data[i]=pix.data[i+1]=pix.data[i+2]=shade;pix.data[i+3]=255}
-ctx.putImageData(pix,0,0);
-document.documentElement.style.setProperty('--grain','url('+grain.toDataURL()+')');
-}
 function nav(open){
  $('header').classList.toggle('open',open);
  const t=$('.nav-button');t.setAttribute('aria-expanded',String(open));t.setAttribute('aria-label',open?'Close navigation':'Open navigation')
@@ -126,7 +118,7 @@ function prepare(i) {
   return task;
 }
 function warmNeighbors(){
-  if (navigator.connection?.saveData) return;
+  if (navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType||'')) return;
   prepare(wrap(slide+1));
   prepare(wrap(slide-1));
 }
@@ -207,8 +199,10 @@ function mount(){
  slide=0;available=menu[0][3].map((r,i)=>i).filter(i=>i===0||assets[menu[0][3][i][5]]);
  $('.feature-nav').hidden=available.length<2;
  cache.set(0, Promise.resolve({image:$('#pie'),label:$('#tape img'),name:menu[0][3][available[0]][0]}));
- if ($('#pie').complete) warmNeighbors();
- else $('#pie').addEventListener('load',warmNeighbors,{once:true});
+ // Wait for interaction before downloading any additional carousel photos.
+ for (const event of ['pointerdown','focusin']) {
+   feature.addEventListener(event,warmNeighbors,{once:true,passive:true});
+ }
  const p=$('#party-photo'),img=p.querySelector('img');
  img.onerror=()=>{img.onerror=null;p.classList.add('noimage');img.src=assets[4]||assets[1]||heroFallback;img.alt='Pizza Supreme Being pizza'};
  if(assets.party){img.src=assets.party;p.classList.remove('noimage')}

@@ -76,9 +76,9 @@ ${content}
 ${checks}
 ${common(foot)}
 ${route==='menu'?modal+'\n'+menuData:''}
-<script src="${up}access.js?v=2"></script>
-<script src="${up}shop.js?v=9"></script>
-<script src="${up}pages.js?v=5"></script>
+<script defer src="${up}access.js?v=2"></script>
+<script defer src="${up}shop.js?v=9"></script>
+<script defer src="${up}pages.js?v=5"></script>
 </body>
 </html>`;
  const dest = join(root,local(route));
@@ -119,7 +119,7 @@ function dishCards(i) {
   const anchor = seo.anchor(i,j);
   const special = key==='al-pastor' || name===options.special;
   const choices = options.choices?.[key];
-  const pic = grid && id ? `<span class="pizza-art"><img class="round" loading="${j<4?'eager':'lazy'}" width="500" height="500" src="${images[id]}" srcset="${images[id].replace('.webp','-540.webp')} 540w, ${images[id]} 1190w" sizes="(max-width: 340px) 85vw, (max-width: 850px) 44vw, (max-width: 1050px) 30vw, 265px" data-name="${escape(name)}" data-pie="${images[id]}" data-slice="${images[slice]}" alt="${escape(name)} sourdough pizza"><img class="name-tape" loading="lazy" src="${images['t-'+key]}" alt=""></span>`:'';
+  const pic = grid && id ? `<span class="pizza-art"><img class="round" loading="${j<2?'eager':'lazy'}" width="500" height="500" src="${images[id]}" srcset="${images[id].replace('.webp','-360.webp')} 360w, ${images[id].replace('.webp','-540.webp')} 540w" sizes="(max-width: 340px) 85vw, (max-width: 850px) 44vw, (max-width: 1050px) 30vw, 265px" data-name="${escape(name)}" data-pie="${images[id]}" data-slice="${images[slice]}" alt="${escape(name)} sourdough pizza"><img class="name-tape" loading="lazy" src="${images['t-'+key]}" alt=""></span>`:'';
   return `<li><article class="dish" id="${escape(anchor)}">
 ${pic}
 <${tag} class="heavy">${escape(name)}${special?'<span class="special">Special</span>':''}</${tag}>
@@ -190,9 +190,9 @@ ${seo.head('', 'Pizza Supreme Being | Sourdough Pizza in Sacramento, CA', 'Grab 
 <!-- /seo -->`);
 writeFileSync(join(root,'index.html'),publish(front));
 
-page('menu','Sacramento Pizza Menu & Prices','See slice and whole pie prices at Pizza Supreme Being in Sacramento. Browse sourdough pizzas, focaccia squares, wings, salads, dips, shakes and drinks.',
+page('menu','Sacramento Pizza Menu & Prices','See prices for sourdough pizza by the slice or whole pie at Pizza Supreme Being in Sacramento. Browse focaccia squares, wings, salads and shakes.',
  heading('The Menu',`<p>Whole pies online. Slices at 14th &amp; O in Sacramento. When the dough goes, so do we.</p>`,
- `<div class="menu-art" aria-hidden="true">${stars}<img class="big-pie" src="assets/heatwave-540.webp" alt=""><img class="menu-label" src="assets/tape-heatwave.webp" alt=""></div>`)+fullMenu);
+ `<div class="menu-art" aria-hidden="true">${stars}<img class="big-pie" fetchpriority="high" src="assets/heatwave-540.webp" alt=""><img class="menu-label" src="assets/tape-heatwave.webp" alt=""></div>`)+fullMenu);
 
 function textItems(i) {
  const grouped=flavorList(i,true);
@@ -267,7 +267,7 @@ page('catering','Pizza Catering in Sacramento','Feed a group with 20-inch sourdo
  </div></section></div>`);
 
 function framed(src,alt,label,link) {
- return `<figure class="portrait-photo">${link?'<a href="'+link+'">':''}<img class="picture" src="assets/${src}.webp" alt="${alt}">${link?'</a>':''}${label}</figure>`;
+ return `<figure class="portrait-photo">${link?'<a href="'+link+'">':''}<img class="picture" fetchpriority="high" ${src==='pizza-at-the-oven'?'width="840" height="1260" srcset="assets/pizza-at-the-oven-600.webp 600w, assets/pizza-at-the-oven.webp 840w" sizes="(max-width: 450px) 82vw, (max-width:850px) 355px, 405px"':'width="480" height="640"'} src="assets/${src}.webp" alt="${alt}">${link?'</a>':''}${label}</figure>`;
 }
 const contact = '<a class="heavy inline" href="tel:+19169175559">(916) 917-5559</a>';
 const questions = [
@@ -300,13 +300,13 @@ const jobs = [
  ['Cashier & food runner','Welcome people in, walk them through the slices at the counter and take orders. Get each pie to the right table while it’s hot.']
 ];
 const apply = 'mailto:work@pizzasupremebeing.com?subject='+encodeURIComponent('Pizza Supreme Being job application');
-page('careers','Pizza Shop Jobs in Sacramento','Learn about kitchen and counter jobs at Pizza Supreme Being and email a résumé with three references to the team.',
+page('careers','Pizza Shop Jobs in Sacramento','Explore pizza maker, prep and cashier roles at Pizza Supreme Being in downtown Sacramento. See benefits and how to apply by email with three references.',
  `<section class="cover texture"><div class="wrap split"><div>
  ${ink('Careers')}<p>We built this independent pizza shop from scratch at 14th &amp; O in Sacramento. If you share our DIY spirit and like working with your hands, we’d love to meet you.</p>
  ${btn('#apply','How to Apply')}</div>
  ${framed('pizza-at-the-oven','A freshly baked pizza coming out of the oven at Pizza Supreme Being',sign('crew','Join the crew'))}
  </div></section>${checks}
- <div class="white-page"><section class="wrap jobs"><h2>Jobs at PSB</h2>
+ <div class="white-page"><section id="roles" class="wrap jobs"><h2>Pizza shop jobs in Sacramento</h2>
  <div class="role-list">${jobs.map(([name,desc])=>`<article><h3 class="heavy">${name}</h3><p>${desc}</p></article>`).join('')}</div>
  </section></div>
  <section class="texture access-top"><div class="wrap jobs">
@@ -333,6 +333,7 @@ const products = [
 products.forEach((p,i)=>{
  p.type=['plushie','plushie','jersey','hats'][i];
  p.photo=photos[p.photos[0][0]];
+ p.gallery=p.photos.filter(([id])=>id!==5).map(([id])=>photos[id]);
  p.alt=p.photos[0][1];
 });
 const productPath = p => 'merch/p/'+p.slug;
@@ -343,13 +344,13 @@ const shelfCopy = {
  'merch/hats':'See the black Pizza Supreme Being dad hat with red embroidery, a relaxed fit and an adjustable buckle. Check availability on Square.'
 };
 const gallery = (items) => `<ul class="products">${items.map(p=>`
-<li><a href="${local(productPath(p))}"><div class="product-shot"><img class="shop-img" src="${p.photo}" alt="${escape(p.alt)}"><span class="price-tag" data-price="${p.price}">${money(p.price)}</span></div>
+<li><a href="${local(productPath(p))}"><div class="product-shot"><img class="shop-img" loading="lazy" decoding="async" src="${p.photo}" alt="${escape(p.alt)}"><span class="price-tag" data-price="${p.price}">${money(p.price)}</span></div>
 <div class="product-name heavy">${p.name}</div></a></li>`).join('')}</ul>`;
 const shelves = [['merch','All merch'],['merch/plushie','Plushies'],['merch/jersey','Jersey'],['merch/hats','Hats']];
 for (const [route,label] of shelves){
  const visible = route==='merch'?products:products.filter(p=>route==='merch/'+p.type);
  const bar = shelves.map(([slug,text])=>`<a class="heavy" ${route===slug?'aria-current="page" ':''}href="${local(slug)}">${text}</a>`).join('');
- page(route,route==='merch'?'Merch':label+' • Merch',shelfCopy[route],
+ page(route,({'merch':'Sacramento Pizza Merch','merch/hats':'PSB Dad Hats','merch/jersey':'Sacramento City of Trees Jersey','merch/plushie':'SLIZ Pizza Plushies'})[route],shelfCopy[route],
  heading(route==='merch'?'Merch':label,`<div class="jump-links"><a href="${square}">Shop on Square</a></div>`, `<div class="merch-art" aria-hidden="true">${stars}${slizSticker}${sign('shop','Pizza forever')}</div>`)+
  `<div class="white-page racks"><div class="wrap">
  <nav class="shelves" aria-label="Merch categories">${bar}</nav>
@@ -371,7 +372,7 @@ for (const p of products){
  page(productPath(p),p.name,p.copy,
  `<div class="wrap trail"><a class="heavy inline" href="merch/index.html">All merch</a></div>
  <section class="wrap product-detail"><div>
- <div class="product-shot detail-shot"><img class="shop-img" id="main-img" src="${photos[lead]}" alt="${alt}"></div>
+ <div class="product-shot detail-shot"><img class="shop-img" id="main-img" fetchpriority="high" src="${photos[lead]}" alt="${alt}"></div>
  ${p.photos.length>1?`<div class="angles" aria-label="Product views" role="group">${p.photos.map(([id,label],n)=>`<a href="${photos[id]}" data-label="${label}" aria-current="${n===0?'true':'false'}">${['Front','Back','Size chart'][n]}</a>`).join('')}</div>`:''}
  </div><div class="product-copy">
  <h1 class="cooper">${p.name}</h1><p class="product-price" data-price="${p.price}">${money(p.price)}</p>

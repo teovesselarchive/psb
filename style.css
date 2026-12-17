@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-:root{--blue:#74bcf6;--green:#cdee00;--black:#0a0a09;--white:#fff;--heavy:"Arial Black","Arial-Black",Arial,Helvetica,sans-serif;--sign:SignPainter,"SignPainter-HouseScript","Brush Script MT","Segoe Script",cursive;--cooper:"Cooper Black","CooperBlackStd","cooper-black-std",Georgia,serif;--head:82px;--edge:max(5vw,(100vw - 1400px)/2);scroll-padding-top:var(--head);scroll-behavior:smooth}
+:root{--grain:url("assets/paper-grain.webp");--blue:#74bcf6;--green:#cdee00;--black:#0a0a09;--white:#fff;--heavy:"Arial Black","Arial-Black",Arial,Helvetica,sans-serif;--sign:SignPainter,"SignPainter-HouseScript","Brush Script MT","Segoe Script",cursive;--cooper:"Cooper Black","CooperBlackStd","cooper-black-std",Georgia,serif;--head:82px;--edge:max(5vw,(100vw - 1400px)/2);scroll-padding-top:var(--head);scroll-behavior:smooth}
 body{margin:0;color:var(--black);background:var(--blue);font:1.05rem/1.42 Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
 button,a,input,summary{font:inherit;color:inherit;touch-action:manipulation}
 button,summary{cursor:pointer}
