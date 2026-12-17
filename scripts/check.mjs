@@ -69,15 +69,18 @@ for (const path of readdirSync(root,{recursive:true}).filter(p=>p.endsWith('.htm
     const flatten=section=>[...(section.hasMenuItem||[]),...(section.hasMenuSection||[]).flatMap(flatten)];
     const items=flatten(graph.find(e=>e['@type']==='Menu'));
     assert.equal(items.length,rows.length);
-    assert.equal(items.length,matches(read('index.html'),/<article class="dish"/g).length);
-    assert.equal(items.length,matches(read('accessibility/index.html'),/<dt class="heavy"/g).length);
+    assert.equal(items.length,matches(read('index.html'),/<(?:article class="dish"|li class="flavor")/g).length);
+    assert.equal(items.length,matches(read('accessibility/index.html'),/<(?:dt class="heavy"|li class="flavor")/g).length);
     items.forEach((item,i)=>{
       const {row,labels}=rows[i];
       const prices=row.slice(2,2+labels.length).filter(Number.isFinite);
       const offers=item.offers||[];
       assert.deepEqual(offers.filter(o=>o.url!==order).map(o=>o.price),prices,item.name);
       assert.ok(offers.every(o=>o.price>0 && o.priceCurrency==='USD'));
-      assert.ok(html.includes('<article class="dish" id="'+new URL(item.url).hash.slice(1)+'"'),item.name);
+      const anchor=new URL(item.url).hash.slice(1);
+      for(const doc of [html,read('index.html')]){
+        assert.ok(['<article class="dish"','<li class="flavor"'].some(tag=>doc.includes(tag+' id="'+anchor+'"')),item.name);
+      }
     });
     menuItems=items.length;
   }

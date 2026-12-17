@@ -93,8 +93,25 @@ function heading(title,sub,aside=''){
 }
 
 const menuLinks = mainSections.map(i=>`<a class="heavy" href="#${ids[i]}">${escape(menu[i][0])}</a>`).join('');
+// List flavors together only while they share the same prices.
+function flavorList(i,plain=false) {
+ const [title,,labels,rows,options]=menu[i];
+ if(!['Sweets','Drinks'].includes(options?.parent)||!rows.length||!rows.every(row=>labels.every((_,k)=>row[k+2]===rows[0][k+2]))) return '';
+ const prices=labels.map((label,k)=>(label==='Price'?'':label+' ')+money(rows[0][k+2])).join(' · ');
+ const flavors=rows.map(([name],j)=>`<li class="flavor" id="${plain?'text-':''}${seo.anchor(i,j)}">${escape(name)}</li>`).join('');
+ const note=rows.map(([name,desc])=>desc?`<p>${escape(name)} is ${escape(desc.charAt(0).toLowerCase()+desc.slice(1))}</p>`:'').join('');
+ return `<div class="flavor-list"><div class="heavy">${prices}</div>
+ <ul class="dip-options" aria-label="${escape(title==='Milkshakes'?'Milkshake':title)} flavors">${flavors}</ul>${note}</div>`;
+}
 function dishCards(i) {
+ const grouped=flavorList(i);
+ if(grouped)return grouped;
  const [, ,labels,rows,options={}] = menu[i];
+ if(ids[i]==='drinks'){
+  return `<ul class="drink-list">${rows.map(([name,note,price],j)=>
+   `<li><article class="dish" id="${seo.anchor(i,j)}"><h3 class="heavy">${escape(name)}${note==='Can.'?' <small>(can)</small>':''}</h3><span class="heavy">${money(price)}</span></article></li>`
+  ).join('')}</ul>`;
+ }
  const grid = ids[i]==='pizza';
  const tag = options.parent?'h4':'h3';
  const cards = rows.map(([name,info,p1,p2,key,id,slice,,credit],j)=>{
@@ -131,7 +148,7 @@ ${id==='wings'?wingArt:''}${dishCards(i)}
 ${children.length?`<div class="menu-subsections">${children.map(k=>`<section id="${ids[k]}" aria-labelledby="${ids[k]}-title">
 <h3 class="cooper" id="${ids[k]}-title">${escape(menu[k][0])}</h3>
 ${dishCards(k)}</section>`).join('\n')}</div>`:''}
-${id==='drinks'?`<div class="jump-links"><a href="${square}">Beer &amp; wine on Square</a></div>`:''}
+${id==='drinks'?`<div class="jump-links"><a href="${square}">See today’s beer &amp; wine selection</a></div>`:''}
 ${id==='salads'?`<p class="footnote" id="allergy">${caesarNote}</p>`:''}
 </section>`;
 }
@@ -177,6 +194,8 @@ page('menu','Sacramento Pizza Menu & Prices','See slice and whole pie prices at 
  `<div class="menu-art" aria-hidden="true">${stars}<img class="big-pie" src="assets/heatwave-540.webp" alt=""><img class="menu-label" src="assets/tape-heatwave.webp" alt=""></div>`)+fullMenu);
 
 function textItems(i) {
+ const grouped=flavorList(i,true);
+ if(grouped)return grouped;
  const [, ,labels,rows,options={}] = menu[i];
  if (!rows.length) return '';
  return `<dl>${rows.map(([dish,desc,a,b,key,,,,credit])=>{

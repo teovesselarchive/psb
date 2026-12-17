@@ -524,3 +524,33 @@ footer .design-credit{font-size:.93rem;display:inline-flex;align-items:center;ga
 .policy a{text-decoration:underline;text-underline-offset:3px}
 .policy .texture{padding-block:clamp(48px,7vw,94px)}
 @media print{.policy h1,.policy h2{color:black!important;text-shadow:none;break-after:avoid}}
+
+.flavor-list{border-top:var(--rule);padding-top:18px}
+.flavor-list .heavy{font-size:1.15rem}
+.flavor-list .dip-options{margin:14px 0 0;padding:0;list-style:none;font-weight:bold}
+.flavor-list .flavor{display:flex;align-items:center;gap:7px;scroll-margin-top:calc(var(--jump,0px) + 110px)}
+.flavor-list p{margin-top:10px;font-size:.97rem}
+
+.drink-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4%;list-style:none;margin:0;padding:0}
+.drink-list .dish{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:var(--rule);padding:11px 0;scroll-margin-top:calc(var(--jump,0px) + 22px)}
+.drink-list .dish h3,.drink-list .dish span{margin:0;font-size:1rem;line-height:1.25}
+.drink-list small{font:normal .92rem Arial}
+#drinks .menu-subsections{margin-top:20px;gap:16px 6%}
+#drinks .menu-subsections h3{display:inline;font-size:1.45rem;margin:0}
+#drinks .flavor-list{display:contents}
+#drinks .flavor-list .heavy{float:right;font-size:1rem}
+#drinks .dip-options{margin-top:7px;gap:5px 14px;font-size:.96rem}
+#drinks .jump-links{margin-top:22px}
+#drinks .soda-cutouts{width:145px}
+#drinks .soda-cutouts img{height:90px}
+#drinks .soda-cutouts img:nth-child(2){height:62px}
+@media(max-width:1030px){.drink-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ .drink-list{grid-template-columns:1fr}
+ .drink-list .dish{padding:8px 0}
+ #drinks .soda-cutouts{width:82px}
+ #drinks .soda-cutouts img{height:68px}
+ #drinks .soda-cutouts img:nth-child(2){height:48px}
+}
+.press-copy .episode{margin:10px 0;font-size:1rem;line-height:1.5}
+.press-copy .episode strong{font-size:1.06em}
