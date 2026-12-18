@@ -252,7 +252,7 @@ page('catering','Pizza Catering in Sacramento','Feed a group with 20-inch sourdo
  <a class="inline heavy" href="menu/index.html#pizza">See the pizza menu</a>
  </div>
  <div class="ticket">${slizSticker}<h3 class="heavy">For the crew</h3>
- <div id="estimate" role="status" aria-atomic="true">Five pies feed about 20 guests at two slices each.</div>
+ <div id="estimate" role="status" aria-atomic="true">One pie feeds four people at two slices each.</div>
  <p>Five-pie catering minimum. Check availability and place your order on Square.</p>
  ${btn(square,'Order Now')}
  </div></section></div>`);
