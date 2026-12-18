@@ -32,7 +32,7 @@ function showPhoto(mode){
  const photo=assets[mode?selectedItem[6]:selectedItem[5]];
  $('.dishshot').classList.toggle('portrait',selectedItem[4]==='zio');
  $('.dishshot').hidden=!photo;
- if(photo){$('.dishshot img').src=photo;$('.dishshot img').alt=selectedItem[5]===30?'Chicken wings with celery and ranch':selectedItem[0]+(mode?' slice':'')}
+ if(photo){$('.dishshot img').src=photo;$('.dishshot img').alt=selectedItem[0]+(selectedItem[4]?.endsWith('-wings')?' wings':mode?' slice':'')}
  else $('.dishshot img').removeAttribute('src');
  $('.formats').hidden=!(selectedItem[6]&&assets[selectedItem[6]]);
  $$('.formats button').forEach((el,i)=>el.setAttribute('aria-pressed',String(mode===i)))

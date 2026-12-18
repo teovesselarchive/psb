@@ -1,7 +1,6 @@
 /* Big Sliz is both the homepage sticker and the entrance to the arcade. */
 .arcade-launch{position:absolute;z-index:4;width:35%;aspect-ratio:628/744;right:-9%;bottom:-4%;border-radius:30%}
-.arcade-launch span{position:absolute;bottom:1%;left:40%;display:flex;align-items:center;gap:.29em;white-space:nowrap;transform:translateX(-50%) rotate(-8deg);font-size:clamp(1rem,1.6vw,1.5rem);color:var(--black);background:var(--green);padding:.18em .45em .18em .33em;border:2px solid;box-shadow:1px 2px;transition:transform .18s}
-.arcade-launch svg{width:.84em;fill:currentColor}
+.arcade-launch span{position:absolute;bottom:1%;left:40%;display:flex;align-items:center;white-space:nowrap;transform:translateX(-50%) rotate(-8deg);font-size:clamp(1rem,1.6vw,1.5rem);color:var(--black);background:var(--green);padding:.18em .45em;border:2px solid;box-shadow:1px 2px;transition:transform .18s}
 .feature .sliz-sticker{transition:transform .2s ease-out}
 .feature:has(.arcade-launch:is(:hover,:focus-visible)) .sliz-sticker{transform:translateY(-3%) rotate(-3deg)}
 .arcade-launch:is(:hover,:focus-visible) span{transform:translateX(-50%) rotate(2deg) scale(1.08)}
@@ -19,7 +18,7 @@
 .skate-sticker svg{width:100%}
 @media(max-width:700px){
  .arcade-launch{right:-7%;bottom:-3%}
- .arcade-launch span{left:43%;bottom:0;font-size:clamp(.84rem,3.8vw,1.22rem);padding:.17em .36em;gap:.2em}
+ .arcade-launch span{left:43%;bottom:0;font-size:clamp(.84rem,3.8vw,1.22rem);padding:.17em .36em}
  .arcade-strip .wrap{display:grid;grid-template-columns:29% 66%;gap:15px 5%;padding:32px 0}
  .arcade-strip h2{font-size:min(7.55vw,3.2rem)}
  .arcade-strip p{line-height:1.25;margin-top:8px}

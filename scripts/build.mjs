@@ -168,19 +168,7 @@ const homeMenu = `<!-- full-menu -->
 <section id="menu" tabindex="-1" class="inside home-menu" aria-labelledby="menuheading">
 <div class="wrap menu-top">
   <h2 id="menuheading">The Menu</h2>
-  <svg class="menu-doodle" viewBox="0 0 154 104" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6">
-    <g transform="rotate(-7 73 52)">
-      <path fill="var(--green)" d="M23 70 99 14c13 3 31 29 28 53l-17 4-1 10c-2 8-8 7-9 1l-1-12-31 1c-6 0-5 9-8 10-4 2-7-2-8-7l-10 1-2 13c-1 9-9 6-9 1V75l-8 1q-6-2 0-6Z"/>
-      <path fill="white" d="M21 69 96 10q27 15 27 54c-12 3-22-3-29 0-8 5-11-4-18-2l-25 5c-12 3-20 0-30 2Z"/>
-      <path fill="var(--green)" d="M92 18q-9-5-1-12c8-7 21 3 26 9q6 1 7 9c8 4 9 15 10 21 8 15-4 27-14 20-6-5-3-9-7-15-3-5-2-12-9-15-6-5-4-12-12-17Z"/>
-      <path d="M99 11q7 1 10 8m14 18 3 5m-1 12 1 4M80 45q6 0 8 4m-35 9 3-2" stroke-width="3"/>
-      <g fill="currentColor" stroke="none">
-        <ellipse cx="91" cy="31" rx="8" ry="7"/><ellipse cx="69" cy="53" rx="8" ry="6"/><ellipse cx="102" cy="54" rx="9" ry="6"/>
-        <path d="M15 21q3 14 13 14-11 1-13 16Q13 36 3 36q10-1 12-15ZM142 57q2 13 11 13-9 1-11 14-1-13-10-13 9-2 10-14Z"/>
-      </g>
-      <path d="m34 15 6 10m12-17 2 13m16-8-4 7"/>
-    </g>
-  </svg>
+  <img class="menu-stamp" src="assets/psb-sacramento-stamp.webp" width="2048" height="2048" alt="" loading="lazy" decoding="async">
 </div>
 ${fullMenu.replaceAll('loading="eager"','loading="lazy"')}
 </section>

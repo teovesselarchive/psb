@@ -110,7 +110,7 @@
 #wings .group-intro p{max-width:49ch}
 #wings .special{white-space:nowrap;vertical-align:.12em}
 .wing-art{grid-area:1/2/3/3;position:relative;width:95%;max-width:466px;justify-self:center;aspect-ratio:1;isolation:isolate}
-.wing-art img{width:100%;height:auto;filter:drop-shadow(3px 6px 0 var(--black));transform:rotate(7deg)}
+.wing-art > img{width:100%;height:auto;filter:drop-shadow(3px 6px 0 var(--black));transform:rotate(7deg)}
 .wing-art .spark.s1{left:2%;top:11%}
 .wing-art .spark.s2{top:5%;left:13%;background:var(--blue)}
 .wing-art .spark.s3{top:20%;right:2%;width:6%}
@@ -390,7 +390,7 @@
  #wings .group-intro{align-self:center;margin:0}
  #wings .food-list{grid-column:1/-1}
  .wing-art{grid-area:1/2;width:108%;max-width:164px;justify-self:end}
- .wing-art img{filter:drop-shadow(2px 3px 0 var(--black))}
+ .wing-art > img{filter:drop-shadow(2px 3px 0 var(--black))}
  .wing-art .sign{width:110%;bottom:0;left:-8%}
  #wings .special{font-size:1rem}
 }
