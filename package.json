@@ -1,0 +1,13 @@
+{
+  "name": "pizza-supreme-being",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/package.mjs",
+    "build:dev": "node scripts/package.mjs",
+    "preview": "vite preview",
+    "test": "node scripts/package.mjs --check"
+  },
+  "devDependencies": { "vite": "^5.4.19" }
+}
