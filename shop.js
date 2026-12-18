@@ -60,7 +60,8 @@ function openDish(i,j,mode=0){
  let rules=online?'Confirm today’s availability on Square.':'Order at the counter. Call the shop to check availability.';
  if(section==='Pizza') rules=selectedItem[2]==null?'Available as a whole pie.':'Order whole pies online. Slices are available in person while they last.';
  if(section==='Squares') rules='For a whole pan, call (916) 917-5559 at least 24 hours ahead. Individual squares are sold at the shop.';
- if(section==='Salads') rules=note+(title.endsWith('*')?' '+$('#allergy').textContent:'');
+ if(section==='Salads') rules=note;
+ if(name.endsWith('*')) rules+=' '+$('#food-advisory').textContent;
  $('#dish-rules').textContent=rules;
  // Browsing a dish never starts an order. Square owns every selection and the cart.
  const link=$('#dish-cta');

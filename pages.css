@@ -84,7 +84,9 @@
 .food-list .dish p{grid-column:1/-1}
 .food-list .numbers{margin:0}
 .food-list .dish-expand>span{top:22px}
-.footnote{font-size:.95rem;max-width:75ch;margin-top:20px}
+.food-advisory{font-size:1rem;line-height:1.5;max-width:74ch;margin:0 auto 32px;padding:18px 0;border-block:1.5px dashed currentColor;break-inside:avoid;scroll-margin-top:calc(var(--jump,100px) + 18px)}
+#text-menu .food-advisory,.math .food-advisory{margin:24px 0}
+@media print{.food-advisory{font-size:10pt;margin:12pt 0;padding:8pt 0}}
 .all-food .center-links{margin-top:0}
 
 /* Flavors stay visible and share the same detail controls as the rest of the menu. */

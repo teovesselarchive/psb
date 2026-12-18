@@ -17,7 +17,8 @@ const data = id => JSON.parse(home.split('id="'+id+'">')[1].split('</script>')[0
 const menu = data('menu-data'), images = data('image-data');
 const instagram = 'https://www.instagram.com/pizzasupremebeing/';
 const map = extract(/https:\/\/www.google.com\/maps\/[^"]+/);
-const caesarNote = "* Consuming raw or undercooked meats, eggs or mayonnaise may increase your risk of foodborne illness.";
+// PSB's published menu marks the Classic Caesar. Keep this in sync with the shop.
+const advisory = '<p class="food-advisory" role="note" id="food-advisory"><strong>* Some items on this menu contain raw or undercooked ingredients.</strong> Consuming raw or undercooked meats, mayonnaise or eggs may increase your risk of foodborne illness.</p>';
 const escape = str => String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const money = n => n==null?'—':typeof n==='string'?n:'$'+(Number.isInteger(n)?n:n.toFixed(2));
 const local = name => name+'/index.html';
@@ -125,7 +126,7 @@ ${pic}
 <${tag} class="heavy">${escape(name)}${special?'<span class="special">Special</span>':''}</${tag}>
 <div class="numbers heavy">${labels.map((l,k)=>(k?p2:p1)==null?'':`<span class="${k?'whole':'single'}">${l==='Price'?'':l+' '}${money(k?p2:p1)}</span>`).join('')}</div>
 ${credit?`<span class="dish-credit" id="credit-${i}-${j}">${escape(credit.label)}</span>\n`:''}${info?`<p>${escape(info)}</p>`:''}
-${choices?`<ul class="dip-options" aria-label="Dipping sauces">${choices.map(dip=>`<li>${escape(dip)}</li>`).join('')}</ul>\n`:''}<button type="button" class="dish-expand" data-group="${i}" data-item="${j}" aria-label="View details for ${escape(dishTitle(i,name))}"${credit?` aria-describedby="credit-${i}-${j}"`:''} aria-haspopup="dialog" hidden><span aria-hidden="true">+</span></button>
+${choices?`<ul class="dip-options" aria-label="Dipping sauces">${choices.map(dip=>`<li>${escape(dip)}</li>`).join('')}</ul>\n`:''}<button type="button" class="dish-expand" data-group="${i}" data-item="${j}" aria-label="View details for ${escape(dishTitle(i,name))}"${name.endsWith('*')?' aria-describedby="food-advisory"':credit?` aria-describedby="credit-${i}-${j}"`:''} aria-haspopup="dialog" hidden><span aria-hidden="true">+</span></button>
 </article></li>`;
  });
  if(!cards.length) return '';
@@ -150,13 +151,13 @@ ${children.length?`<div class="menu-subsections">${children.map(k=>`<section id=
 <h3 class="cooper" id="${ids[k]}-title">${escape(menu[k][0])}</h3>
 ${dishCards(k)}</section>`).join('\n')}</div>`:''}
 ${id==='drinks'?`<div class="jump-links"><a href="${square}">See today’s beer &amp; wine selection</a></div>`:''}
-${id==='salads'?`<p class="footnote" id="allergy">${caesarNote}</p>`:''}
 </section>`;
 }
 
 const fullMenu = `<div id="food-menu" class="menu-paper">
  <nav class="menu-jump" aria-label="Menu categories"><div class="wrap">${menuLinks}</div></nav>
  <div class="wrap all-food">${mainSections.map(items).join('\n')}
+ ${advisory}
  <div class="center-links">${btn(square,'Order Now')}${btn(local('catering'),'Catering','white')}<a href="#top" class="inline heavy">Back to top</a></div>
  </div></div>`;
 
@@ -202,7 +203,7 @@ function textItems(i) {
  return `<dl>${rows.map(([dish,desc,a,b,key,,,,credit])=>{
   const prices=labels.map((label,index)=>(index?b:a)==null?'':(label==='Price'?'':label==='Pie'?'Whole pie ':label+' ')+money(index?b:a)).filter(Boolean).join(' · ');
   const details=[desc,options.special===dish?'Special':'',credit?.label,...(options.choices?.[key]||[])].filter(Boolean);
-  return `<dt class="heavy">${escape(dish)}</dt><dd>${prices}${details.map(x=>'<br>'+escape(x)).join('')}</dd>`;
+  return `<dt class="heavy">${escape(dish)}</dt><dd${dish.endsWith('*')?' aria-describedby="food-advisory"':''}>${prices}${details.map(x=>'<br>'+escape(x)).join('')}</dd>`;
  }).join('\n')}</dl>`;
 }
 const txtMenu = mainSections.map(i=>{
@@ -210,7 +211,7 @@ const txtMenu = mainSections.map(i=>{
  return `<section id="text-${ids[i]}"><h3 class="cooper">${escape(name)}</h3><p>${escape(note)}</p>
 ${textItems(i)}
 ${sections(name).map(k=>`<h4 class="cooper" id="text-${ids[k]}">${escape(menu[k][0])}</h4>${textItems(k)}`).join('\n')}
-${ids[i]==='salads'?'<p class="footnote">'+caesarNote+'</p>':''}</section>`;
+</section>`;
 }).join('\n');
 
 page('accessibility','Accessibility and Text Menu','Get help with an order, contact the Sacramento shop and read the complete Pizza Supreme Being menu in plain text.',
@@ -238,6 +239,7 @@ page('accessibility','Accessibility and Text Menu','Get help with an order, cont
  <div class="heading-line"><h2>Text menu</h2></div>
  <nav class="jump-links" aria-label="Text menu sections">${menuLinks.replaceAll('href="#','href="#text-')}</nav>
  ${txtMenu}
+ ${advisory}
  <div class="center-links">${btn(square,'Order Now')}<a class="inline heavy" href="#text-menu">Back to menu</a></div>
  </div></div>`);
 
@@ -257,7 +259,8 @@ page('catering','Pizza Catering in Sacramento','Feed a group with 20-inch sourdo
  <div class="portions"><label><input type="radio" name="hunger" value="2" checked>2 slices</label><label><input type="radio" name="hunger" value="3">3 slices</label></div></fieldset>
  <label class="salad"><input id="salad" type="checkbox">Include salad trays</label>
  </div>
- <p>Caesar, wedge or seasonal grain salad costs $78 per tray. A tray feeds about six people.</p>
+ <p>Caesar*, wedge or seasonal grain salad costs $78 per tray. A tray feeds about six people.</p>
+ ${advisory}
  <a class="inline heavy" href="menu/index.html#pizza">See the pizza menu</a>
  </div>
  <div class="ticket">${slizSticker}<h3 class="heavy">For the crew</h3>

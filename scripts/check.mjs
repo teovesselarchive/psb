@@ -73,6 +73,15 @@ for (const path of readdirSync(root,{recursive:true}).filter(p=>p.endsWith('.htm
     }
   }
   assert.ok(html.includes('data-square href="'+order+'"'));
+  if (['index.html','menu/index.html','accessibility/index.html','catering/index.html'].includes(path)) {
+    const warning=html.indexOf('id="food-advisory"');
+    assert.ok(warning>0 && html.includes('Caesar*'),path);
+    assert.ok(html.includes('Consuming raw or undercooked meats, mayonnaise or eggs may increase your risk of foodborne illness.'),path);
+    if(path!=='catering/index.html'){
+      assert.ok(warning>html.indexOf('>Drinks</h3>') && warning>html.indexOf('id="drinks"'),path);
+      assert.ok(html.includes('aria-describedby="food-advisory"'),path);
+    }
+  }
   if (path==='menu/index.html') {
     const raw=JSON.parse(html.match(/id="menu-data">(.+?)<\/script>/)[1]);
     const rows=raw.flatMap(([,,labels,rows])=>rows.map(row=>({row,labels})));
