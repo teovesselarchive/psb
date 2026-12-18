@@ -6,7 +6,7 @@ import {dirname, join} from 'node:path';
 
 import {createSEO} from './seo.mjs';
 
-const square = 'https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM';
+const square = 'https://curbyourpickup.square.site/';
 const root = fileURLToPath(new URL('../',import.meta.url));
 const home = readFileSync(join(root,'index.html'),'utf8')
  // The root page is also the shared template. Normalize its public directory links before reuse.
@@ -231,10 +231,19 @@ page('accessibility','Accessibility and Text Menu','Get help with an order, cont
  <div class="center-links">${btn(square,'Order Now')}<a class="inline heavy" href="#text-menu">Back to menu</a></div>
  </div></div>`);
 
+const inquiry = '#inquiry';
+const contactFields = `
+ <label>Your name<input required name="name" autocomplete="name" maxlength="90"></label>
+ <label>Phone<input required type="tel" name="phone" autocomplete="tel" maxlength="32"></label>
+ <label>Email<input required type="email" name="email" autocomplete="email" maxlength="180"></label>
+ <label hidden>Leave blank<input name="website" tabindex="-1" autocomplete="off"></label>`;
+const submitFields = label => `<div class="wide submit-row"><button class="btn white" type="submit">${label}</button>
+ <a class="inline" href="privacy/index.html">Privacy policy</a></div></form>
+ <p class="form-response" role="status" tabindex="-1"></p>`;
 page('catering','Pizza Catering in Sacramento','Feed a group with 20-inch sourdough pizzas from Pizza Supreme Being in Sacramento. See servings, salad trays and pickup options.',
  `<section class="cover texture"><div class="wrap split">
  <div>${ink('Catering')}<p>Each 20″ sourdough pizza comes in eight big slices. Figure about four people to a pie.</p>
- <div class="pair">${btn(square,'Order Now')}${btn('#plan','Pizza Math','white')}</div></div>
+ <div class="pair">${btn(inquiry,'Request catering')}${btn('#plan','Pizza Math','white')}</div></div>
  <div class="pie-pile" aria-hidden="true">${stars}<img src="assets/cheese-540.webp" alt=""><img src="assets/gourmet-veggie-540.webp" alt=""><img src="assets/pepperoni-540.webp" alt="">${sign('party','Pizza party?')}</div>
  </div></section>${checks}
  <div class="white-page"><section class="wrap planning" id="plan" aria-labelledby="plan-title">
@@ -253,9 +262,22 @@ page('catering','Pizza Catering in Sacramento','Feed a group with 20-inch sourdo
  </div>
  <div class="ticket">${slizSticker}<h3 class="heavy">For the crew</h3>
  <div id="estimate" role="status" aria-atomic="true">One pie feeds four people at two slices each.</div>
- <p>Check availability and place your order on Square.</p>
- ${btn(square,'Order Now')}
- </div></section></div>`);
+ <p>For a quote, use our catering form instead of calling the shop. Tell us which pies you’d like and how many of each. We’ll get back to you within 48 hours.</p>
+ <p>Pickup available. Delivery requires a $500 order.</p>
+ ${btn(inquiry,'Request a quote')}
+ </div></section></div>
+ <section class="apply" id="inquiry"><div class="wrap">
+ <div><h2>Request a quote</h2><p>Tell us what you’re planning. We’ll get back to you within 48 hours. Your request doesn’t reserve a date.</p>
+ <p>Prefer email? <a href="mailto:ben@pizzasupremebeing.com">ben@pizzasupremebeing.com</a></p></div>
+ <form id="catering-inquiry" data-kind="catering" class="psb-form" method="post" hidden>
+ ${contactFields}
+ <label>Company (optional)<input name="company" autocomplete="organization" maxlength="140"></label>
+ <label>Event date<input type="date" name="date" required></label>
+ <label>Time in Sacramento<input type="time" name="time" required></label>
+ <label>Pickup or delivery<select name="fulfillment" required><option value="">Choose one</option><option value="pickup">Pickup</option><option value="delivery">Delivery ($500 minimum)</option></select></label>
+ <label>Event address<input name="address" required autocomplete="street-address" maxlength="300" placeholder="Street, city, state and ZIP"></label>
+ <label class="wide">What would you like to order?<textarea rows="5" name="message" required maxlength="3000" placeholder="List each pizza and quantity, salad trays and any special requests."></textarea></label>
+ ${submitFields('Send request')}</div></section>`);
 
 function framed(src,alt,label,link) {
  return `<figure class="portrait-photo">${link?'<a href="'+link+'">':''}<img class="picture" fetchpriority="high" ${src==='pizza-at-the-oven'?'width="840" height="1260" srcset="assets/pizza-at-the-oven-600.webp 600w, assets/pizza-at-the-oven.webp 840w" sizes="(max-width: 450px) 82vw, (max-width:850px) 355px, 405px"':'width="480" height="640"'} src="assets/${src}.webp" alt="${alt}">${link?'</a>':''}${label}</figure>`;
@@ -265,7 +287,7 @@ const questions = [
  ['Can I order a slice ahead?',`Slices are first come, first served at the counter. Want to order ahead? <a href="${square}">Order a whole pie online</a>.`],
  ['How do I get a whole square pie?',`Call ${contact} at least 24 hours in advance for a whole focaccia pan. For a single square, come by the shop.`],
  ['What happens if you sell out?',`When the dough runs out, we close up for the day. If you’re coming from across town late, give the shop a call before heading over.`],
- ['Feeding a group?',`Each pie feeds about four people. See <a href="catering/index.html">catering details</a> for groups of 20 or more, or <a href="${square}">order on Square</a>.`]
+ ['Feeding a group?',`Each pie feeds about four people. <a href="catering/index.html#inquiry">Request a catering quote</a> for your group.`]
 ];
 page('visit','Hours & Directions | Downtown Sacramento','Directions, shop hours and the phone number for Pizza Supreme Being in downtown Sacramento. Stop by for a slice at 14th and O.',
  `<section class="cover texture"><div class="wrap split">
@@ -291,10 +313,10 @@ const jobs = [
  ['Cashier & food runner','Welcome people in, walk them through the slices at the counter and take orders. Get each pie to the right table while it’s hot.']
 ];
 const apply = 'mailto:work@pizzasupremebeing.com?subject='+encodeURIComponent('Pizza Supreme Being job application');
-page('careers','Pizza Shop Jobs in Sacramento','Explore pizza maker, prep and cashier roles at Pizza Supreme Being in downtown Sacramento. See benefits and how to apply by email with three references.',
+page('careers','Pizza Shop Jobs in Sacramento','Explore pizza maker, prep and cashier roles at Pizza Supreme Being in downtown Sacramento. See benefits and apply with a résumé and three references.',
  `<section class="cover texture"><div class="wrap split"><div>
  ${ink('Careers')}<p>We built this independent pizza shop from scratch at 14th &amp; O in Sacramento. If you share our DIY spirit and like working with your hands, we’d love to meet you.</p>
- ${btn('#apply','How to Apply')}</div>
+ ${btn('#apply','Apply now')}</div>
  ${framed('pizza-at-the-oven','A freshly baked pizza coming out of the oven at Pizza Supreme Being',sign('crew','Join the crew'))}
  </div></section>${checks}
  <div class="white-page"><section id="roles" class="wrap jobs"><h2>Pizza shop jobs in Sacramento</h2>
@@ -306,8 +328,14 @@ page('careers','Pizza Shop Jobs in Sacramento','Explore pizza maker, prep and ca
  <p>We offer flexible schedules, a 401(k) and, of course, pizza.</p>
  </div></section>
  <section class="apply" id="apply"><div class="wrap">
- <div><h2>How to apply</h2><p>Email your <strong>résumé and three references</strong> to <a href="${apply}">work@pizzasupremebeing.com</a>. Let us know which role you’re interested in.</p></div>
- ${btn(apply,'Apply by Email','white')}</div></section>
+ <div><h2>Apply to PSB</h2><p>Have a résumé file instead of a link? Email it with your role and three references to <a href="${apply}">work@pizzasupremebeing.com</a>.</p></div>
+ <form id="job-application" data-kind="careers" class="psb-form" method="post" hidden>
+ ${contactFields}
+ <label>Role<select name="role" required><option value="">Choose a role</option>${jobs.map(([title])=>'<option>'+escape(title)+'</option>').join('')}</select></label>
+ <label class="wide">Résumé link<input required type="url" name="resume" placeholder="https://" pattern="https://.+" maxlength="1500"><small>Give work@pizzasupremebeing.com permission to view your résumé.</small></label>
+ <fieldset class="wide"><legend>Three references</legend><p>Include a name and phone number or email for each. Ask permission first.</p>
+ ${[1,2,3].map(i=>'<label>Reference '+i+'<input required name="reference'+i+'" maxlength="140"></label>').join('')}</fieldset>
+ ${submitFields('Submit application')}</div></section>
  <section class="white-page"><div class="wrap jobs">
  <h2>Shop hours</h2>
  <p>Open daily from 11 AM to 9:30 PM. We close early if we run out of dough.</p>
@@ -396,7 +424,7 @@ policy('privacy','Privacy Policy','How Pizza Supreme Being handles website visit
  <h2>What stays on your device</h2>
  <p>We use browser storage to remember your contrast, link and motion settings and your best River City Roll score. The game doesn’t send your score to us or publish a leaderboard. These entries can remain until you clear site data in your browser. Clearing it also resets your preferences and high score.</p>
  <h2>Messages and applications</h2>
- <p>If you email or call, we use the contact details and information you give us to answer your question or help with an order. If you apply for a job, we use your résumé and references to evaluate your application. Please get permission before sending someone’s contact details.</p>
+ <p>When you submit a form, we store your contact details and event or application information in Lovable Cloud for the shop to review. If you email or call, we use the contact details and information you give us to answer your question or help with an order. If you apply for a job, we use your résumé and references to evaluate your application. Please get permission before sending someone’s contact details.</p>
  <h2>Ordering through Square</h2>
  <p>Order buttons open Square. You enter your selections and payment information there. Square processes your payment and may provide us with your name, contact information, order details, pickup time, delivery address and payment status so we can fulfill your order and help with issues.</p>
  <p>Square and delivery providers handle information under their own policies. Read <a href="https://squareup.com/us/en/legal/general/privacy-no-account">Square’s customer privacy notice</a>. Other links, such as Instagram and Google Maps, also take you to sites with their own privacy practices.</p>

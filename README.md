@@ -10,11 +10,11 @@ When a visible photo, a requested pizza slide or a page navigation takes more th
 
 - `home/` redirects to the root homepage, which retains the eight-pie gallery, taped labels, full menu, location information, Accolades and Instagram photos.
 - `menu/` has all eight menu categories, category links, a slice and whole pie switch, item details and a print layout. The complete menu remains readable with JavaScript off.
-- `order/` and `cart/` redirect old bookmarks to the [Sacramento Square menu](https://curbyourpickup.square.site/s/order?location=2TSFGRBJPWWXM). All online order links go there directly. In-store-only items retain shop information.
-- `catering/` explains serving sizes and the five-pie minimum. Customers make selections once, on Square.
+- `order/` and `cart/` redirect old bookmarks to the [Square ordering FAQ](https://curbyourpickup.square.site/). All online order links go there directly. In-store-only items retain shop information.
+- `catering/` includes a serving calculator and a catering inquiry form.
 - `merch/` includes category and detail pages for hats, a jersey and plushies. Square handles options, availability and checkout.
 - `visit/` has hours, directions, phone and shop FAQs.
-- `careers/` lists positions and opens an email to the shop’s hiring address. Applicants attach their own résumé and references.
+- `careers/` accepts a résumé link and three references, with an email alternative for attachments.
 - `accessibility/` offers an accessibility statement, help by phone or email and a static text menu with print styles. The Accessibility link in every footer leads to inline display choices. `access.js` applies them across the site. The menu and contact details work without JavaScript. Settings stay in this browser. Test changes with keyboard navigation, zoom, reduced motion and a screen reader against WCAG 2.2 AA. Include external ordering and catering in manual reviews.
 
 ## River City Roll

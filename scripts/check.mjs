@@ -11,7 +11,7 @@ const xml=read('sitemap.xml');
 const entries=matches(xml,/<loc>([^<]+)<\/loc>/g);
 const base=entries[0];
 const order=read('index.html').match(/data-square href="([^"]+)"/)[1];
-assert.match(order,/^https:\/\/curbyourpickup\.square\.site\/s\/order\?location=[A-Z0-9]+$/);
+assert.equal(order,'https://curbyourpickup.square.site/');
 assert.ok(read('robots.txt').includes('Sitemap: '+base+'sitemap.xml'));
 const titles=new Set(),descriptions=new Set(),links=[],seen=new Set();
 const localFile=url=>url.pathname.slice(new URL(base).pathname.length)+(url.pathname.endsWith('/')?'index.html':'');
@@ -28,7 +28,8 @@ for (const path of readdirSync(root,{recursive:true}).filter(p=>p.endsWith('.htm
   assert.deepEqual(matches(html,/<link rel="canonical" href="([^"]+)"/g),[url],path);
   assert.ok(html.includes('property="og:url" content="'+url+'"'));
   assert.equal(matches(html,/<h1\b/g).length,1,path);
-  assert.doesNotMatch(html,/&(?:amp;)?item=|(?:cart|order)\/index\.html|<form\b|id="cart-data"|id="copy-plan"/,path);
+  assert.doesNotMatch(html,/&(?:amp;)?item=|(?:cart|order)\/index\.html|id="cart-data"|id="copy-plan"/,path);
+  assert.equal((html.match(/<form\b/g)||[]).length,["careers/index.html","catering/index.html"].includes(path)?1:0,path);
   for (const a of matches(html,/<a\b([^>]*>[\s\S]*?)<\/a>/g)) {
     if (a.includes('href="https://www.instagram.com/') || a.includes('href="'+order+'"')) {
       assert.ok(a.includes('target="_blank"') && a.includes('rel="noopener noreferrer"'),path);

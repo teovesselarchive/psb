@@ -100,3 +100,56 @@ if ($('.calculator')) {
  $('.calculator').hidden=false;
  updateEstimate();
 }
+
+const intake = document.querySelector('form.psb-form');
+if (intake && window.crypto?.randomUUID) {
+  const response = intake.nextElementSibling;
+  const submit = intake.querySelector('button[type="submit"]');
+  const label = submit.textContent;
+  const kind = intake.dataset.kind;
+  const key = 'sb_publishable_-9xB4s1eaK1Pqxu_nec-Bw_7dcqxLAi';
+  const date = intake.elements.namedItem('date');
+  if (date) date.min = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Los_Angeles'}).format(new Date());
+  let requestId = crypto.randomUUID();
+  intake.addEventListener('input', e => {
+    e.target.setCustomValidity('');
+    requestId = crypto.randomUUID();
+  });
+  intake.addEventListener('submit',async e => {
+    e.preventDefault();
+    if (submit.disabled) return;
+    const data = Object.fromEntries(new FormData(intake));
+    for (const [field,raw] of Object.entries(data)) {
+      const input = intake.elements.namedItem(field);
+      data[field] = raw.trim();
+      if (input.required && !data[field]) input.setCustomValidity('Please fill out this field.');
+      if (field==='phone' && raw.replace(/\D/g,'').length<7) input.setCustomValidity('Enter a phone number including the area code.');
+      if (field==='resume' && !/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}([/?#]\S*)?$/i.test(data[field])) input.setCustomValidity('Use a full https:// link to your résumé.');
+    }
+    if (!intake.reportValidity()) return;
+    submit.disabled=true;
+    submit.textContent='Sending…';
+    response.textContent='';
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),20000);
+    try {
+      const res=await fetch('https://c--71d920d0-7015-4e88-a4d4-eb35fd2b380e-prod.lovable.cloud/rest/v1/rpc/psb_submit',{
+        method:'POST',credentials:'omit',signal:controller.signal,
+        headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},
+        body:JSON.stringify({payload:{...data,kind,request_id:requestId}})
+      });
+      if (!res.ok || (await res.json())?.ok!==true) throw Error('Not confirmed');
+      intake.reset();
+      intake.hidden=true;
+      response.textContent=kind==='careers'?'Thanks! We received your application.':'Thanks! We received your request. Expect a reply within 48 hours. Your event is not booked yet.';
+    } catch {
+      response.textContent='We couldn’t confirm your submission. Check your details and try again, or use the email address above.';
+    } finally {
+      clearTimeout(timer);
+      submit.disabled=false;
+      submit.textContent=label;
+      response.focus();
+    }
+  });
+  intake.hidden=false;
+}

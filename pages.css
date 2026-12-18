@@ -584,3 +584,20 @@ footer .design-credit{font-size:.93rem;display:inline-flex;align-items:center;ga
 .calculator input:not([type=number]){height:18px;width:18px;margin:0}
 .calculator .salad{margin-top:9px}
 .party-link{display:inline-block;margin:14px;text-decoration:underline;text-underline-offset:4px}
+
+.psb-form{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}
+.psb-form .wide{grid-column:1/-1}
+.psb-form label,.psb-form legend{display:block;font:1.08rem/1.35 var(--heavy)}
+.psb-form :is(input,select,textarea){display:block;width:100%;min-height:48px;margin-top:6px;padding:10px;border:2px solid var(--black);border-radius:4px;color:var(--black);background:white;font:1.05rem/1.4 Arial,sans-serif}
+.psb-form fieldset{border:0;padding:0;min-width:0}
+.psb-form fieldset label{margin-top:14px;font:600 1rem/1.4 Arial,sans-serif}
+.apply .psb-form p{margin:0;font-size:1.05rem}
+.psb-form button{justify-self:start}
+@media(max-width:700px){.psb-form{grid-template-columns:minmax(0,1fr)}}
+.psb-form textarea{resize:vertical}
+.psb-form small{display:block;font:1rem/1.4 Arial,sans-serif;margin-top:6px;overflow-wrap:anywhere}
+.psb-form :is(input,select,textarea){min-width:0;max-width:100%;box-sizing:border-box}
+.psb-form label{min-width:0}
+.psb-form .submit-row{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.apply .form-response:empty{display:none}
+.apply .form-response{padding:18px;background:white;border:2px solid;max-width:none;width:100%;margin:0}
