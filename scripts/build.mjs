@@ -168,13 +168,16 @@ const homeMenu = `<!-- full-menu -->
 <section id="menu" tabindex="-1" class="inside home-menu" aria-labelledby="menuheading">
 <div class="wrap menu-top">
   <h2 id="menuheading">The Menu</h2>
-  <img class="menu-stamp" src="assets/psb-sacramento-stamp.webp" width="2048" height="2048" alt="" loading="lazy" decoding="async">
+  <span class="menu-stamp" aria-hidden="true"></span><noscript><img class="menu-stamp" src="assets/psb-sacramento-stamp.webp" alt="" loading="lazy"></noscript>
 </div>
 ${fullMenu.replaceAll('loading="eager"','loading="lazy"')}
 </section>
 <!-- /full-menu -->`;
+const heroImage = extract(/<img [^>]*id="pie"[^>]*>/);
+const responsive = heroImage.match(/srcset="([^"]+)" sizes="([^"]+)"/);
 const front = home.replace(menuRegion,()=>homeMenu).replace(/<!-- seo -->[\s\S]*?<!-- \/seo -->/,()=>
  `<!-- seo -->
+<link rel="preload" as="image" imagesrcset="${responsive[1]}" imagesizes="${responsive[2]}" fetchpriority="high">
 ${seo.head('', 'Pizza Supreme Being | Sourdough Pizza in Sacramento, CA', 'Grab a slice at 14th & O in downtown Sacramento or order a 20-inch sourdough pizza for pickup. See focaccia squares, wings, catering, prices and shop hours.')}
 <!-- /seo -->`);
 writeFileSync(join(root,'index.html'),publish(front));
@@ -240,7 +243,7 @@ const contactFields = `
 const submitFields = label => `<div class="wide submit-row"><button class="btn white" type="submit">${label}</button>
  <a class="inline" href="privacy/index.html">Privacy policy</a></div></form>
  <p class="form-response" role="status" tabindex="-1"></p>`;
-page('catering','Pizza Catering in Sacramento','Feed a group with 20-inch sourdough pizzas from Pizza Supreme Being in Sacramento. See servings, salad trays and pickup options.',
+page('catering','Pizza Catering in Sacramento','Plan pizza catering in Sacramento. Calculate how many 20-inch sourdough pies and salad trays to order, then request a pickup or delivery quote.',
  `<section class="cover texture"><div class="wrap split">
  <div>${ink('Catering')}<p>Each 20″ sourdough pizza comes in eight big slices. Figure about four people to a pie.</p>
  <div class="pair">${btn(inquiry,'Request catering')}${btn('#plan','Pizza Math','white')}</div></div>
@@ -289,7 +292,7 @@ const questions = [
  ['What happens if you sell out?',`When the dough runs out, we close up for the day. If you’re coming from across town late, give the shop a call before heading over.`],
  ['Feeding a group?',`Each pie feeds about four people. <a href="catering/index.html#inquiry">Request a catering quote</a> for your group.`]
 ];
-page('visit','Hours & Directions | Downtown Sacramento','Directions, shop hours and the phone number for Pizza Supreme Being in downtown Sacramento. Stop by for a slice at 14th and O.',
+page('visit','Sacramento Hours & Directions','Visit Pizza Supreme Being at 1425 14th St, Suite C, Sacramento. Open daily 11 AM to 9:30 PM or until sold out. Get directions or call (916) 917-5559.',
  `<section class="cover texture"><div class="wrap split">
  <div>${ink('14th &amp; O')}
  <address>1425 14th St, Suite C<br>Sacramento, CA 95814</address>

@@ -861,10 +861,7 @@ window.addEventListener('resize',resize);
 document.addEventListener('psb-motion',()=>{if(calm())particles=[];resize()});
 motion.addEventListener('change',resize);
 sprite.addEventListener('load',()=>{if(game.open)draw()});
-for(const entry of document.querySelectorAll('[data-arcade]')){
-  entry.hidden=false;entry.addEventListener('click',open)
-}
-document.querySelector('.arcade-strip').hidden=false;
-if(location.hash==='#arcade')open();
-window.addEventListener('hashchange',()=>location.hash==='#arcade'?open():close())
+game.addEventListener('psb-play',open);
+game.dataset.ready='true';
+window.addEventListener('hashchange',()=>{if(location.hash!=='#arcade' && game.open)close()})
 })();

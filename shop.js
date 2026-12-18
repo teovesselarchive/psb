@@ -212,3 +212,41 @@ function mount(){
 }
 mount();
 }
+
+// Keep the canvas game out of the initial download. Both controls share one request.
+(() => {
+  const dialog = document.querySelector('#psb-arcade');
+  if (!dialog?.showModal) return;
+  const buttons = [...document.querySelectorAll('[data-arcade]')];
+  let pending = false;
+  function launch(event) {
+    if (dialog.dataset.ready) return dialog.dispatchEvent(new Event('psb-play'));
+    if (pending) return;
+    pending = true;
+    const button = event?.currentTarget || buttons[0];
+    const done = globalThis.psbWait?.(button);
+    const script = document.createElement('script');
+    script.src = dialog.dataset.src;
+    function finish() {
+      pending = false;
+      done?.();
+      if (!dialog.dataset.ready) {
+        script.remove();
+        button.setAttribute('aria-label','Game unavailable. Try again');
+        button.title = 'Game unavailable. Try again';
+        return;
+      }
+      if (event || location.hash==='#arcade') dialog.dispatchEvent(new Event('psb-play'));
+    }
+    script.onload = script.onerror = finish;
+    document.head.append(script);
+  }
+  for (const button of buttons) {
+    button.hidden = false;
+    button.addEventListener('click',launch);
+  }
+  document.querySelector('.arcade-strip').hidden = false;
+  function route() { if (location.hash==='#arcade') launch(); }
+  window.addEventListener('hashchange',route);
+  route();
+})();

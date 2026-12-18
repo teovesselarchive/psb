@@ -113,9 +113,11 @@ export function createSEO({root,menu,images,ids,sections,dishTitle,square,instag
       isPartOf:website,about:business,primaryImageOfPage:{'@type':'ImageObject',url:image,caption:alt}
     };
     const graph=[site,restaurant,page];
+    if (!route) page.significantLink=[menuURL,abs('visit/'),abs('catering/')];
+    if (route==='careers') page.potentialAction={'@type':'ApplyAction',name:'Apply to PSB',target:url+'#apply'};
     if(route!=='menu') graph.push({'@type':'Menu',...menuRef,name:brand+' Menu',url:menuURL});
     if(route==='careers') {
-      page.hasPart=[['roles','Pizza shop jobs in Sacramento'],['apply','How to apply']].map(([id,name])=>({
+      page.hasPart=[['roles','Pizza shop jobs in Sacramento'],['apply','Apply to PSB']].map(([id,name])=>({
         '@type':'WebPageElement',name,url:url+'#'+id
       }));
     }
@@ -133,7 +135,8 @@ export function createSEO({root,menu,images,ids,sections,dishTitle,square,instag
     }
     if (route==='catering') page.mainEntity={
       '@type':'Service',serviceType:'Pizza catering',name:label,description,provider:business,url,
-      areaServed:{'@type':'City',name:'Sacramento'}
+      areaServed:{'@type':'City',name:'Sacramento'},
+      potentialAction:{'@type':'AskAction',name:'Request a catering quote',target:url+'#inquiry'}
     };
     if (product) page.mainEntity={
       '@type':'Product',name:product.name,description:product.copy,image:product.gallery.map(abs),url,
@@ -151,6 +154,7 @@ export function createSEO({root,menu,images,ids,sections,dishTitle,square,instag
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${brand}">
 <meta property="og:locale" content="en_US">
+${route===''?'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">':''}
 <meta property="og:url" content="${escape(url)}">
 <meta property="og:title" content="${escape(title)}">
 <meta property="og:description" content="${escape(description)}">

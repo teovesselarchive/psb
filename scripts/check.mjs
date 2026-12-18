@@ -51,13 +51,19 @@ for (const path of readdirSync(root,{recursive:true}).filter(p=>p.endsWith('.htm
     assert.ok(!(img.includes('loading="lazy"') && img.includes('fetchpriority="high"')),path);
     if(img.includes('class="round"')) assert.match(img,/-360.webp 360w, [^"]+-540.webp 540w"/,path);
   }
+  if(path==='index.html'){
+    const hero=html.match(/<img [^>]*id="pie"[^>]*>/)[0];
+    for (const attr of ['srcset','sizes']) assert.ok(html.includes('image'+hero.match(new RegExp(attr+'="[^"]+"'))[0]));
+    assert.ok(!html.includes('src="arcade.js?v=') || html.includes('data-src="arcade.js?v='));
+    assert.doesNotMatch(html,/<script[^>]+src="arcade[.]js/);
+  }
   const restaurant=graph.find(e=>e['@type']==='Restaurant');
   assert.equal(restaurant.potentialAction.target,order);
   assert.equal(restaurant.menu,base+'menu/');
   assert.equal(restaurant.address.addressLocality,'Sacramento');
   const ids=matches(html,/\sid="([^"]+)"/g);
   assert.equal(new Set(ids).size,ids.length,'Duplicate ID in '+path);
-  const refs=matches(html,/\s(?:href|src|data-pie|data-slice)="([^"]+)"/g);
+  const refs=matches(html,/\s(?:href|src|data-src|data-pie|data-slice)="([^"]+)"/g);
   for (const set of matches(html,/srcset="([^"]+)"/g)) refs.push(...set.split(',').map(s=>s.trim().split(' ')[0]));
   for (const ref of refs) {
     const target=new URL(ref,url);
