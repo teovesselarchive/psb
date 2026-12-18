@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "profiles select public columns" ON public.profiles;
