@@ -231,9 +231,9 @@ page('accessibility','Accessibility and Text Menu','Get help with an order, cont
  <div class="center-links">${btn(square,'Order Now')}<a class="inline heavy" href="#text-menu">Back to menu</a></div>
  </div></div>`);
 
-page('catering','Pizza Catering in Sacramento','Feed a group with 20-inch sourdough pizzas from Pizza Supreme Being in Sacramento. Catering starts at five pies. See servings, salad trays and pickup options.',
+page('catering','Pizza Catering in Sacramento','Feed a group with 20-inch sourdough pizzas from Pizza Supreme Being in Sacramento. See servings, salad trays and pickup options.',
  `<section class="cover texture"><div class="wrap split">
- <div>${ink('Catering')}<p>Catering starts at five pies. Each 20″ sourdough pizza comes in eight big slices. Figure about four people to a pie.</p>
+ <div>${ink('Catering')}<p>Each 20″ sourdough pizza comes in eight big slices. Figure about four people to a pie.</p>
  <div class="pair">${btn(square,'Order Now')}${btn('#plan','Pizza Math','white')}</div></div>
  <div class="pie-pile" aria-hidden="true">${stars}<img src="assets/cheese-540.webp" alt=""><img src="assets/gourmet-veggie-540.webp" alt=""><img src="assets/pepperoni-540.webp" alt="">${sign('party','Pizza party?')}</div>
  </div></section>${checks}
@@ -253,7 +253,7 @@ page('catering','Pizza Catering in Sacramento','Feed a group with 20-inch sourdo
  </div>
  <div class="ticket">${slizSticker}<h3 class="heavy">For the crew</h3>
  <div id="estimate" role="status" aria-atomic="true">One pie feeds four people at two slices each.</div>
- <p>Five-pie catering minimum. Check availability and place your order on Square.</p>
+ <p>Check availability and place your order on Square.</p>
  ${btn(square,'Order Now')}
  </div></section></div>`);
 
