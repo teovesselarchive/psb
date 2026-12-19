@@ -344,7 +344,7 @@ const jobs = [
  ['Cashier & food runner','Welcome people in, walk them through the slices at the counter and take orders. Get each pie to the right table while it’s hot.']
 ];
 const apply = 'mailto:work@pizzasupremebeing.com?subject='+encodeURIComponent('Question about working at Pizza Supreme Being');
-page('careers','Pizza Shop Jobs in Sacramento','Explore pizza maker, prep and cashier roles at Pizza Supreme Being in downtown Sacramento. See benefits and apply online. Résumés and references are optional.',
+page('careers','Pizza Shop Jobs in Sacramento','Explore pizza maker, prep and cashier roles at Pizza Supreme Being in downtown Sacramento. Apply online with a PDF résumé and three references.',
  `<section class="cover texture"><div class="wrap split"><div>
  ${ink('Careers')}<p>We built this independent pizza shop from scratch at 14th &amp; O in Sacramento. If you share our DIY spirit and like working with your hands, we’d love to meet you.</p>
  ${btn('#apply','Apply now')}</div>
@@ -364,13 +364,13 @@ page('careers','Pizza Shop Jobs in Sacramento','Explore pizza maker, prep and ca
  ${contactFields}
  <label>Role<select name="role" required><option value="">Choose a role</option>${jobs.map(([title])=>'<option>'+escape(title)+'</option>').join('')}</select></label>
  <div class="wide resume-upload">
- <label for="resume">Résumé (optional)</label>
+ <label for="resume">Résumé (required)</label>
  <small id="resume-help">PDF up to 5 MB</small>
- <input type="file" id="resume" name="resume" accept=".pdf,application/pdf" aria-describedby="resume-help">
+ <input type="file" id="resume" name="resume" accept=".pdf,application/pdf" aria-describedby="resume-help" required>
  <button type="button" class="remove-resume" hidden>Remove résumé</button>
  </div>
- <fieldset class="wide references"><legend>References (optional)</legend><p>Add up to three people who’ve agreed to be contacted. Include a name and phone number or email for each.</p>
- ${[1,2,3].map(i=>'<label>Reference '+i+'<input name="reference'+i+'" maxlength="140"></label>').join('')}</fieldset>
+ <fieldset class="wide references"><legend>References (required)</legend><p>List three people who’ve agreed to be contacted. Include a name and phone number or email for each.</p>
+ ${[1,2,3].map(i=>'<label>Reference '+i+'<input name="reference'+i+'" maxlength="140" required></label>').join('')}</fieldset>
  ${submitFields('Submit application')}</div></section>
  <section class="white-page"><div class="wrap jobs">
  <h2>Shop hours</h2>

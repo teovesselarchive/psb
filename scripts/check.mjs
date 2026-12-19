@@ -33,11 +33,11 @@ for (const path of readdirSync(root,{recursive:true}).filter(p=>p.endsWith('.htm
   }
   if (path==='catering/index.html') assert.doesNotMatch(html,/Prefer email|catering@pizzasupremebeing/i);
   if (path==='careers/index.html') {
-    assert.match(html, /<fieldset class="wide references"><legend>References \(optional\)<\/legend>/);
+    assert.match(html, /<fieldset class="wide references"><legend>References \(required\)<\/legend>/);
     assert.doesNotMatch(html.split('id="job-application"')[1].split('</form>')[0], /<details/);
-    assert.match(html, /type="file" id="resume" name="resume" accept=".pdf,application\/pdf"/);
-    assert.equal(matches(html,/<input [^>]*name="reference[123]"/g).length,3);
-    assert.doesNotMatch(html,/<input (?=[^>]*name="(?:resume|reference[123])")[^>]*required|Résumé link|Have a résumé file/i);
+    assert.match(html, /type="file" id="resume" name="resume" accept=".pdf,application\/pdf"[^>]* required/);
+    assert.equal(matches(html,/<input [^>]*name="reference[123]"[^>]* required/g).length,3);
+    assert.doesNotMatch(html,/(?:Résumé|References) \(optional\)|Résumé link|Have a résumé file/i);
     assert.match(html,/Questions\? <a href="mailto:work@pizzasupremebeing\.com/);
   }
   const url=base+path.replace(/index\.html$/,'');

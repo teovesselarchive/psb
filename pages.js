@@ -141,7 +141,7 @@ if (intake && window.crypto?.randomUUID) {
       const file=resume.files[0];
       removeResume.hidden=!file;
       resume.setCustomValidity(file && (!/\.pdf$/i.test(file.name) || !file.size || file.size>5*1024*1024)
-        ? 'Choose a PDF up to 5 MB, or remove the résumé to apply without it.' : '');
+        ? 'Choose a valid PDF up to 5 MB.' : '');
       if (!resume.validity.valid) resume.reportValidity();
     });
     removeResume.addEventListener('click',()=>{
@@ -192,7 +192,7 @@ if (intake && window.crypto?.randomUUID) {
       }
       const res=await fetch(url,{method:'POST',credentials:'omit',signal:controller.signal,headers,body});
       if (file && [400,413,415,422].includes(res.status)) {
-        response.textContent='Check your details and choose a valid PDF up to 5 MB, or remove the résumé and submit without it.';
+        response.textContent='Check your details, include all three references and attach a valid PDF résumé up to 5 MB.';
         return;
       }
       if (!res.ok || (await res.json())?.ok!==true) throw Error('Not confirmed');
