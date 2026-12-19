@@ -28,8 +28,24 @@ document.addEventListener('click',e=>{if(!e.target.closest('header')||e.target.c
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('header').classList.contains('open')){nav(false);$('.nav-button').focus()}});
 matchMedia('(min-width:851px)').addEventListener('change',()=>nav(false));
 let slide=0,available=[],selectedItem;
+const desktopPans=matchMedia('screen and (min-width:1024px) and (hover:hover)');
+let selectedPan;
+function renderPans(){
+ for (const frame of $$('.pan-photo')){
+  if (!desktopPans.matches){frame.replaceChildren();continue}
+  const img=new Image();
+  img.loading='lazy';
+  img.decoding='async';
+  img.alt='';
+  img.src=frame.dataset.thumb;
+  frame.replaceChildren(img);
+ }
+ if (selectedPan && dialog?.open) showPhoto(0);
+}
+desktopPans.addEventListener('change',renderPans);
+renderPans();
 function showPhoto(mode){
- const photo=assets[mode?selectedItem[6]:selectedItem[5]];
+ const photo=selectedPan && desktopPans.matches ? selectedPan : assets[mode?selectedItem[6]:selectedItem[5]];
  $('.dishshot').hidden=!photo;
  if(photo){$('.dishshot img').src=photo;$('.dishshot img').alt=selectedItem[0]+(selectedItem[4]?.endsWith('-wings')?' wings':mode?' slice':'')}
  else $('.dishshot img').removeAttribute('src');
@@ -40,6 +56,7 @@ $$('.formats button').forEach((el,i)=>el.onclick=()=>showPhoto(i));
 function openDish(i,j,mode=0){
  const [section,note,labels,rows,options={}]=menu[i];
  selectedItem=rows[j];
+ selectedPan=section==='Squares' ? $('#squares .dish-expand[data-item="'+j+'"]')?.closest('.dish').querySelector('.pan-photo')?.dataset.full : null;
  const [name,description,,,key,,,orderable,award]=selectedItem;
  const title=options.item?.replace('{flavor}',name)||name;
  const special=options.special===name;

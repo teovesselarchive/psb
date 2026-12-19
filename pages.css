@@ -584,18 +584,13 @@ footer .design-credit{font-size:.93rem;display:inline-flex;align-items:center;ga
 #estimate{container-type:inline-size;user-select:text;overflow-wrap:anywhere;margin:0 0 20px}
 .ticket h3{margin-bottom:4px}
 .crew-count{padding-bottom:18px}
-.estimate-row{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;padding:17px 0;border-top:1.5px dashed currentColor;font-size:1.1rem}
-.estimate-row small{display:block;font-size:.93rem;margin-top:2px}
-.estimate-price{font-variant-numeric:tabular-nums}
-.estimate-total{border-top:2px solid;align-items:center;padding-bottom:0}
-.estimate-total .estimate-price{font:900 clamp(1.8rem,8cqi,2.6rem)/1.12 var(--cooper);letter-spacing:-.035em;background:linear-gradient(transparent 62%,var(--green) 62%)}
-.ticket .price-help,.ticket .pickup-note{font-size:.94rem;margin-bottom:12px}
+.plan-row{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;padding:18px 0;border-top:var(--rule)}
+.plan-row:last-child{border-bottom:var(--rule)}
+.plan-row strong{font:900 clamp(1.65rem,7cqi,2.25rem)/1.08 var(--cooper);letter-spacing:-.035em}
+.plan-row span{font-size:1rem}
+.ticket .price-help,.ticket .pickup-note{font-size:.95rem;margin-bottom:10px}
 .ticket .pickup-note{margin-bottom:20px}
-@container (max-width:370px){
- .estimate-row{font-size:1rem;gap:6px}
- .estimate-row small{font-size:.86rem}
- .estimate-total{display:grid}
-}
+@container (max-width:365px){.plan-row{flex-direction:column;padding:13px 0}}
 @container (max-width:490px){
  .math-row{flex-direction:column;align-items:stretch;padding:14px 0}
  .stepper,.portions{width:100%}
@@ -655,3 +650,18 @@ footer .design-credit{font-size:.93rem;display:inline-flex;align-items:center;ga
 }
 @media screen and (max-width:360px){#dips .dish{gap:6px}}
 @media print{.dip-thumb{display:none}}
+
+
+.pan-photo{display:none}
+@media screen and (min-width:1024px) and (hover:hover){
+ #squares .food-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:3%}
+ #squares .food-list li{border:0}
+ #squares .dish{display:block;padding:0}
+ #squares .pan-photo{display:grid;place-items:center;position:relative;aspect-ratio:1.32;margin-bottom:18px}
+ .pan-photo img{width:100%;height:auto;position:absolute;filter:drop-shadow(2px 4px var(--black));transform:rotate(-2deg)}
+ #squares li:nth-child(even) .pan-photo img{transform:rotate(2deg)}
+ #squares .dish-expand>span{top:0;background:white}
+ #squares .dish-expand:is(:hover,:focus-visible)>span{background:var(--green)}
+ #squares .numbers{margin:9px 0}
+ #squares .single{background:linear-gradient(transparent 50%,var(--green) 50%)}
+}

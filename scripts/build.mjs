@@ -138,7 +138,9 @@ function dishCards(i) {
   const special = key==='al-pastor' || name===options.special;
   const choices = options.choices?.[key];
   const thumb = id && images[id].replace('-angled.webp','.webp').replace('.webp','-thumb.webp');
-  const pic = ids[i]==='dips' && thumb ? `<img class="dip-thumb" loading="lazy" decoding="async" width="156" height="156" src="${thumb}" alt="">` :
+  const pan = ids[i]==='squares' && name.endsWith(' Square') ? name.slice(0,-7).toLowerCase().replaceAll(' ','-')+'-square' : '';
+  const pic = pan ? `<span class="pan-photo" data-thumb="assets/${pan}-540.webp" data-full="assets/${pan}-960.webp"></span>` :
+    ids[i]==='dips' && thumb ? `<img class="dip-thumb" loading="lazy" decoding="async" width="156" height="156" src="${thumb}" alt="">` :
     grid && id ? `<span class="pizza-art"><img class="round" loading="${j<2?'eager':'lazy'}" width="500" height="500" src="${images[id]}" srcset="${images[id].replace('.webp','-360.webp')} 360w, ${images[id].replace('.webp','-540.webp')} 540w" sizes="(max-width: 340px) 85vw, (max-width: 850px) 44vw, (max-width: 1050px) 30vw, 265px" data-name="${escape(name)}" data-pie="${images[id]}" data-slice="${images[slice]}" alt="${escape(name)} sourdough pizza"><img class="name-tape" loading="lazy" src="${images['t-'+key]}" alt=""></span>`:'';
   return `<li><article class="dish" id="${escape(anchor)}">
 ${pic}
@@ -254,8 +256,7 @@ page('accessibility','Accessibility and Text Menu','Get help with an order, cont
  </div></div>`);
 
 const inquiry = '#inquiry';
-const prices = menu[ids.indexOf('pizza')][3].map(row=>row[3]).filter(Number.isFinite);
-const lowPie=Math.min(...prices), highPie=Math.max(...prices), trayPrice=78;
+const trayPrice=78;
 const contactFields = `
  <label>Your name<input required name="name" autocomplete="name" maxlength="90"></label>
  <label>Phone<input required type="tel" name="phone" autocomplete="tel" maxlength="32"></label>
@@ -264,7 +265,7 @@ const contactFields = `
 const submitFields = label => `<div class="wide submit-row"><button class="btn white" type="submit">${label}</button>
  <a class="inline" href="privacy/index.html">Privacy policy</a></div></form>
  <p class="form-response" role="status" tabindex="-1"></p>`;
-page('catering','Pizza Catering in Sacramento','Plan pizza catering in Sacramento. Estimate 20-inch sourdough pies and choose your salad trays, then request a pickup or delivery quote.',
+page('catering','Pizza Catering in Sacramento','For pizza catering in Sacramento, calculate how many 20-inch sourdough pies to order and choose your salad trays, then request a pickup or delivery quote.',
  `<section class="cover texture"><div class="wrap split">
  <div>${ink('Catering')}<p>Each 20″ sourdough pizza comes in eight big slices. Figure about four people to a pie.</p>
  <div class="pair">${btn(inquiry,'Request catering')}${btn('#plan','Pizza Math','white')}</div></div>
@@ -272,7 +273,7 @@ page('catering','Pizza Catering in Sacramento','Plan pizza catering in Sacrament
  </div></section>${checks}
  <div class="white-page"><section class="wrap planning" id="plan" aria-labelledby="plan-title">
  <div class="math"><h2 id="plan-title">Pizza Math</h2>
- <div class="calculator" data-low="${lowPie}" data-high="${highPie}" data-tray="${trayPrice}" hidden>
+ <div class="calculator" data-tray="${trayPrice}" hidden>
  <div class="math-row">
  <div><label for="guests" class="heavy">How many people?</label><small>8 slices per pie</small></div>
  <div class="stepper"><button type="button" aria-label="One fewer guest" id="subtract">−</button><input type="number" id="guests" value="24" inputmode="numeric" min="1" required><button type="button" aria-label="One more guest" id="add">+</button></div>
@@ -290,9 +291,9 @@ page('catering','Pizza Catering in Sacramento','Plan pizza catering in Sacrament
  <p class="salad-options" aria-describedby="food-advisory">Choose from Caesar*, wedge or seasonal grain salad.</p>
  ${advisory}
  </div>
- <div class="ticket">${slizSticker}<h3 class="heavy">Your estimate</h3>
- <div id="estimate" role="status" aria-atomic="true">Whole pies $${lowPie}–$${highPie} each. Salad trays $${trayPrice} each.</div>
- <p class="price-help">Prices vary by <a class="inline" href="menu/index.html#pizza">pizza</a>. Half &amp; Half is quoted separately.</p>
+ <div class="ticket">${slizSticker}<h3 class="heavy">Your pizza plan</h3>
+ <div id="estimate" role="status" aria-atomic="true">Price varies by pizza. Salad trays are $${trayPrice} each.</div>
+ <p class="price-help"><a class="inline" href="menu/index.html#pizza">See the pizza menu</a></p>
  <p class="pickup-note">Pickup available. Delivery requires a $500 order.</p>
  ${btn(inquiry,'Request a quote')}
  </div></section></div>
