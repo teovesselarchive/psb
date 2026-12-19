@@ -98,7 +98,8 @@ if ($('.calculator')) {
     const quantity=(count,label)=>count+' '+label+(count===1?'':'s');
     const items=[ui('span','crew-count heavy',quantity(n,'guest')+' · '+slices+' slices each'),
       ui('strong','',quantity(plan.pies,'pie')),
-      ui('span','',plan.slices+' slices total')];
+      ui('span','',plan.slices+' slices total'),
+      ui('small','pizza-price-note','Price varies by pizza.')];
     if(t) items.push(ui('strong','salad-count',quantity(t,'salad tray')),
       ui('span','','About '+plan.servings+' servings'),
       ui('span','sr',$('#tray-cost').textContent));

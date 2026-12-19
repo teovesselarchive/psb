@@ -287,7 +287,7 @@ page('catering','Pizza Catering in Sacramento','Plan pizza catering in Sacrament
  ${advisory}
  </div>
  <div class="ticket">${slizSticker}<h3 class="heavy">For the crew</h3>
- <div id="estimate" role="status" aria-atomic="true">One pie feeds four people at two slices each.</div>
+ <div id="estimate" role="status" aria-atomic="true">One pie feeds four people at two slices each. <small class="pizza-price-note">Price varies by pizza.</small></div>
  <p>Tell us which <a class="inline" href="menu/index.html#pizza">pizzas</a> and salads you’d like. We’ll send a full quote within 48 hours.</p>
  <p class="pickup-note">Pickup available. Delivery requires a $500 order.</p>
  ${btn(inquiry,'Request a quote')}

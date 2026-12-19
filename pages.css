@@ -584,6 +584,7 @@ footer .design-credit{font-size:.93rem;display:inline-flex;align-items:center;ga
 #estimate{font-size:1.05rem;padding-block:20px;border-block:2px dashed;user-select:text;margin-bottom:18px;overflow-wrap:anywhere}
 #estimate strong{display:block;font:900 clamp(2.6rem,5vw,4.5rem)/1.08 var(--cooper);letter-spacing:-.04em}
 #estimate .crew-count{display:block;font-size:1rem;margin-bottom:10px}
+#estimate .pizza-price-note{display:block;margin-top:4px;font-size:.93rem}
 #estimate .salad-count{border-top:var(--rule);margin-top:16px;padding-top:14px;font-size:clamp(1.8rem,3vw,2.6rem)}
 .ticket .pickup-note{font-size:.95rem}
 @container (max-width:490px){
