@@ -40,15 +40,6 @@ const dishTitle = (i,name) => menu[i][4]?.item?.replace('{flavor}',name) || name
 
 // Match internal links to the clean URLs in the canonical tags and sitemap.
 const publish = html => seo.version(html)
- .replace(/<a\b[^>]*\shref="([^"]+)"[^>]*>/g,(tag,href)=>{
-   // Keep local controls and device actions in place. Open press and page links separately.
-   if (/^(?:mailto:|tel:)/i.test(href) || tag.includes('data-label=')) return tag;
-   if (href.startsWith('#') && href!=='#accolades' && !tag.includes('data-press')) return tag;
-   const clean=tag.replace(/\s(?:target|rel|title)="[^"]*"/g,'');
-   if (tag.includes('aria-current="page"')) return clean;
-   const title=href.includes('square.site/')?'Open Square':href.includes('instagram.com/')?'Open Instagram':'Open';
-   return clean.slice(0,-1)+' target="_blank" rel="noopener noreferrer" title="'+title+' in a new tab">';
- })
  .replace(/href="((?:[\w.-]+\/)*)index\.html(?=["#])/g,(_,path)=>'href="'+(path||'./'));
 const seo = createSEO({root,menu,images,ids,sections,dishTitle,square,instagram,map,escape});
 
@@ -420,7 +411,7 @@ for (const p of products){
  </div><div class="product-copy">
  <h1 class="cooper">${p.name}</h1><p class="product-price" data-price="${p.price}">${money(p.price)}</p>
  <p>${p.copy}</p>${p.note?'<p>'+p.note+'</p>':''}
- ${p.type==='jersey'?`<a class="inline heavy" href="${photos[5]}" target="_blank" rel="noopener">Open full size chart</a>${jerseyGuide}`:''}
+ ${p.type==='jersey'?`<a class="inline heavy" href="${photos[5]}">Open full size chart</a>${jerseyGuide}`:''}
  <div class="buy-options">${btn(square,'Shop on Square')}</div>
  </div></section>
  ${checks}

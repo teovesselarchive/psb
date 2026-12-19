@@ -30,10 +30,12 @@ for (const path of readdirSync(root,{recursive:true}).filter(p=>p.endsWith('.htm
   assert.equal(matches(html,/<h1\b/g).length,1,path);
   assert.doesNotMatch(html,/&(?:amp;)?item=|(?:cart|order)\/index\.html|id="cart-data"|id="copy-plan"/,path);
   assert.equal((html.match(/<form\b/g)||[]).length,["index.html","careers/index.html","catering/index.html"].includes(path)||path.startsWith("merch/")?1:0,path);
+  assert.equal((html.match(/target="_blank"/g)||[]).length,path==="index.html"?3:0,path);
   for (const a of matches(html,/<a\b([^>]*>[\s\S]*?)<\/a>/g)) {
-    if (/href="https?:|href="#accolades"|data-press/.test(a)) {
-      assert.ok(a.includes('target="_blank"') && a.includes('rel="noopener noreferrer"'),path);
-    }
+    const article = /href="https:\/\/(?:www\.foodnetwork\.com|pizzatoday\.com|www\.esquire\.com)\//.test(a);
+    assert.equal(a.includes('target="_blank"'),article,path+' '+a.slice(0,100));
+    if (article) assert.ok(a.includes('rel="noopener noreferrer"'),path);
+    else assert.ok(!a.includes('new tab'),path);
     const label=a.split('>').slice(1).join('>').replace(/<[^>]*>/g,'').trim();
     if (/^(?:order\b|shop on square)/i.test(label)) assert.ok(a.includes('href="'+order+'"'),path+' '+label);
   }
