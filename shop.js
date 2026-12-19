@@ -66,8 +66,9 @@ function openDish(i,j,mode=0){
  // Browsing a dish never starts an order. Square owns every selection and the cart.
  const link=$('#dish-cta');
  link.href=online?orderURL:visitURL;
- link.target=online?'_blank':'_self';
- link.title=online?'Open Square in a new tab':'Visit the shop';
+ link.target='_blank';
+ link.rel='noopener noreferrer';
+ link.title=online?'Open Square in a new tab':'Visit the shop in a new tab';
  $('#dish-cta').textContent=online?'Order Now':'Visit the Shop';
  showPhoto(mode);dialog.showModal();dialog.scrollTop=0
 }

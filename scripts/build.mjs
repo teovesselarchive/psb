@@ -40,10 +40,14 @@ const dishTitle = (i,name) => menu[i][4]?.item?.replace('{flavor}',name) || name
 
 // Match internal links to the clean URLs in the canonical tags and sitemap.
 const publish = html => seo.version(html)
- .replace(/<a\b[^>]*href="https:\/\/(?:www\.instagram\.com|curbyourpickup\.square\.site)\/[^"]*"[^>]*>/g,tag=>{
-   const clean = tag.replace(/\s(?:target|rel|title)="[^"]*"/g,'');
-   const provider=tag.includes('instagram.com')?'Instagram':'Square';
-   return clean.slice(0,-1)+' target="_blank" rel="noopener noreferrer" title="Open '+provider+' in a new tab">';
+ .replace(/<a\b[^>]*\shref="([^"]+)"[^>]*>/g,(tag,href)=>{
+   // Keep local controls and device actions in place. Open press and page links separately.
+   if (/^(?:mailto:|tel:)/i.test(href) || tag.includes('data-label=')) return tag;
+   if (href.startsWith('#') && href!=='#accolades' && !tag.includes('data-press')) return tag;
+   const clean=tag.replace(/\s(?:target|rel|title)="[^"]*"/g,'');
+   if (tag.includes('aria-current="page"')) return clean;
+   const title=href.includes('square.site/')?'Open Square':href.includes('instagram.com/')?'Open Instagram':'Open';
+   return clean.slice(0,-1)+' target="_blank" rel="noopener noreferrer" title="'+title+' in a new tab">';
  })
  .replace(/href="((?:[\w.-]+\/)*)index\.html(?=["#])/g,(_,path)=>'href="'+(path||'./'));
 const seo = createSEO({root,menu,images,ids,sections,dishTitle,square,instagram,map,escape});
