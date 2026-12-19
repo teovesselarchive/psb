@@ -287,8 +287,7 @@ page('catering','Pizza Catering in Sacramento','Plan pizza catering in Sacrament
  ${btn(inquiry,'Request a quote')}
  </div></section></div>
  <section class="apply" id="inquiry"><div class="wrap">
- <div><h2>Request a quote</h2><p>Tell us what you’re planning. We’ll get back to you within 48 hours. Your request doesn’t reserve a date.</p>
- <p>Prefer email? <a href="mailto:catering@pizzasupremebeing.com">catering@pizzasupremebeing.com</a></p></div>
+ <div><h2>Request a quote</h2><p>Tell us what you’re planning. We’ll get back to you within 48 hours. Your request doesn’t reserve a date.</p></div>
  <form id="catering-inquiry" data-kind="catering" class="psb-form" method="post" hidden>
  ${contactFields}
  <label>Company (optional)<input name="company" autocomplete="organization" maxlength="140"></label>
@@ -332,8 +331,8 @@ const jobs = [
  ['Dishwasher & prep','Prep ingredients, wash dishes and keep the kitchen clean. Make sure the crew has clean pans and equipment ready for the next order.'],
  ['Cashier & food runner','Welcome people in, walk them through the slices at the counter and take orders. Get each pie to the right table while it’s hot.']
 ];
-const apply = 'mailto:work@pizzasupremebeing.com?subject='+encodeURIComponent('Pizza Supreme Being job application');
-page('careers','Pizza Shop Jobs in Sacramento','Explore pizza maker, prep and cashier roles at Pizza Supreme Being in downtown Sacramento. See benefits and apply with a résumé and three references.',
+const apply = 'mailto:work@pizzasupremebeing.com?subject='+encodeURIComponent('Question about working at Pizza Supreme Being');
+page('careers','Pizza Shop Jobs in Sacramento','Explore pizza maker, prep and cashier roles at Pizza Supreme Being in downtown Sacramento. See benefits and apply online. Résumés and references are optional.',
  `<section class="cover texture"><div class="wrap split"><div>
  ${ink('Careers')}<p>We built this independent pizza shop from scratch at 14th &amp; O in Sacramento. If you share our DIY spirit and like working with your hands, we’d love to meet you.</p>
  ${btn('#apply','Apply now')}</div>
@@ -348,13 +347,18 @@ page('careers','Pizza Shop Jobs in Sacramento','Explore pizza maker, prep and ca
  <p>We offer flexible schedules, a 401(k) and, of course, pizza.</p>
  </div></section>
  <section class="apply" id="apply"><div class="wrap">
- <div><h2>Apply to PSB</h2><p>Have a résumé file instead of a link? Email it with your role and three references to <a href="${apply}">work@pizzasupremebeing.com</a>.</p></div>
- <form id="job-application" data-kind="careers" class="psb-form" method="post" hidden>
+ <div><h2>Apply to PSB</h2><p>Questions? <a href="${apply}">work@pizzasupremebeing.com</a>.</p></div>
+ <form id="job-application" enctype="multipart/form-data" data-kind="careers" class="psb-form" method="post" hidden>
  ${contactFields}
  <label>Role<select name="role" required><option value="">Choose a role</option>${jobs.map(([title])=>'<option>'+escape(title)+'</option>').join('')}</select></label>
- <label class="wide">Résumé link<input required type="url" name="resume" placeholder="https://" pattern="https://.+" maxlength="1500"><small>Give work@pizzasupremebeing.com permission to view your résumé.</small></label>
- <fieldset class="wide"><legend>Three references</legend><p>Include a name and phone number or email for each. Ask permission first.</p>
- ${[1,2,3].map(i=>'<label>Reference '+i+'<input required name="reference'+i+'" maxlength="140"></label>').join('')}</fieldset>
+ <div class="wide resume-upload">
+ <label for="resume">Résumé (optional)</label>
+ <small id="resume-help">PDF up to 5 MB</small>
+ <input type="file" id="resume" name="resume" accept=".pdf,application/pdf" aria-describedby="resume-help">
+ <button type="button" class="remove-resume" hidden>Remove résumé</button>
+ </div>
+ <fieldset class="wide references"><legend>References (optional)</legend><p>Add up to three people who’ve agreed to be contacted. Include a name and phone number or email for each.</p>
+ ${[1,2,3].map(i=>'<label>Reference '+i+'<input name="reference'+i+'" maxlength="140"></label>').join('')}</fieldset>
  ${submitFields('Submit application')}</div></section>
  <section class="white-page"><div class="wrap jobs">
  <h2>Shop hours</h2>
@@ -446,7 +450,7 @@ policy('privacy','Privacy Policy','How Pizza Supreme Being handles website visit
  <h2>Merch drops and newsletters</h2>
  <p>If you sign up, we store your email address, signup source, consent and subscription status in Lovable Cloud. We use this list for Pizza Supreme Being newsletters and merch announcements. To leave the list, email <a href="mailto:info@pizzasupremebeing.com?subject=Unsubscribe">info@pizzasupremebeing.com</a> with the subject “Unsubscribe.”</p>
  <h2>Messages and applications</h2>
- <p>When you submit a form, we store your contact details and event or application information in Lovable Cloud for the shop to review. If you email or call, we use the contact details and information you give us to answer your question or help with an order. If you apply for a job, we use your résumé and references to evaluate your application. Please get permission before sending someone’s contact details.</p>
+ <p>When you submit a form, we store your contact details and event or application information in Lovable Cloud for the shop to review. If you email or call, we use the contact details and information you give us to answer your question or help with an order. If you choose to include a résumé or references, we use them to review your application. We store uploaded résumés privately and send the hiring team a temporary download link. Please get permission before sending someone’s contact details.</p>
  <h2>Ordering through Square</h2>
  <p>Order buttons open Square. You enter your selections and payment information there. Square processes your payment and may provide us with your name, contact information, order details, pickup time, delivery address and payment status so we can fulfill your order and help with issues.</p>
  <p>Square and delivery providers handle information under their own policies. Read <a href="https://squareup.com/us/en/legal/general/privacy-no-account">Square’s customer privacy notice</a>. Other links, such as Instagram and Google Maps, also take you to sites with their own privacy practices.</p>

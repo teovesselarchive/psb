@@ -615,3 +615,9 @@ footer .design-credit{font-size:.93rem;display:inline-flex;align-items:center;ga
 @media(min-width:461px){.drop-list .btn{grid-area:1/2}}
 @media(max-width:460px){.drop-list form{grid-template-columns:1fr}.drop-list .btn{grid-row:3}}
 @media print{.drop-list{display:none}}
+
+.resume-upload{min-width:0}
+.resume-upload input[type=file]{overflow:hidden;text-overflow:ellipsis;padding:6px}
+.resume-upload input::file-selector-button{background:var(--black);color:white;padding:10px 14px;margin-right:12px;border:0;border-radius:2px;cursor:pointer;font:1rem var(--heavy)}
+.psb-form .remove-resume{background:none;border:0;text-decoration:underline;font:1rem Arial,sans-serif;padding:10px 0;color:inherit;cursor:pointer}
+.psb-form .references legend{margin-bottom:6px}

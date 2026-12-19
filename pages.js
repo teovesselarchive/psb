@@ -109,6 +109,24 @@ if (intake && window.crypto?.randomUUID) {
   const submit = intake.querySelector('button[type="submit"]');
   const label = submit.textContent;
   const kind = intake.dataset.kind;
+  const resume = intake.elements.namedItem('resume');
+  const removeResume = intake.querySelector('.remove-resume');
+  if (resume) {
+    resume.addEventListener('change',()=>{
+      const file=resume.files[0];
+      removeResume.hidden=!file;
+      resume.setCustomValidity(file && (!/\.pdf$/i.test(file.name) || !file.size || file.size>5*1024*1024)
+        ? 'Choose a PDF up to 5 MB, or remove the résumé to apply without it.' : '');
+      if (!resume.validity.valid) resume.reportValidity();
+    });
+    removeResume.addEventListener('click',()=>{
+      resume.value='';
+      resume.setCustomValidity('');
+      removeResume.hidden=true;
+      requestId=crypto.randomUUID();
+      resume.focus();
+    });
+  }
   const date = intake.elements.namedItem('date');
   if (date) date.min = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Los_Angeles'}).format(new Date());
   let requestId = crypto.randomUUID();
@@ -120,31 +138,44 @@ if (intake && window.crypto?.randomUUID) {
     e.preventDefault();
     if (submit.disabled) return;
     const data = Object.fromEntries(new FormData(intake));
+    const file=resume?.files[0];
+    delete data.resume;
     for (const [field,raw] of Object.entries(data)) {
       const input = intake.elements.namedItem(field);
       data[field] = raw.trim();
       if (input.required && !data[field]) input.setCustomValidity('Please fill out this field.');
       if (field==='phone' && raw.replace(/\D/g,'').length<7) input.setCustomValidity('Enter a phone number including the area code.');
-      if (field==='resume' && !/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}([/?#]\S*)?$/i.test(data[field])) input.setCustomValidity('Use a full https:// link to your résumé.');
     }
     if (!intake.reportValidity()) return;
     submit.disabled=true;
     submit.textContent='Sending…';
     response.textContent='';
     const controller=new AbortController();
-    const timer=setTimeout(()=>controller.abort(),20000);
+    const timer=setTimeout(()=>controller.abort(),file?90000:20000);
     try {
-      const res=await fetch(formAPI+'psb_submit',{
-        method:'POST',credentials:'omit',signal:controller.signal,
-        headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},
-        body:JSON.stringify({payload:{...data,kind,request_id:requestId}})
-      });
+      const headers={apikey:key,Authorization:'Bearer '+key};
+      const payload={...data,kind,request_id:requestId};
+      let url=formAPI+'psb_submit',body;
+      if (kind==='careers') {
+        url='https://ozsdzcslicalkgbzwozo.supabase.co/functions/v1/psb-apply';
+        body=new FormData();
+        body.append('payload',JSON.stringify(payload));
+        if(file) body.append('resume',file,'resume.pdf');
+      } else {
+        headers['Content-Type']='application/json';
+        body=JSON.stringify({payload});
+      }
+      const res=await fetch(url,{method:'POST',credentials:'omit',signal:controller.signal,headers,body});
+      if (file && [400,413,415,422].includes(res.status)) {
+        response.textContent='Check your details and choose a valid PDF up to 5 MB, or remove the résumé and submit without it.';
+        return;
+      }
       if (!res.ok || (await res.json())?.ok!==true) throw Error('Not confirmed');
       intake.reset();
       intake.hidden=true;
       response.textContent=kind==='careers'?'Thanks! We received your application.':'Thanks! We received your request. Expect a reply within 48 hours. Your event is not booked yet.';
     } catch {
-      response.textContent='We couldn’t confirm your submission. Check your details and try again, or use the email address above.';
+      response.textContent='We couldn’t confirm your submission. Check your details and try again.';
     } finally {
       clearTimeout(timer);
       submit.disabled=false;
