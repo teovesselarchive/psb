@@ -113,6 +113,11 @@ for (const path of readdirSync(root,{recursive:true}).filter(p=>p.endsWith('.htm
       assert.ok(html.includes('aria-describedby="food-advisory"'),path);
     }
   }
+  if (path==='index.html' || path==='menu/index.html') {
+    const pans=matches(html, /class="pan-photo" data-full="([^"]+)-960.webp"><img src="\1-540.webp"/g);
+    assert.equal(new Set(pans).size,4,path+' square photos');
+    for(const pan of pans) assert.ok(existsSync(join(root,path,'..',pan+'-960.webp')));
+  }
   if (path==='menu/index.html') {
     const raw=JSON.parse(html.match(/id="menu-data">(.+?)<\/script>/)[1]);
     const rows=raw.flatMap(([,,labels,rows])=>rows.map(row=>({row,labels})));

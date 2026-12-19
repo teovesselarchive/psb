@@ -139,7 +139,7 @@ function dishCards(i) {
   const choices = options.choices?.[key];
   const thumb = id && images[id].replace('-angled.webp','.webp').replace('.webp','-thumb.webp');
   const pan = ids[i]==='squares' && name.endsWith(' Square') ? name.slice(0,-7).toLowerCase().replaceAll(' ','-')+'-square' : '';
-  const pic = pan ? `<span class="pan-photo" data-thumb="assets/${pan}-540.webp" data-full="assets/${pan}-960.webp"></span>` :
+  const pic = pan ? `<span class="pan-photo" data-full="assets/${pan}-960.webp"><img src="assets/${pan}-540.webp" width="540" height="540" loading="lazy" decoding="async" alt="${escape(name)} whole pan"></span>` :
     ids[i]==='dips' && thumb ? `<img class="dip-thumb" loading="lazy" decoding="async" width="156" height="156" src="${thumb}" alt="">` :
     grid && id ? `<span class="pizza-art"><img class="round" loading="${j<2?'eager':'lazy'}" width="500" height="500" src="${images[id]}" srcset="${images[id].replace('.webp','-360.webp')} 360w, ${images[id].replace('.webp','-540.webp')} 540w" sizes="(max-width: 340px) 85vw, (max-width: 850px) 44vw, (max-width: 1050px) 30vw, 265px" data-name="${escape(name)}" data-pie="${images[id]}" data-slice="${images[slice]}" alt="${escape(name)} sourdough pizza"><img class="name-tape" loading="lazy" src="${images['t-'+key]}" alt=""></span>`:'';
   return `<li><article class="dish" id="${escape(anchor)}">
