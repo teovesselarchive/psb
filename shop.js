@@ -28,12 +28,52 @@ document.addEventListener('click',e=>{if(!e.target.closest('header')||e.target.c
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('header').classList.contains('open')){nav(false);$('.nav-button').focus()}});
 matchMedia('(min-width:851px)').addEventListener('change',()=>nav(false));
 let slide=0,available=[],selectedItem;
-let selectedPan;
+let selectedDish, cancelDishPhoto;
+function displayDishPhoto(photo,alt,mode){
+ cancelDishPhoto?.();
+ const frame=$('.dishshot');
+ const slot=frame.querySelector('img');
+ frame.hidden=!photo;
+ if(!photo){
+   slot.replaceWith(new Image());
+   return;
+ }
+ // Only reuse a thumbnail belonging to this dish and this view.
+ const thumb=selectedDish?.querySelector('.pan-photo img,.dip-thumb,.round');
+ const preview=thumb?.complete && thumb.naturalWidth &&
+   (!thumb.matches('.round') || (thumb.currentSrc===new URL(thumb.dataset.slice,document.baseURI).href)===Boolean(mode));
+ const image=new Image();
+ image.alt=alt;
+ image.fetchPriority='high';
+ const placeholder=new Image();
+ placeholder.alt='';
+ if(preview) placeholder.src=thumb.currentSrc || thumb.src;
+ else placeholder.style.visibility='hidden';
+ slot.replaceWith(placeholder);
+ const finish=preview ? null : globalThis.psbWait?.(frame);
+ let active=true;
+ cancelDishPhoto=()=>{
+   active=false;
+   image.onload=image.onerror=null;
+   finish?.();
+ };
+ image.onload=async()=>{
+   if(image.decode) await image.decode().catch(()=>{});
+   if(!active)return;
+   finish?.();
+   placeholder.replaceWith(image);
+ };
+ image.onerror=()=>{
+   if(!active)return;
+   finish?.();
+   if(!preview) frame.hidden=true;
+ };
+ image.src=photo;
+}
 function showPhoto(mode){
- const photo=selectedPan || assets[mode?selectedItem[6]:selectedItem[5]];
- $('.dishshot').hidden=!photo;
- if(photo){$('.dishshot img').src=photo;$('.dishshot img').alt=selectedItem[0]+(selectedItem[4]?.endsWith('-wings')?' wings':mode?' slice':'')}
- else $('.dishshot img').removeAttribute('src');
+ const photo=selectedDish?.querySelector('.pan-photo')?.dataset.full || assets[mode?selectedItem[6]:selectedItem[5]];
+ const alt=selectedItem[0]+(selectedItem[4]?.endsWith('-wings')?' wings':mode?' slice':'');
+ displayDishPhoto(photo,alt,mode);
  $('.formats').hidden=!(selectedItem[6]&&assets[selectedItem[6]]);
  $$('.formats button').forEach((el,i)=>el.setAttribute('aria-pressed',String(mode===i)))
 }
@@ -41,7 +81,7 @@ $$('.formats button').forEach((el,i)=>el.onclick=()=>showPhoto(i));
 function openDish(i,j,mode=0){
  const [section,note,labels,rows,options={}]=menu[i];
  selectedItem=rows[j];
- selectedPan=section==='Squares' ? $('#squares .dish-expand[data-item="'+j+'"]')?.closest('.dish').querySelector('.pan-photo')?.dataset.full : null;
+ selectedDish=$('.dish-expand[data-group="'+i+'"][data-item="'+j+'"]')?.closest('.dish');
  const [name,description,,,key,,,orderable,award]=selectedItem;
  const title=options.item?.replace('{flavor}',name)||name;
  const special=options.special===name;
@@ -78,6 +118,7 @@ function openDish(i,j,mode=0){
  showPhoto(mode);dialog.showModal();dialog.scrollTop=0
 }
 if(dialog){
+dialog.addEventListener('close',()=>{if(!dialog.open)cancelDishPhoto?.()});
 dialog.querySelector('.close').onclick=()=>dialog.close();
 dialog.addEventListener('click',event=>{if(event.target!==dialog)return;let rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close()});
 }
