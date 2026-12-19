@@ -52,6 +52,22 @@ const publish = html => seo.version(html)
  .replace(/href="((?:[\w.-]+\/)*)index\.html(?=["#])/g,(_,path)=>'href="'+(path||'./'));
 const seo = createSEO({root,menu,images,ids,sections,dishTitle,square,instagram,map,escape});
 
+function signup(source){
+ return `<section id="newsletter" class="drop-list texture" aria-labelledby="drop-title" hidden>
+ <div class="wrap">
+ <div><h2 id="drop-title">Get the drop</h2><p>New merch, shop news and the occasional slice of Sacramento.</p></div>
+ <div><form method="post" data-signup="${source}">
+ <label class="sr" for="drop-email">Email address</label>
+ <input id="drop-email" type="email" name="email" autocomplete="email" required maxlength="254" placeholder="Email address">
+ <label hidden>Website<input name="website" autocomplete="off" tabindex="-1"></label>
+ <button class="btn" type="submit">Sign me up</button>
+ <label class="opt-in"><input type="checkbox" name="consent" required><span>Email me Pizza Supreme Being newsletters and merch drop announcements.</span></label>
+ </form>
+ <p role="status" tabindex="-1"></p>
+ <a class="inline" href="privacy/index.html">Privacy policy</a></div>
+ </div></section>`;
+}
+
 function page(route,title,description,content,product) {
  const [section] = route.split('/');
  const up = '../'.repeat(route.split('/').length);
@@ -77,6 +93,7 @@ ${route==='menu'?tones:''}
 ${common(nav)}
 <main id="main" tabindex="-1">
 ${content}
+${section==="merch"?signup("merch"):""}
 </main>
 ${checks}
 ${common(foot)}
@@ -179,7 +196,7 @@ ${fullMenu.replaceAll('loading="eager"','loading="lazy"')}
 <!-- /full-menu -->`;
 const heroImage = extract(/<img [^>]*id="pie"[^>]*>/);
 const responsive = heroImage.match(/srcset="([^"]+)" sizes="([^"]+)"/);
-const front = home.replace(menuRegion,()=>homeMenu).replace(/<!-- seo -->[\s\S]*?<!-- \/seo -->/,()=>
+const front = home.replace(/(?:<section id="newsletter"[\s\S]*?<\/section>\s*)?<\/main>/,()=>signup('home')+'\n</main>').replace(menuRegion,()=>homeMenu).replace(/<!-- seo -->[\s\S]*?<!-- \/seo -->/,()=>
  `<!-- seo -->
 <link rel="preload" as="image" imagesrcset="${responsive[1]}" imagesizes="${responsive[2]}" fetchpriority="high">
 ${seo.head('', 'Pizza Supreme Being | Sourdough Pizza in Sacramento, CA', 'Grab a slice at 14th & O in downtown Sacramento or order a 20-inch sourdough pizza for pickup. See focaccia squares, wings, catering, prices and shop hours.')}
@@ -430,6 +447,8 @@ policy('privacy','Privacy Policy','How Pizza Supreme Being handles website visit
  <p>Our site code doesn’t set advertising cookies, load analytics or track you across websites. We don’t sell or share browsing data from this site for targeted advertising. The site behaves the same when your browser sends a Do Not Track signal.</p>
  <h2>What stays on your device</h2>
  <p>We use browser storage to remember your contrast, link and motion settings and your best River City Roll score. The game doesn’t send your score to us or publish a leaderboard. These entries can remain until you clear site data in your browser. Clearing it also resets your preferences and high score.</p>
+ <h2>Merch drops and newsletters</h2>
+ <p>If you sign up, we store your email address, signup source, consent and subscription status in Lovable Cloud. We use this list for Pizza Supreme Being newsletters and merch announcements. To leave the list, email <a href="mailto:info@pizzasupremebeing.com?subject=Unsubscribe">info@pizzasupremebeing.com</a> with the subject “Unsubscribe.”</p>
  <h2>Messages and applications</h2>
  <p>When you submit a form, we store your contact details and event or application information in Lovable Cloud for the shop to review. If you email or call, we use the contact details and information you give us to answer your question or help with an order. If you apply for a job, we use your résumé and references to evaluate your application. Please get permission before sending someone’s contact details.</p>
  <h2>Ordering through Square</h2>

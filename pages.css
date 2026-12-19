@@ -180,7 +180,7 @@
 .product-detail{padding-block:32px var(--space)}
 .product-detail>div:first-child{max-width:530px}
 .product-copy h1{font-size:clamp(3.25rem,5.38vw,5.6rem);text-wrap:balance}
-.product-copy .product-price{display:inline-block;padding:4px 15px;background:var(--green);font:900 1.6rem/1.12 var(--heavy);transform:rotate(-3deg);margin:26px 0 8px}
+.product-copy .product-price{display:inline-block;padding:4px 15px;background-color:var(--green);font:900 1.6rem/1.12 var(--heavy);transform:rotate(-3deg);margin:26px 0 8px}
 .product-copy small{display:block;margin-top:22px;font-size:.96rem;max-width:39ch}
 .angles{display:flex;justify-content:center;gap:10px;margin-top:36px;flex-wrap:wrap}
 .angles a{background:white;border:2px solid}
@@ -499,12 +499,10 @@ body :is(.special,.marker-special){
  white-space:nowrap;color:transparent;letter-spacing:normal;-webkit-text-stroke:0;
 }
 body .special{padding:5px 3px}
-body [data-price="35"]{--writing:url("assets/ink-price-35.svg")}
-body [data-price="45"]{--writing:url("assets/ink-price-45.svg")}
-body [data-price="60"]{--writing:url("assets/ink-price-60.svg")}
-body :is(.price-tag,.product-price):is([data-price="35"],[data-price="45"],[data-price="60"]){
- color:transparent;width:4em;height:2.08em;line-height:1.5;text-align:center;padding:.25em .35em;white-space:nowrap
+body :is(.price-tag,.product-price)[data-price]{
+ color:var(--black);width:4em;height:2.08em;line-height:1.5;text-align:center;padding:.25em .35em;white-space:nowrap
 }
+body :is(.price-tag,.product-price)[data-price].ink-ready{color:transparent}
 body .product-price{position:relative}
 @media (forced-colors:active),print{
  body :is(.special,.marker-special,.price-tag,.product-price){color:CanvasText!important;background:none!important;width:auto!important;height:auto!important;font-size:1rem!important}
@@ -601,3 +599,17 @@ footer .design-credit{font-size:.93rem;display:inline-flex;align-items:center;ga
 .psb-form .submit-row{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .apply .form-response:empty{display:none}
 .apply .form-response{padding:18px;background:white;border:2px solid;max-width:none;width:100%;margin:0}
+
+.drop-list{background-color:var(--blue);color:var(--black);border-top:3px solid;padding:clamp(36px,5vw,72px) 0}
+.drop-list .wrap{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:5%;max-width:1180px}
+.drop-list h2{font-size:clamp(2.85rem,5vw,5.4rem);line-height:1.04;transform:rotate(-2deg);margin-bottom:16px}
+.drop-list p{font:1.15rem/1.4 Arial,sans-serif;max-width:34ch}
+.drop-list form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 10px}
+.drop-list input[type=email]{background:white;color:black;border:2px solid;padding:12px 16px;font:1.1rem Arial,sans-serif;min-width:0;border-radius:0}
+.drop-list .opt-in{display:flex;align-items:flex-start;gap:10px;grid-column:1/-1;font:1rem/1.35 Arial,sans-serif;cursor:pointer}
+.drop-list input[type=checkbox]{flex:none;margin:1px 0;width:20px;height:20px;accent-color:var(--black)}
+.drop-list [role=status]:not(:empty){font-weight:700;margin:14px 0}
+.drop-list .inline{display:inline-block;margin-top:10px;font-size:.95rem;text-decoration:underline}
+@media(max-width:760px){.drop-list .wrap{grid-template-columns:1fr;gap:22px;max-width:520px}}
+@media(max-width:460px){.drop-list form{grid-template-columns:1fr}.drop-list .btn{grid-row:3}}
+@media print{.drop-list{display:none}}

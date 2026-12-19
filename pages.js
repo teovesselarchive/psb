@@ -101,13 +101,14 @@ if ($('.calculator')) {
  updateEstimate();
 }
 
+const key = 'sb_publishable_-9xB4s1eaK1Pqxu_nec-Bw_7dcqxLAi';
+const formAPI = 'https://c--71d920d0-7015-4e88-a4d4-eb35fd2b380e-prod.lovable.cloud/rest/v1/rpc/';
 const intake = document.querySelector('form.psb-form');
 if (intake && window.crypto?.randomUUID) {
   const response = intake.nextElementSibling;
   const submit = intake.querySelector('button[type="submit"]');
   const label = submit.textContent;
   const kind = intake.dataset.kind;
-  const key = 'sb_publishable_-9xB4s1eaK1Pqxu_nec-Bw_7dcqxLAi';
   const date = intake.elements.namedItem('date');
   if (date) date.min = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Los_Angeles'}).format(new Date());
   let requestId = crypto.randomUUID();
@@ -133,7 +134,7 @@ if (intake && window.crypto?.randomUUID) {
     const controller=new AbortController();
     const timer=setTimeout(()=>controller.abort(),20000);
     try {
-      const res=await fetch('https://c--71d920d0-7015-4e88-a4d4-eb35fd2b380e-prod.lovable.cloud/rest/v1/rpc/psb_submit',{
+      const res=await fetch(formAPI+'psb_submit',{
         method:'POST',credentials:'omit',signal:controller.signal,
         headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},
         body:JSON.stringify({payload:{...data,kind,request_id:requestId}})
@@ -152,4 +153,52 @@ if (intake && window.crypto?.randomUUID) {
     }
   });
   intake.hidden=false;
+}
+
+// The real price stays readable until the handwritten artwork loads.
+for (const tape of document.querySelectorAll('.product-price[data-price],.price-tag[data-price]')) {
+  const amount=tape.dataset.price;
+  if (!['35','45','60'].includes(amount)) continue;
+  const ink=new Image();
+  ink.onload=()=>{
+    tape.style.setProperty('--writing','url("'+ink.src+'")');
+    tape.classList.add('ink-ready');
+  };
+  ink.src=new URL('assets/ink-price-'+amount+'.svg',document.currentScript.src).href;
+}
+
+const signupForm=document.querySelector('form[data-signup]');
+if(signupForm){
+  const section=signupForm.closest('.drop-list');
+  const message=section.querySelector('[role=status]');
+  const button=signupForm.querySelector('button');
+  signupForm.addEventListener('submit',async event=>{
+    event.preventDefault();
+    if(button.disabled || !signupForm.reportValidity())return;
+    const form=new FormData(signupForm);
+    const payload={email:form.get('email').trim(),source:signupForm.dataset.signup,
+      consent:form.has('consent'),website:form.get('website')};
+    button.disabled=true;
+    button.textContent='Joining…';
+    message.textContent='';
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),15000);
+    try{
+      const res=await fetch(formAPI+'psb_subscribe',{method:'POST',credentials:'omit',
+        headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},
+        body:JSON.stringify({payload}),signal:controller.signal});
+      if(!res.ok || (await res.json())?.ok!==true)throw Error('Signup failed');
+      signupForm.reset();
+      signupForm.hidden=true;
+      message.textContent='Thanks for signing up for PSB news and merch drops!';
+    }catch{
+      message.textContent='We couldn’t confirm your signup. Check your email address and try again.';
+    }finally{
+      clearTimeout(timeout);
+      button.disabled=false;
+      button.textContent='Sign me up';
+      message.focus();
+    }
+  });
+  section.hidden=false;
 }

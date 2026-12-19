@@ -29,7 +29,7 @@ for (const path of readdirSync(root,{recursive:true}).filter(p=>p.endsWith('.htm
   assert.ok(html.includes('property="og:url" content="'+url+'"'));
   assert.equal(matches(html,/<h1\b/g).length,1,path);
   assert.doesNotMatch(html,/&(?:amp;)?item=|(?:cart|order)\/index\.html|id="cart-data"|id="copy-plan"/,path);
-  assert.equal((html.match(/<form\b/g)||[]).length,["careers/index.html","catering/index.html"].includes(path)?1:0,path);
+  assert.equal((html.match(/<form\b/g)||[]).length,["index.html","careers/index.html","catering/index.html"].includes(path)||path.startsWith("merch/")?1:0,path);
   for (const a of matches(html,/<a\b([^>]*>[\s\S]*?)<\/a>/g)) {
     if (/href="https?:|href="#accolades"|data-press/.test(a)) {
       assert.ok(a.includes('target="_blank"') && a.includes('rel="noopener noreferrer"'),path);
