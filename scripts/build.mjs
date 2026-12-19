@@ -39,7 +39,12 @@ const mainSections = sections();
 const dishTitle = (i,name) => menu[i][4]?.item?.replace('{flavor}',name) || name;
 
 // Match internal links to the clean URLs in the canonical tags and sitemap.
+const squareTab=' target="_blank" rel="noopener noreferrer" title="Open Square in a new tab"';
 const publish = html => seo.version(html)
+ .replace(/<a\b[^>]*\shref="([^"]+)"[^>]*>/g,(tag,href)=>{
+   if (href!==square) return tag;
+   return tag.replace(/\s(?:target|rel|title)="[^"]*"/g,'').slice(0,-1)+squareTab+'>';
+ })
  .replace(/href="((?:[\w.-]+\/)*)index\.html(?=["#])/g,(_,path)=>'href="'+(path||'./'));
 const seo = createSEO({root,menu,images,ids,sections,dishTitle,square,instagram,map,escape});
 
@@ -385,7 +390,7 @@ for (const [route,label] of shelves){
  const visible = route==='merch'?products:products.filter(p=>route==='merch/'+p.type);
  const bar = shelves.map(([slug,text])=>`<a class="heavy" ${route===slug?'aria-current="page" ':''}href="${local(slug)}">${text}</a>`).join('');
  page(route,({'merch':'Sacramento Pizza Merch','merch/hats':'PSB Dad Hats','merch/jersey':'Sacramento City of Trees Jersey','merch/plushie':'SLIZ Pizza Plushies'})[route],shelfCopy[route],
- heading(route==='merch'?'Merch':label,`<div class="jump-links"><a href="${square}">Shop on Square</a></div>`, `<div class="merch-art" aria-hidden="true">${stars}${slizSticker}${sign('shop','Pizza forever')}</div>`)+
+ heading(route==='merch'?'Merch':label,`<div class="jump-links"><a href="${square}">Shop Now</a></div>`, `<div class="merch-art" aria-hidden="true">${stars}${slizSticker}${sign('shop','Pizza forever')}</div>`)+
  `<div class="white-page racks"><div class="wrap">
  <nav class="shelves" aria-label="Merch categories">${bar}</nav>
  ${visible.length===1?`<div class="single-shelf">${gallery(visible)}<div><h2>${visible[0].name}</h2><p>${visible[0].copy}</p>${btn(local(productPath(visible[0])),route==='merch/jersey'?'Details & sizing':'View hat')}</div></div>`:gallery(visible)}
@@ -412,7 +417,7 @@ for (const p of products){
  <h1 class="cooper">${p.name}</h1><p class="product-price" data-price="${p.price}">${money(p.price)}</p>
  <p>${p.copy}</p>${p.note?'<p>'+p.note+'</p>':''}
  ${p.type==='jersey'?`<a class="inline heavy" href="${photos[5]}">Open full size chart</a>${jerseyGuide}`:''}
- <div class="buy-options">${btn(square,'Shop on Square')}</div>
+ <div class="buy-options">${btn(square,'Shop Now')}</div>
  </div></section>
  ${checks}
  <section class="white-page related"><div class="wrap"><h2>More merch</h2>${gallery(products.filter(item=>item!==p))}</div></section>`,p);
@@ -466,7 +471,7 @@ policy('terms','Terms & Conditions','Website terms for Pizza Supreme Being in Sa
 
 // Old bookmarks go directly to the same storefront the buttons use.
 for (const [path,target,label] of [
- ['order',square,'Order Now'],['cart',square,'Shop on Square'],['home','../','Pizza Supreme Being']
+ ['order',square,'Order Now'],['cart',square,'Shop Now'],['home','../','Pizza Supreme Being']
 ]){
  const dest=join(root,local(path));
  mkdirSync(dirname(dest),{recursive:true});
@@ -475,7 +480,7 @@ for (const [path,target,label] of [
 <meta name="robots" content="noindex,follow">
 <meta http-equiv="refresh" content="0;url=${target}">
 <title>${label}</title></head>
-<body><main><h1><a href="${target}">${label}</a></h1></main></body></html>
+<body><main><h1><a href="${target}"${target===square?squareTab:''}>${label}</a></h1></main></body></html>
 `);
 }
 seo.writeFiles();
