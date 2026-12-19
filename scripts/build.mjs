@@ -131,15 +131,14 @@ function dishCards(i) {
    `<li><article class="dish" id="${seo.anchor(i,j)}"><h3 class="heavy">${escape(name)}${note==='Can.'?' <small>(can)</small>':''}</h3><span class="heavy">${money(price)}</span></article></li>`
   ).join('')}</ul>`;
  }
- const grid = ids[i]==='pizza', squares=ids[i]==='squares';
+ const grid = ids[i]==='pizza';
  const tag = options.parent?'h4':'h3';
  const cards = rows.map(([name,info,p1,p2,key,id,slice,,credit],j)=>{
   const anchor = seo.anchor(i,j);
   const special = key==='al-pastor' || name===options.special;
   const choices = options.choices?.[key];
   const thumb = id && images[id].replace('-angled.webp','.webp').replace('.webp','-thumb.webp');
-  const pic = squares ? `<span class="pizza-art pan-art"><img loading="lazy" decoding="async" width="440" height="440" src="${thumb}" alt="${escape(name)} whole pan"></span>` :
-    ids[i]==='dips' && thumb ? `<img class="dip-thumb" loading="lazy" decoding="async" width="156" height="156" src="${thumb}" alt="">` :
+  const pic = ids[i]==='dips' && thumb ? `<img class="dip-thumb" loading="lazy" decoding="async" width="156" height="156" src="${thumb}" alt="">` :
     grid && id ? `<span class="pizza-art"><img class="round" loading="${j<2?'eager':'lazy'}" width="500" height="500" src="${images[id]}" srcset="${images[id].replace('.webp','-360.webp')} 360w, ${images[id].replace('.webp','-540.webp')} 540w" sizes="(max-width: 340px) 85vw, (max-width: 850px) 44vw, (max-width: 1050px) 30vw, 265px" data-name="${escape(name)}" data-pie="${images[id]}" data-slice="${images[slice]}" alt="${escape(name)} sourdough pizza"><img class="name-tape" loading="lazy" src="${images['t-'+key]}" alt=""></span>`:'';
   return `<li><article class="dish" id="${escape(anchor)}">
 ${pic}
@@ -151,7 +150,7 @@ ${choices?`<ul class="dip-options" aria-label="Dipping sauces">${choices.map(dip
  });
  if(!cards.length) return '';
  const splitAt=grid?rows.findIndex(row=>row[2]==null):-1;
- return `<ul class="${squares?'pizza-grid square-grid':grid?'pizza-grid':'food-list'}">${(splitAt<0?cards:cards.slice(0,splitAt)).join('\n')}</ul>
+ return `<ul class="${grid?'pizza-grid':'food-list'}">${(splitAt<0?cards:cards.slice(0,splitAt)).join('\n')}</ul>
 ${splitAt<0?'':`<h3 class="extras-title heavy">Whole pies only</h3><ul class="food-list">${cards.slice(splitAt).join('\n')}</ul>`}`;
 }
 
@@ -159,7 +158,7 @@ function items(i) {
  const [title,note]=menu[i], id=ids[i], children=sections(title);
  const sides={
   pizza:'<div class="size-picker" role="group" aria-label="Pizza photos" hidden><button type="button" aria-pressed="true">Whole pies</button><button type="button" aria-pressed="false">Slices</button></div>',
-  squares:btn('tel:+19169175559','Call for a Pan'),
+  squares:btn('tel:+19169175559','Want to order a whole pan? Give us a call.', 'pan-call'),
   drinks:'<span class="soda-cutouts" aria-hidden="true"><img loading="lazy" alt="" src="assets/grape.webp"><img loading="lazy" alt="" src="assets/gatorade.webp"><img loading="lazy" alt="" src="assets/squirt.webp"></span>'
  };
  const wingArt=`<div class="wing-art" aria-hidden="true">${stars}<img src="${images[30]}" width="660" height="660" loading="lazy" alt="">${sign('wings','Flats + Drums')}</div>`;
@@ -255,6 +254,8 @@ page('accessibility','Accessibility and Text Menu','Get help with an order, cont
  </div></div>`);
 
 const inquiry = '#inquiry';
+const prices = menu[ids.indexOf('pizza')][3].map(row=>row[3]).filter(Number.isFinite);
+const lowPie=Math.min(...prices), highPie=Math.max(...prices), trayPrice=78;
 const contactFields = `
  <label>Your name<input required name="name" autocomplete="name" maxlength="90"></label>
  <label>Phone<input required type="tel" name="phone" autocomplete="tel" maxlength="32"></label>
@@ -271,9 +272,9 @@ page('catering','Pizza Catering in Sacramento','Plan pizza catering in Sacrament
  </div></section>${checks}
  <div class="white-page"><section class="wrap planning" id="plan" aria-labelledby="plan-title">
  <div class="math"><h2 id="plan-title">Pizza Math</h2>
- <div class="calculator" hidden>
+ <div class="calculator" data-low="${lowPie}" data-high="${highPie}" data-tray="${trayPrice}" hidden>
  <div class="math-row">
- <label for="guests" class="heavy">How many people?</label>
+ <div><label for="guests" class="heavy">How many people?</label><small>8 slices per pie</small></div>
  <div class="stepper"><button type="button" aria-label="One fewer guest" id="subtract">−</button><input type="number" id="guests" value="24" inputmode="numeric" min="1" required><button type="button" aria-label="One more guest" id="add">+</button></div>
  </div>
  <div class="math-row">
@@ -281,17 +282,17 @@ page('catering','Pizza Catering in Sacramento','Plan pizza catering in Sacrament
  <div class="portions" role="radiogroup" aria-labelledby="portion-label"><label><input type="radio" name="hunger" value="2" checked>2 slices</label><label><input type="radio" name="hunger" value="3">3 slices</label></div>
  </div>
  <div class="math-row tray-row">
- <div><label for="trays" class="heavy">How many salad trays?</label><small id="tray-price">$78 per tray · Serves about 6</small></div>
+ <div><label for="trays" class="heavy">Salad trays</label><small id="tray-price">Serves about 6 per tray</small></div>
  <div class="stepper"><button type="button" aria-label="One fewer salad tray" id="tray-minus">−</button><input type="number" id="trays" value="0" inputmode="numeric" min="0" aria-describedby="tray-price" required><button type="button" aria-label="One more salad tray" id="tray-plus">+</button></div>
  </div>
- <div class="tray-tools"><button type="button" id="feed-all" class="inline">Add enough for everyone</button><span id="tray-cost" class="heavy"></span></div>
+ <div class="tray-tools"><button type="button" id="feed-all" class="inline">Add enough for everyone</button></div>
  </div>
  <p class="salad-options" aria-describedby="food-advisory">Choose from Caesar*, wedge or seasonal grain salad.</p>
  ${advisory}
  </div>
- <div class="ticket">${slizSticker}<h3 class="heavy">For the crew</h3>
- <div id="estimate" role="status" aria-atomic="true">One pie feeds four people at two slices each. <small class="pizza-price-note">Price varies by pizza.</small></div>
- <p>Tell us which <a class="inline" href="menu/index.html#pizza">pizzas</a> and salads you’d like. We’ll send a full quote within 48 hours.</p>
+ <div class="ticket">${slizSticker}<h3 class="heavy">Your estimate</h3>
+ <div id="estimate" role="status" aria-atomic="true">Whole pies $${lowPie}–$${highPie} each. Salad trays $${trayPrice} each.</div>
+ <p class="price-help">Prices vary by <a class="inline" href="menu/index.html#pizza">pizza</a>. Half &amp; Half is quoted separately.</p>
  <p class="pickup-note">Pickup available. Delivery requires a $500 order.</p>
  ${btn(inquiry,'Request a quote')}
  </div></section></div>
@@ -332,7 +333,8 @@ page('visit','Sacramento Hours & Directions','Visit Pizza Supreme Being at 1425 
  <div class="questions">${questions.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('\n')}</div>
  </section>
  <div class="wrap shop-strip">
- ${[['Dgg5bmHAx1p','Al Pastor slice'],['DgnIQYespGs','Chicken wings'],['DgqHu2HvUBe','Zio Trio square']].map(([post,label])=>`<a href="${instagram}p/${post}/"><img loading="lazy" src="assets/instagram-${post}.webp" alt="${label} on Instagram"></a>`).join('')}
+ ${[['Dgg5bmHAx1p','Al Pastor slice'],['DgnIQYespGs','Chicken wings']].map(([post,label])=>`<a href="${instagram}p/${post}/"><img loading="lazy" src="assets/instagram-${post}.webp" alt="${label} on Instagram"></a>`).join('')}
+ <a href="${instagram}"><img loading="lazy" src="assets/pizza-at-the-oven.webp" alt="Pizza fresh from the oven · Follow PSB on Instagram"></a>
  </div><div class="center-links"><a class="heavy inline" href="${instagram}">@pizzasupremebeing</a></div></div>`);
 
 const jobs = [

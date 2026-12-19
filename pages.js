@@ -72,38 +72,48 @@ for (const a of angles) {
   };
 }
 
-function partyPlan(guests,slices,trays) {
+function partyPlan(guests,slices,trays,prices) {
   if (!Number.isSafeInteger(guests) || guests<1 || ![2,3].includes(slices) ||
       !Number.isSafeInteger(guests*slices+7) || !Number.isSafeInteger(trays) ||
-      trays<0 || !Number.isSafeInteger(trays*78)) return null;
+      trays<0) return null;
   const pies=Math.ceil(guests*slices/8);
-  return {pies,slices:pies*8,trays,servings:trays*6,cost:trays*78};
+  const low=pies*prices.low,high=pies*prices.high,salad=trays*prices.tray;
+  if (!Number.isSafeInteger(high+salad)) return null;
+  return {pies,slices:pies*8,low,high,salad};
 }
 if ($('.calculator')) {
   const guests=$('#guests'),trays=$('#trays'),result=$('#estimate'),feed=$('#feed-all');
+  const {low,high,tray}=$('.calculator').dataset;
+  const prices={low:Number(low),high:Number(high),tray:Number(tray)};
+  const dollar=n=>'$'+n.toLocaleString('en-US');
+  const range=(a,b)=>a===b?dollar(a):dollar(a)+'–'+dollar(b);
+  function line(label,detail,amount,cls=''){
+    const row=ui('div','estimate-row '+cls);
+    const description=ui('div','');
+    description.append(ui('strong','heavy',label),ui('small','',detail));
+    row.append(description,ui('b','estimate-price heavy',amount));
+    return row;
+  }
   function updateEstimate(){
     const n=guests.valueAsNumber,t=trays.valueAsNumber;
     const slices=Number($('input[name="hunger"]:checked').value);
-    const plan=partyPlan(n,slices,t);
+    const plan=partyPlan(n,slices,t,prices);
     $('#subtract').disabled=!(n>1);
     $('#tray-minus').disabled=!(t>0);
     const suggested=Math.ceil(n/6);
-    feed.disabled=!partyPlan(n,slices,0);
+    feed.disabled=!partyPlan(n,slices,0,prices);
     feed.textContent=feed.disabled?'Enough for everyone':('Serve everyone · '+suggested+(suggested===1?' tray':' trays'));
-    $('#tray-cost').textContent=plan?.trays?'Salad only: $'+plan.cost.toLocaleString('en-US'):'';
     if(!plan){
       result.textContent=feed.disabled?'Enter a whole number of guests, starting at 1.':'Enter a whole number of trays, starting at 0.';
       return;
     }
     const quantity=(count,label)=>count+' '+label+(count===1?'':'s');
-    const items=[ui('span','crew-count heavy',quantity(n,'guest')+' · '+slices+' slices each'),
-      ui('strong','',quantity(plan.pies,'pie')),
-      ui('span','',plan.slices+' slices total'),
-      ui('small','pizza-price-note','Price varies by pizza.')];
-    if(t) items.push(ui('strong','salad-count',quantity(t,'salad tray')),
-      ui('span','','About '+plan.servings+' servings'),
-      ui('span','sr',$('#tray-cost').textContent));
-    result.replaceChildren(...items);
+    result.replaceChildren(
+      ui('div','crew-count',quantity(n,'guest')+' · '+slices+' slices each'),
+      line(quantity(plan.pies,'pie'),range(prices.low,prices.high)+' each · '+plan.slices+' slices',range(plan.low,plan.high)),
+      line(quantity(t,'salad tray'),dollar(prices.tray)+' each'+(t?' · Serves about '+t*6:''),dollar(plan.salad)),
+      line('Estimated total','Before tax and delivery',range(plan.low+plan.salad,plan.high+plan.salad),'estimate-total')
+    );
   }
   function counter(input,minus,plus){
     for(const [id,step] of [[minus,-1],[plus,1]]) {

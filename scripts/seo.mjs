@@ -27,7 +27,7 @@ export function createSEO({root,menu,images,ids,sections,dishTitle,square,instag
   const piePrices = menu[0][3].map(row=>row[3]).filter(Number.isFinite);
   const restaurant = {
     '@type':'Restaurant',...business,name:brand,alternateName:'PSB',url:base.href,
-    logo:abs('assets/psb-icon.png'),image:[photo('pepperoni'),photo('pepperoni-at-psb'),photo('instagram-DgqHu2HvUBe')],
+    logo:abs('assets/psb-icon.png'),image:[photo('pepperoni'),photo('pepperoni-at-psb'),photo('pizza-at-the-oven')],
     telephone:'+19169175559',email:'info@pizzasupremebeing.com',
     address:{'@type':'PostalAddress',streetAddress:'1425 14th St, Suite C',addressLocality:'Sacramento',addressRegion:'CA',postalCode:'95814',addressCountry:'US'},
     hasMap:map.replaceAll('&amp;','&'),sameAs:[instagram],servesCuisine:'Pizza',
@@ -92,9 +92,9 @@ export function createSEO({root,menu,images,ids,sections,dishTitle,square,instag
     'merch/jersey':['jersey','City of Trees jersey']
   };
   const extraPhotos = {
-    '':['pepperoni','hawaiian','pepperoni-at-psb','instagram-DgqHu2HvUBe','instagram-DgnIQYespGs','instagram-Dgg5bmHAx1p'],
+    '':['pepperoni','hawaiian','pepperoni-at-psb','pizza-at-the-oven','instagram-DgnIQYespGs','instagram-Dgg5bmHAx1p'],
     catering:['cheese','gourmet-veggie'],
-    visit:['instagram-Dgg5bmHAx1p','instagram-DgnIQYespGs','instagram-DgqHu2HvUBe'],
+    visit:['instagram-Dgg5bmHAx1p','instagram-DgnIQYespGs','pizza-at-the-oven'],
     merch:['jersey','dad-hat','sliz-charm'],
     'merch/plushie':['sliz'],
     'merch/p/psb-city-of-trees-jersey':['jersey-back','jersey-detail']
