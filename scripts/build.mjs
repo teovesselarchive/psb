@@ -56,8 +56,8 @@ function signup(source){
  <label class="sr" for="drop-email">Email address</label>
  <input id="drop-email" type="email" name="email" autocomplete="email" required maxlength="254" placeholder="Email address">
  <label hidden>Website<input name="website" autocomplete="off" tabindex="-1"></label>
- <button class="btn" type="submit">Sign me up</button>
- <label class="opt-in"><input type="checkbox" name="consent" required><span>Email me Pizza Supreme Being newsletters and merch drop announcements.</span></label>
+ <label class="opt-in"><input type="checkbox" name="consent" required><span>Email me Pizza Supreme Being newsletters and merch drop announcements. <strong>(Required)</strong></span></label>
+ <button class="btn" type="submit" disabled>Sign me up</button>
  </form>
  <p role="status" tabindex="-1"></p>
  <a class="inline" href="privacy/index.html">Privacy policy</a></div>

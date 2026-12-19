@@ -26,6 +26,11 @@ for (const path of readdirSync(root,{recursive:true}).filter(p=>p.endsWith('.htm
     if (/^(order|cart)\//.test(path)) assert.ok(html.includes('content="0;url='+order+'"'));
     continue;
   }
+  assert.equal(html.split('class="design-credit" target="_blank" rel="noopener noreferrer"').length,2,path);
+  if (path==='index.html'||path.startsWith('merch/')) {
+    assert.match(html,/<input type="checkbox" name="consent" required>/);
+    assert.match(html,/<button class="btn" type="submit" disabled>Sign me up/);
+  }
   const url=base+path.replace(/index\.html$/,'');
   seen.add(url);
   assert.deepEqual(matches(html,/<link rel="canonical" href="([^"]+)"/g),[url],path);
@@ -33,11 +38,11 @@ for (const path of readdirSync(root,{recursive:true}).filter(p=>p.endsWith('.htm
   assert.equal(matches(html,/<h1\b/g).length,1,path);
   assert.doesNotMatch(html,/&(?:amp;)?item=|(?:cart|order)\/index\.html|id="cart-data"|id="copy-plan"/,path);
   assert.equal((html.match(/<form\b/g)||[]).length,["index.html","careers/index.html","catering/index.html"].includes(path)||path.startsWith("merch/")?1:0,path);
-  assert.equal((html.match(/target="_blank"/g)||[]).length,(path==="index.html"?3:0)+html.split('href="'+order+'"').length-1,path);
+  assert.equal((html.match(/target="_blank"/g)||[]).length,(path==="index.html"?4:1)+html.split('href="'+order+'"').length-1,path);
   assert.doesNotMatch(html,/shop on square/i,path);
   for (const a of matches(html,/<a\b([^>]*>[\s\S]*?)<\/a>/g)) {
     const article = /href="https:\/\/(?:www\.foodnetwork\.com|pizzatoday\.com|www\.esquire\.com)\//.test(a);
-    const newTab=article || a.includes('href="'+order+'"');
+    const newTab=article || a.includes('href="https://vessel-archive.com/"') || a.includes('href="'+order+'"');
     assert.equal(a.includes('target="_blank"'),newTab,path+' '+a.slice(0,100));
     if (newTab) assert.ok(a.includes('rel="noopener noreferrer"'),path);
     else assert.ok(!a.includes('new tab'),path);

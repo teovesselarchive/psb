@@ -172,13 +172,21 @@ if(signupForm){
   const section=signupForm.closest('.drop-list');
   const message=section.querySelector('[role=status]');
   const button=signupForm.querySelector('button');
+  const consent=signupForm.elements.namedItem('consent');
+  let joining=false;
+  const syncButton=()=>{button.disabled=joining || !consent.checked;};
+  consent.addEventListener('change',syncButton);
+  window.addEventListener('pageshow',syncButton);
+  signupForm.addEventListener('reset',()=>queueMicrotask(syncButton));
+  syncButton();
   signupForm.addEventListener('submit',async event=>{
     event.preventDefault();
-    if(button.disabled || !signupForm.reportValidity())return;
+    if(joining || !consent.checked || !signupForm.reportValidity())return;
     const form=new FormData(signupForm);
     const payload={email:form.get('email').trim(),source:signupForm.dataset.signup,
       consent:form.has('consent'),website:form.get('website')};
-    button.disabled=true;
+    joining=true;
+    syncButton();
     button.textContent='Joining…';
     message.textContent='';
     const controller=new AbortController();
@@ -195,7 +203,8 @@ if(signupForm){
       message.textContent='We couldn’t confirm your signup. Check your email address and try again.';
     }finally{
       clearTimeout(timeout);
-      button.disabled=false;
+      joining=false;
+      syncButton();
       button.textContent='Sign me up';
       message.focus();
     }
