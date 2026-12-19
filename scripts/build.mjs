@@ -271,7 +271,7 @@ page('catering','Pizza Catering in Sacramento','Plan pizza catering in Sacrament
  </div></section></div>
  <section class="apply" id="inquiry"><div class="wrap">
  <div><h2>Request a quote</h2><p>Tell us what you’re planning. We’ll get back to you within 48 hours. Your request doesn’t reserve a date.</p>
- <p>Prefer email? <a href="mailto:ben@pizzasupremebeing.com">ben@pizzasupremebeing.com</a></p></div>
+ <p>Prefer email? <a href="mailto:catering@pizzasupremebeing.com">catering@pizzasupremebeing.com</a></p></div>
  <form id="catering-inquiry" data-kind="catering" class="psb-form" method="post" hidden>
  ${contactFields}
  <label>Company (optional)<input name="company" autocomplete="organization" maxlength="140"></label>
