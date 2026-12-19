@@ -287,7 +287,7 @@ page('catering','Pizza Catering in Sacramento','Plan pizza catering in Sacrament
  ${submitFields('Send request')}</div></section>`);
 
 function framed(src,alt,label,link) {
- return `<figure class="portrait-photo">${link?'<a href="'+link+'">':''}<img class="picture" fetchpriority="high" ${src==='pizza-at-the-oven'?'width="840" height="1260" srcset="assets/pizza-at-the-oven-600.webp 600w, assets/pizza-at-the-oven.webp 840w" sizes="(max-width: 450px) 82vw, (max-width:850px) 355px, 405px"':'width="480" height="640"'} src="assets/${src}.webp" alt="${alt}">${link?'</a>':''}${label}</figure>`;
+ return `<figure class="portrait-photo">${link?'<a href="'+link+'">':''}<img class="picture" fetchpriority="high" ${src==='pizza-at-the-oven'?'width="840" height="1260" srcset="assets/pizza-at-the-oven-600.webp 600w, assets/pizza-at-the-oven.webp 840w" sizes="(max-width: 450px) 82vw, (max-width:850px) 355px, 405px"':src==='pepperoni-at-psb'?'width="720" height="1080" style="object-position:50% 66%"':'width="480" height="640"'} src="assets/${src}.webp" alt="${alt}">${link?'</a>':''}${label}</figure>`;
 }
 const contact = '<a class="heavy inline" href="tel:+19169175559">(916) 917-5559</a>';
 const questions = [
@@ -303,7 +303,7 @@ page('visit','Sacramento Hours & Directions','Visit Pizza Supreme Being at 1425 
  <p><strong>Daily, 11 AM – 9:30 PM</strong><br>We close early if we sell out of dough.</p>
  <div class="pair">${btn(map,'Get Directions')}${btn('tel:+19169175559','(916) 917-5559','white')}</div>
  </div>
- ${framed('instagram-store','Wings and dipping sauce outside Pizza Supreme Being’s front window on 14th Street',sign('sacramento','Sacramento, CA'))}
+ ${framed('pepperoni-at-psb','Pepperoni slice on a blue tray at Pizza Supreme Being in Sacramento',sign('sacramento','Sacramento, CA'))}
  </div></section>${checks}
  <div class="white-page"><section class="wrap visit-info"><div>
  <h2>At the shop</h2><p>Grab a slice and a cold beer. Split some wings. Save room for a swirl of soft serve.</p>
