@@ -201,7 +201,7 @@ footer .wrap{flex-direction:column}.footerlinks{justify-content:center;gap:14px 
 .tag svg{width:100%;height:auto}
 .tag:after{top:88%;height:15%;left:3%;right:0}
 .actions{margin-top:6.5%}
-.dishshot.portrait>img{object-fit:cover;width:68%;margin:auto;border:2px solid}
+.dishshot.whole-pan>img{filter:drop-shadow(2px 4px var(--black));transform:scale(1.05)}
 #party-photo{background-color:#fff}
 .photo.noimage img{width:89%;height:89%;object-fit:contain;place-self:center}
 .photo::before{inset:0}

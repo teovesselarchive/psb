@@ -634,3 +634,22 @@ footer .design-credit{font-size:.93rem;display:inline-flex;align-items:center;ga
 .resume-upload input::file-selector-button{background:var(--black);color:white;padding:10px 14px;margin-right:12px;border:0;border-radius:2px;cursor:pointer;font:1rem var(--heavy)}
 .psb-form .remove-resume{background:none;border:0;text-decoration:underline;font:1rem Arial,sans-serif;padding:10px 0;color:inherit;cursor:pointer}
 .psb-form .references legend{margin-bottom:6px}
+
+/* Keep whole pans separate from the round pie / slice selector. */
+@media screen{
+ .square-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .pan-art{aspect-ratio:1.35;display:grid;place-items:center;margin-bottom:16px}
+ .pan-art img{position:absolute;width:100%;height:auto;filter:drop-shadow(2px 4px var(--black));transform:rotate(-2deg)}
+ .square-grid li:nth-child(even) img{transform:rotate(2deg)}
+ .square-grid .single{background:linear-gradient(transparent 50%,var(--green) 50%)}
+ .square-grid .dish-expand>span{top:auto;bottom:100%;margin-bottom:-6px;background:var(--white)}
+ #dips .dish{grid-template-columns:clamp(50px,6vw,76px) minmax(0,1fr) auto;align-items:center;padding-block:12px}
+ #dips .dip-thumb{width:100%;height:auto;grid-row:1/3;grid-column:1}
+ #dips .dish p{grid-column:2/-1;margin:0}
+ #dips .dish-expand>span{top:50%;transform:translateY(-50%)}
+ #dips .dish:not(:has(p)) .dip-thumb{grid-row:1}
+ #dips .dish h3{overflow-wrap:anywhere}
+}
+@media screen and (max-width:1050px){.square-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen and (max-width:360px){.square-grid{grid-template-columns:1fr}#dips .dish{gap:6px}}
+@media print{.dip-thumb{display:none}}

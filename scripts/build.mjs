@@ -131,13 +131,16 @@ function dishCards(i) {
    `<li><article class="dish" id="${seo.anchor(i,j)}"><h3 class="heavy">${escape(name)}${note==='Can.'?' <small>(can)</small>':''}</h3><span class="heavy">${money(price)}</span></article></li>`
   ).join('')}</ul>`;
  }
- const grid = ids[i]==='pizza';
+ const grid = ids[i]==='pizza', squares=ids[i]==='squares';
  const tag = options.parent?'h4':'h3';
  const cards = rows.map(([name,info,p1,p2,key,id,slice,,credit],j)=>{
   const anchor = seo.anchor(i,j);
   const special = key==='al-pastor' || name===options.special;
   const choices = options.choices?.[key];
-  const pic = grid && id ? `<span class="pizza-art"><img class="round" loading="${j<2?'eager':'lazy'}" width="500" height="500" src="${images[id]}" srcset="${images[id].replace('.webp','-360.webp')} 360w, ${images[id].replace('.webp','-540.webp')} 540w" sizes="(max-width: 340px) 85vw, (max-width: 850px) 44vw, (max-width: 1050px) 30vw, 265px" data-name="${escape(name)}" data-pie="${images[id]}" data-slice="${images[slice]}" alt="${escape(name)} sourdough pizza"><img class="name-tape" loading="lazy" src="${images['t-'+key]}" alt=""></span>`:'';
+  const thumb = id && images[id].replace('-angled.webp','.webp').replace('.webp','-thumb.webp');
+  const pic = squares ? `<span class="pizza-art pan-art"><img loading="lazy" decoding="async" width="440" height="440" src="${thumb}" alt="${escape(name)} whole pan"></span>` :
+    ids[i]==='dips' && thumb ? `<img class="dip-thumb" loading="lazy" decoding="async" width="156" height="156" src="${thumb}" alt="">` :
+    grid && id ? `<span class="pizza-art"><img class="round" loading="${j<2?'eager':'lazy'}" width="500" height="500" src="${images[id]}" srcset="${images[id].replace('.webp','-360.webp')} 360w, ${images[id].replace('.webp','-540.webp')} 540w" sizes="(max-width: 340px) 85vw, (max-width: 850px) 44vw, (max-width: 1050px) 30vw, 265px" data-name="${escape(name)}" data-pie="${images[id]}" data-slice="${images[slice]}" alt="${escape(name)} sourdough pizza"><img class="name-tape" loading="lazy" src="${images['t-'+key]}" alt=""></span>`:'';
   return `<li><article class="dish" id="${escape(anchor)}">
 ${pic}
 <${tag} class="heavy">${escape(name)}${special?'<span class="special">Special</span>':''}</${tag}>
@@ -148,7 +151,7 @@ ${choices?`<ul class="dip-options" aria-label="Dipping sauces">${choices.map(dip
  });
  if(!cards.length) return '';
  const splitAt=grid?rows.findIndex(row=>row[2]==null):-1;
- return `<ul class="${grid?'pizza-grid':'food-list'}">${(splitAt<0?cards:cards.slice(0,splitAt)).join('\n')}</ul>
+ return `<ul class="${squares?'pizza-grid square-grid':grid?'pizza-grid':'food-list'}">${(splitAt<0?cards:cards.slice(0,splitAt)).join('\n')}</ul>
 ${splitAt<0?'':`<h3 class="extras-title heavy">Whole pies only</h3><ul class="food-list">${cards.slice(splitAt).join('\n')}</ul>`}`;
 }
 
