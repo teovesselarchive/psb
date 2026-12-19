@@ -559,28 +559,40 @@ footer .design-credit{font-size:.93rem;display:inline-flex;align-items:center;ga
 .press-copy .episode{margin:10px 0;font-size:1rem;line-height:1.5}
 .press-copy .episode strong{font-size:1.06em}
 
-.stepper{display:flex;max-width:254px;gap:14px;align-items:center;margin:12px 0 22px}
+.stepper{display:flex;gap:12px;align-items:center;width:min(100%,218px)}
 .stepper input{min-width:0;width:100%;font:900 1.6rem var(--heavy);text-align:center;border:2px solid;border-radius:5px;background:#fff;height:51px;appearance:textfield;-moz-appearance:textfield}
 .stepper input::-webkit-inner-spin-button,.stepper input::-webkit-outer-spin-button{-webkit-appearance:none}
 .stepper button{flex:none;width:44px;height:44px;display:grid;place-items:center;border:2px solid;box-shadow:2px 2px;border-radius:50%;font:700 1.55rem Arial}
-.stepper button:hover{background:var(--green)}.stepper button:disabled{opacity:.4;cursor:default}
+.stepper button:enabled:hover{background:var(--green)}.stepper button:disabled{opacity:.4;cursor:default}
 .stepper input:invalid{border-color:#b12e31}
-.math legend{padding:0 0 10px}
-#estimate{font-size:1.15rem;padding-block:16px;border-block:2px dashed;user-select:text}
-#estimate strong{display:block;font:900 clamp(2.1rem,4vw,4rem)/1.1 var(--cooper);letter-spacing:-.04em;margin-bottom:7px}
-#estimate small{display:block;margin-top:10px}
-
 #plan{scroll-margin-top:100px}
-#estimate{margin-bottom:18px}
-#estimate span{display:block;margin:6px 0}
+.math,.ticket{min-width:0}
+.math{container-type:inline-size}
 .calculator{margin-top:22px}
-.portions{display:flex;gap:12px;flex-wrap:wrap}
-.portions label,.calculator .salad{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:bold;cursor:pointer}
-.portions label{border:2px solid;border-radius:32px;padding:7px 14px}
+.math-row,.tray-tools{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}
+.math-row{padding:18px 0;border-top:var(--rule)}
+.tray-row{padding-bottom:6px}
+.portions{display:flex;width:min(100%,218px);gap:8px}
+.portions label{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;flex:1;font-size:1rem;font-weight:bold;cursor:pointer;border:2px solid;border-radius:32px}
 .portions label:has(:checked){background:var(--green)}
-.calculator input{accent-color:var(--black)}
-.calculator input:not([type=number]){height:18px;width:18px;margin:0}
-.calculator .salad{margin-top:9px}
+.portions input{accent-color:var(--black);height:17px;width:17px;margin:0}
+.tray-row small{display:block;font-size:.94rem;margin-top:4px}
+.tray-tools{font-size:.94rem;min-height:44px;gap:2px 12px}
+#feed-all{min-height:44px;text-align:left;font-weight:bold}
+.math .salad-options{font-size:.95rem;line-height:1.4;margin:6px 0 14px}
+.math .food-advisory{font-size:.85rem;line-height:1.45;max-width:none;padding:12px 0;margin:0;border-bottom:0}
+#estimate{font-size:1.05rem;padding-block:20px;border-block:2px dashed;user-select:text;margin-bottom:18px;overflow-wrap:anywhere}
+#estimate strong{display:block;font:900 clamp(2.6rem,5vw,4.5rem)/1.08 var(--cooper);letter-spacing:-.04em}
+#estimate .crew-count{display:block;font-size:1rem;margin-bottom:10px}
+#estimate .salad-count{border-top:var(--rule);margin-top:16px;padding-top:14px;font-size:clamp(1.8rem,3vw,2.6rem)}
+.ticket .pickup-note{font-size:.95rem}
+@container (max-width:490px){
+ .math-row{flex-direction:column;align-items:stretch;padding:14px 0}
+ .stepper,.portions{width:100%}
+ .tray-row{padding-bottom:4px}
+ .tray-tools{font-size:.9rem}
+ .math .food-advisory{font-size:.875rem}
+}
 .party-link{display:inline-block;margin:14px;text-decoration:underline;text-underline-offset:4px}
 
 .psb-form{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}

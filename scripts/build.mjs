@@ -260,7 +260,7 @@ const contactFields = `
 const submitFields = label => `<div class="wide submit-row"><button class="btn white" type="submit">${label}</button>
  <a class="inline" href="privacy/index.html">Privacy policy</a></div></form>
  <p class="form-response" role="status" tabindex="-1"></p>`;
-page('catering','Pizza Catering in Sacramento','Plan pizza catering in Sacramento. Calculate how many 20-inch sourdough pies and salad trays to order, then request a pickup or delivery quote.',
+page('catering','Pizza Catering in Sacramento','Plan pizza catering in Sacramento. Estimate 20-inch sourdough pies and choose your salad trays, then request a pickup or delivery quote.',
  `<section class="cover texture"><div class="wrap split">
  <div>${ink('Catering')}<p>Each 20″ sourdough pizza comes in eight big slices. Figure about four people to a pie.</p>
  <div class="pair">${btn(inquiry,'Request catering')}${btn('#plan','Pizza Math','white')}</div></div>
@@ -268,22 +268,28 @@ page('catering','Pizza Catering in Sacramento','Plan pizza catering in Sacrament
  </div></section>${checks}
  <div class="white-page"><section class="wrap planning" id="plan" aria-labelledby="plan-title">
  <div class="math"><h2 id="plan-title">Pizza Math</h2>
- <p>Two slices each for a light bite. Three for a hungry crowd.</p>
  <div class="calculator" hidden>
+ <div class="math-row">
  <label for="guests" class="heavy">How many people?</label>
  <div class="stepper"><button type="button" aria-label="One fewer guest" id="subtract">−</button><input type="number" id="guests" value="24" inputmode="numeric" min="1" required><button type="button" aria-label="One more guest" id="add">+</button></div>
- <fieldset><legend class="heavy">Slices per person</legend>
- <div class="portions"><label><input type="radio" name="hunger" value="2" checked>2 slices</label><label><input type="radio" name="hunger" value="3">3 slices</label></div></fieldset>
- <label class="salad"><input id="salad" type="checkbox">Include salad trays</label>
  </div>
- <p>Caesar*, wedge or seasonal grain salad costs $78 per tray. A tray feeds about six people.</p>
+ <div class="math-row">
+ <span id="portion-label" class="heavy">Slices per person</span>
+ <div class="portions" role="radiogroup" aria-labelledby="portion-label"><label><input type="radio" name="hunger" value="2" checked>2 slices</label><label><input type="radio" name="hunger" value="3">3 slices</label></div>
+ </div>
+ <div class="math-row tray-row">
+ <div><label for="trays" class="heavy">How many salad trays?</label><small id="tray-price">$78 per tray · Serves about 6</small></div>
+ <div class="stepper"><button type="button" aria-label="One fewer salad tray" id="tray-minus">−</button><input type="number" id="trays" value="0" inputmode="numeric" min="0" aria-describedby="tray-price" required><button type="button" aria-label="One more salad tray" id="tray-plus">+</button></div>
+ </div>
+ <div class="tray-tools"><button type="button" id="feed-all" class="inline">Add enough for everyone</button><span id="tray-cost" class="heavy"></span></div>
+ </div>
+ <p class="salad-options" aria-describedby="food-advisory">Choose from Caesar*, wedge or seasonal grain salad.</p>
  ${advisory}
- <a class="inline heavy" href="menu/index.html#pizza">See the pizza menu</a>
  </div>
  <div class="ticket">${slizSticker}<h3 class="heavy">For the crew</h3>
  <div id="estimate" role="status" aria-atomic="true">One pie feeds four people at two slices each.</div>
- <p>For a quote, use our catering form instead of calling the shop. Tell us which pies you’d like and how many of each. We’ll get back to you within 48 hours.</p>
- <p>Pickup available. Delivery requires a $500 order.</p>
+ <p>Tell us which <a class="inline" href="menu/index.html#pizza">pizzas</a> and salads you’d like. We’ll send a full quote within 48 hours.</p>
+ <p class="pickup-note">Pickup available. Delivery requires a $500 order.</p>
  ${btn(inquiry,'Request a quote')}
  </div></section></div>
  <section class="apply" id="inquiry"><div class="wrap">

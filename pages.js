@@ -72,33 +72,54 @@ for (const a of angles) {
   };
 }
 
-function partyPlan(guests, slices, salad) {
-  if (!Number.isSafeInteger(guests) || guests < 1 || guests > Number.MAX_SAFE_INTEGER/100) return null;
-  const pies = Math.ceil(guests * slices / 8);
-  const trays = salad ? Math.ceil(guests / 6) : 0;
-  const lines = [guests + (guests === 1 ? ' guest' : ' guests') + ' · ' + slices + ' slices each'];
-  if (trays) lines.push(trays + (trays === 1 ? ' salad tray' : ' salad trays') + ' · $' + (trays*78).toLocaleString('en-US') + ' for salad');
-  return {total:pies+(pies===1?' pie':' pies')+' · '+(pies*8)+' slices',lines};
+function partyPlan(guests,slices,trays) {
+  if (!Number.isSafeInteger(guests) || guests<1 || ![2,3].includes(slices) ||
+      !Number.isSafeInteger(guests*slices+7) || !Number.isSafeInteger(trays) ||
+      trays<0 || !Number.isSafeInteger(trays*78)) return null;
+  const pies=Math.ceil(guests*slices/8);
+  return {pies,slices:pies*8,trays,servings:trays*6,cost:trays*78};
 }
 if ($('.calculator')) {
- const guests=$('#guests'), result=$('#estimate');
- function updateEstimate(){
-  const n=guests.valueAsNumber;
-  const plan=partyPlan(n,Number($('input[name="hunger"]:checked').value),$('#salad').checked);
-  $('#subtract').disabled=!(n>1);
-  if(!plan){result.textContent='Enter a whole number of guests, starting at 1.';return}
-  result.replaceChildren(ui('strong','',plan.total),...plan.lines.map(line=>ui('span','',line)));
- }
- for(const [id,step] of [['add',1],['subtract',-1]]){
-  $('#'+id).onclick=()=>{
-   guests.value=Math.max(1,Math.floor(guests.valueAsNumber||0)+step);
-   updateEstimate();
-  };
- }
- $('.calculator').addEventListener('input',updateEstimate);
- window.addEventListener('pageshow',updateEstimate);
- $('.calculator').hidden=false;
- updateEstimate();
+  const guests=$('#guests'),trays=$('#trays'),result=$('#estimate'),feed=$('#feed-all');
+  function updateEstimate(){
+    const n=guests.valueAsNumber,t=trays.valueAsNumber;
+    const slices=Number($('input[name="hunger"]:checked').value);
+    const plan=partyPlan(n,slices,t);
+    $('#subtract').disabled=!(n>1);
+    $('#tray-minus').disabled=!(t>0);
+    const suggested=Math.ceil(n/6);
+    feed.disabled=!partyPlan(n,slices,0);
+    feed.textContent=feed.disabled?'Enough for everyone':('Serve everyone · '+suggested+(suggested===1?' tray':' trays'));
+    $('#tray-cost').textContent=plan?.trays?'Salad only: $'+plan.cost.toLocaleString('en-US'):'';
+    if(!plan){
+      result.textContent=feed.disabled?'Enter a whole number of guests, starting at 1.':'Enter a whole number of trays, starting at 0.';
+      return;
+    }
+    const quantity=(count,label)=>count+' '+label+(count===1?'':'s');
+    const items=[ui('span','crew-count heavy',quantity(n,'guest')+' · '+slices+' slices each'),
+      ui('strong','',quantity(plan.pies,'pie')),
+      ui('span','',plan.slices+' slices total')];
+    if(t) items.push(ui('strong','salad-count',quantity(t,'salad tray')),
+      ui('span','','About '+plan.servings+' servings'),
+      ui('span','sr',$('#tray-cost').textContent));
+    result.replaceChildren(...items);
+  }
+  function counter(input,minus,plus){
+    for(const [id,step] of [[minus,-1],[plus,1]]) {
+      $(id).onclick=()=>{
+        const min=Number(input.min);
+        input.value=Math.max(min,Math.floor(input.valueAsNumber||0)+step);
+        updateEstimate();
+      };
+    }
+  }
+  counter(guests,'#subtract','#add');
+  counter(trays,'#tray-minus','#tray-plus');
+  feed.onclick=()=>{trays.value=Math.ceil(guests.valueAsNumber/6);updateEstimate()};
+  $('.calculator').addEventListener('input',updateEstimate);
+  window.addEventListener('pageshow',updateEstimate);
+  $('.calculator').hidden=false;
+  updateEstimate();
 }
 
 const key = 'sb_publishable_-9xB4s1eaK1Pqxu_nec-Bw_7dcqxLAi';
