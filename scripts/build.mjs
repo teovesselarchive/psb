@@ -168,6 +168,7 @@ function items(i) {
 <div class="group-intro"><div><h2 id="${id}-title">${escape(title)}</h2><p>${escape(note)}</p></div>
 ${sides[id]||''}</div>
 ${id==='wings'?wingArt:''}${dishCards(i)}
+${id==='squares'?'<p class="pan-note"><small>* Photos show whole pans, not individual slices.</small></p>':''}
 ${children.length?`<div class="menu-subsections">${children.map(k=>`<section id="${ids[k]}" aria-labelledby="${ids[k]}-title">
 <h3 class="cooper" id="${ids[k]}-title">${escape(menu[k][0])}</h3>
 ${dishCards(k)}</section>`).join('\n')}</div>`:''}

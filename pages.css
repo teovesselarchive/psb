@@ -652,7 +652,8 @@ footer .design-credit{font-size:.93rem;display:inline-flex;align-items:center;ga
 @media print{.dip-thumb{display:none}}
 
 
-@media print{.pan-photo{display:none}}
+.pan-note{margin-top:1.25rem;font-size:1rem;line-height:1.4}
+@media print{.pan-photo,.pan-note{display:none}}
 @media screen{
  #squares .food-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 3%}
  #squares .food-list li{border:0}
