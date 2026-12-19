@@ -315,3 +315,5 @@ footer .wrap{justify-content:center}
 @media(prefers-reduced-motion:reduce){.psb-token{animation:none}}
 body>.psb-loader,dialog>.psb-loader{position:fixed;z-index:60;width:min(65vw,265px)}
 @media print{.psb-loader{display:none}}
+
+.hero-location{display:block;text-align:center;font-size:clamp(.83rem,1.4vw,1.25rem);line-height:1.25;margin-top:.45em;letter-spacing:.01em}

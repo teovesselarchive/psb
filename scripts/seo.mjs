@@ -104,6 +104,13 @@ export function createSEO({root,menu,images,ids,sections,dishTitle,square,instag
     const title=route ? label+' | '+brand : label;
     const image=product?abs(product.photo):art[route]?photo(art[route][0]):abs('assets/social.jpg');
     const alt=product?.alt || art[route]?.[1] || 'Pizza Supreme Being, pepperoni pizza and Big Sliz';
+    const file=image.split('/').pop();
+    const [width,height]=({
+      'social.jpg':[1200,630], 'pizza-at-the-oven.webp':[840,1260],
+      'pepperoni-at-psb.webp':[720,1080], 'dad-hat.webp':[800,1066],
+      'heatwave.webp':[1190,1190], 'pepperoni.webp':[1190,1190],
+      'sliz.webp':[800,800], 'sliz-charm.webp':[800,800], 'jersey.webp':[800,800]
+    })[file];
     const srcs = new Set([image,...(extraPhotos[route]||[]).map(photo)]);
     if (route==='menu') for (const src of menuImages) srcs.add(src);
     pages.set(url,srcs);
@@ -146,6 +153,7 @@ export function createSEO({root,menu,images,ids,sections,dishTitle,square,instag
     const ld=JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c');
     return `<title>${escape(title)}</title>
 <meta name="description" content="${escape(description)}">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'self'">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="${escape(url)}">
 <link rel="sitemap" type="application/xml" href="${abs('sitemap.xml')}">
@@ -154,14 +162,15 @@ export function createSEO({root,menu,images,ids,sections,dishTitle,square,instag
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${brand}">
 <meta property="og:locale" content="en_US">
-${route===''?'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">':''}
 <meta property="og:url" content="${escape(url)}">
 <meta property="og:title" content="${escape(title)}">
 <meta property="og:description" content="${escape(description)}">
 <meta property="og:image" content="${image}">
+<meta property="og:image:width" content="${width}">
+<meta property="og:image:height" content="${height}">
 <meta property="og:image:type" content="${image.endsWith('.jpg')?'image/jpeg':'image/webp'}">
 <meta property="og:image:alt" content="${escape(alt)}">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="${width>height?'summary_large_image':'summary'}">
 <meta name="twitter:title" content="${escape(title)}">
 <meta name="twitter:description" content="${escape(description)}">
 <meta name="twitter:image" content="${image}">

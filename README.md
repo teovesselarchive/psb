@@ -10,7 +10,7 @@ When a visible photo, a requested pizza slide or a page navigation takes more th
 
 - `home/` redirects to the root homepage, which retains the eight-pie gallery, taped labels, full menu, location information, Accolades and Instagram photos.
 - `menu/` has all eight menu categories, category links, a slice and whole pie switch, item details and a print layout. The complete menu remains readable with JavaScript off.
-- `order/` and `cart/` redirect old bookmarks to the [Square ordering FAQ](https://curbyourpickup.square.site/). All online order links go there directly. In-store-only items retain shop information.
+- `order/` and `cart/` redirect old bookmarks to the [Square storefront](https://pizzasupremebeing.square.site/). All online order links go there directly. In-store-only items retain shop information.
 - `catering/` includes a serving calculator and a catering inquiry form.
 - `merch/` includes category and detail pages for hats, a jersey and plushies. Square handles options, availability and checkout.
 - `visit/` has hours, directions, phone and shop FAQs.
@@ -38,7 +38,7 @@ The scene and physics run locally in `arcade.js` while the dialog is open. Optio
 - Check Square pickup times and the options for large orders directly with the shop. Do not add item IDs, category fragments, a local cart or a second order form.
 - All product photographs, food, shop and Instagram photos and branding are hosted in `assets/`. Use candid shop and product photos, including ones with people in the background. Avoid individual employee spotlights, portraits and staff names. The eight original pizza labels are scans of the shop’s handwritten tape. Preserve those scans. The `sign()` helper uses custom paths in `scripts/lettering.mjs`. The build renders these as `assets/ink-*.svg` and `pages.css` layers them over the tape texture. New prices fall back to text until new lettering is drawn. The brand tagline stays in SignPainter. The SVG filters at the top of the homepage and menu calibrate the eight tape scans in sRGB. The carousel preloads adjacent photos and labels, then commits each pair together.
 - Review privacy and terms when hosting, data collection, ordering or game behavior changes. Both pages are generated from scripts/build.mjs.
-- The default public root is `https://teovesselarchive.github.io/psb/`. For a domain cutover, run `PSB_SITE_URL=https://www.pizzasupremebeing.com/ node scripts/build.mjs` with the confirmed destination and keep that setting for future builds. Use `node scripts/check.mjs` to verify the generated site. Publish the generated files together so canonicals, sharing images, structured data, error page and the page/image sitemap all use the same origin.
+- Lovable production builds (`npm run build`) use https://pizzasupremebeing.com/ by default. Override with PSB_SITE_URL for a different public host. Run `node scripts/build.mjs` for the checked-in GitHub demo.
 - Serve `robots.txt` at the new host root. A project under a GitHub Pages subdirectory has no control over the host’s root robots file. Verify the domain in Google Search Console, submit `/sitemap.xml` and inspect the homepage, menu, catering and visit URLs. Confirm old links and redirect aliases at the production host. Test on a phone.
 
 ## Design and content sources

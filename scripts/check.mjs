@@ -10,8 +10,11 @@ const matches=(str,re)=>Array.from(str.matchAll(re),m=>m[1]);
 const xml=read('sitemap.xml');
 const entries=matches(xml,/<loc>([^<]+)<\/loc>/g);
 const base=entries[0];
+if(process.env.PSB_SITE_URL) assert.equal(base,process.env.PSB_SITE_URL.replace(/\/?$/, '/'));
+assert.match(read('index.html'), /<h1 id="shopname">.*Sourdough pizza in Sacramento.*<\/h1>/i);
+
 const order=read('index.html').match(/data-square href="([^"]+)"/)[1];
-assert.equal(order,'https://curbyourpickup.square.site/');
+assert.equal(order,'https://pizzasupremebeing.square.site/');
 assert.ok(read('robots.txt').includes('Sitemap: '+base+'sitemap.xml'));
 const titles=new Set(),descriptions=new Set(),links=[],seen=new Set();
 const localFile=url=>url.pathname.slice(new URL(base).pathname.length)+(url.pathname.endsWith('/')?'index.html':'');
@@ -43,6 +46,9 @@ for (const path of readdirSync(root,{recursive:true}).filter(p=>p.endsWith('.htm
   }
   const title=html.match(/<title>([^<]+)</)[1],desc=html.match(/name="description" content="([^"]+)"/)[1];
   assert.ok(!titles.has(title)&&!descriptions.has(desc),path);
+  assert.ok(html.includes('name="twitter:image" content="'+base+'assets/'),path);
+  assert.match(html,/property="og:image:width" content="[1-9]\d+"/);
+  assert.ok(html.includes('http-equiv="Content-Security-Policy"'),path);
   titles.add(title); descriptions.add(desc);
   const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph'];
   const page=graph.find(node=>node['@id']===url+'#webpage');

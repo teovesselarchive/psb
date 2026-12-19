@@ -6,7 +6,7 @@ import {dirname, join} from 'node:path';
 
 import {createSEO} from './seo.mjs';
 
-const square = 'https://curbyourpickup.square.site/';
+const square = 'https://pizzasupremebeing.square.site/';
 const root = fileURLToPath(new URL('../',import.meta.url));
 const home = readFileSync(join(root,'index.html'),'utf8')
  // The root page is also the shared template. Normalize its public directory links before reuse.
@@ -389,7 +389,7 @@ const shelves = [['merch','All merch'],['merch/plushie','Plushies'],['merch/jers
 for (const [route,label] of shelves){
  const visible = route==='merch'?products:products.filter(p=>route==='merch/'+p.type);
  const bar = shelves.map(([slug,text])=>`<a class="heavy" ${route===slug?'aria-current="page" ':''}href="${local(slug)}">${text}</a>`).join('');
- page(route,({'merch':'Sacramento Pizza Merch','merch/hats':'PSB Dad Hats','merch/jersey':'Sacramento City of Trees Jersey','merch/plushie':'SLIZ Pizza Plushies'})[route],shelfCopy[route],
+ page(route,({'merch':'Sacramento Pizza Merch, Hats & Plushies','merch/hats':'Adjustable PSB Dad Hats','merch/jersey':'Sacramento City of Trees Jersey','merch/plushie':'SLIZ Pizza Plushies'})[route],shelfCopy[route],
  heading(route==='merch'?'Merch':label,`<div class="jump-links"><a href="${square}">Shop Now</a></div>`, `<div class="merch-art" aria-hidden="true">${stars}${slizSticker}${sign('shop','Pizza forever')}</div>`)+
  `<div class="white-page racks"><div class="wrap">
  <nav class="shelves" aria-label="Merch categories">${bar}</nav>
@@ -408,7 +408,7 @@ const jerseyGuide = `<details class="size-guide"><summary class="heavy">Jersey m
  </details>`;
 for (const p of products){
  const [lead,alt]=p.photos[0];
- page(productPath(p),p.name,p.copy,
+ page(productPath(p),p.name,`Shop the ${p.name} from Pizza Supreme Being. ${p.copy}`,
  `<div class="wrap trail"><a class="heavy inline" href="merch/index.html">All merch</a></div>
  <section class="wrap product-detail"><div>
  <div class="product-shot detail-shot"><img class="shop-img" id="main-img" fetchpriority="high" src="${photos[lead]}" alt="${alt}"></div>
